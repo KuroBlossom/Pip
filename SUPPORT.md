@@ -26,6 +26,6 @@ To uninstall, quit Pip and delete his extracted folder. To remove remaining loca
 
 ## Support and privacy questions
 
-[Contact @Lordrenki through GitHub Issues](https://github.com/Lordrenki/Pip/issues/new). For a bug, include the Pip version, Windows version, what you were doing and what you expected to see. A general description is enough for privacy questions.
+[Contact @KuroBlossom through GitHub Issues](https://github.com/KuroBlossom/Pip/issues/new). For a bug, include the Pip version, Windows version, what you were doing and what you expected to see. A general description is enough for privacy questions.
 
 **Issues are public.** Keep passphrases, account information, identifiable screenshots, telemetry and save files out of your report.

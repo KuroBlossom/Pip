@@ -6,14 +6,14 @@
 Pip lives in the corner of your screen. He gets to know you one flight at a time.</p>
 
 <p align="center">
-  <a href="https://github.com/Lordrenki/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip"><img src="assets/download.svg" width="316" alt="Download Pip 0.5 for Windows"></a><br>
+  <a href="https://github.com/KuroBlossom/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip"><img src="assets/download.svg" width="316" alt="Download Pip 0.5 for Windows"></a><br>
   <sub>Free &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Portable ZIP &nbsp; · &nbsp; Unsigned</sub>
 </p>
 
 <p align="center">
   <a href="#first-flight">First flight</a> &nbsp; · &nbsp;
   <a href="#in-the-cockpit">In the cockpit</a> &nbsp; · &nbsp;
-  <a href="https://github.com/Lordrenki/Pip/releases/tag/v0.5">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="SUPPORT.md">Help &amp; privacy</a>
 </p>
 
@@ -48,7 +48,7 @@ The preview uses example readings. Pip depends on what the game reports. A missi
 
 ## First flight
 
-1. **[Download the Windows ZIP](https://github.com/Lordrenki/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
+1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
 2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. If you enable click-through, click his tray icon to unlock him.
 3. **Connect when you’re ready.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
 4. **Right-click Pip → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
@@ -68,7 +68,7 @@ Pip uses read-only local telemetry. He sends no game commands, changes no game f
 
 There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation.
 
-[Storage and troubleshooting](SUPPORT.md) · [Contact @Lordrenki for support or privacy questions](https://github.com/Lordrenki/Pip/issues/new)
+[Storage and troubleshooting](SUPPORT.md) · [Contact @KuroBlossom for support or privacy questions](https://github.com/KuroBlossom/Pip/issues/new)
 
 **Issues are public.** Keep personal information, passphrases and save files private.
 
@@ -86,4 +86,4 @@ There’s one Pip per Windows account. His bond, preferences and learned habits 
 
 ---
 
-<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. This repository contains the guide and artwork. Get the app from <a href="https://github.com/Lordrenki/Pip/releases/tag/v0.5">Releases</a>.</sub>
+<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. This repository contains the guide and artwork. Get the app from <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Releases</a>.</sub>
