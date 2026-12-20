@@ -6,14 +6,14 @@
 Pip lives in the corner of your screen. He gets to know you one flight at a time.</p>
 
 <p align="center">
-  <a href="https://github.com/KuroBlossom/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip"><img src="assets/download.svg" width="316" alt="Download Pip 0.5 for Windows"></a><br>
-  <sub>Free &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Portable ZIP &nbsp; · &nbsp; Unsigned</sub>
+  <a href="https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip"><img src="assets/download.svg" width="316" alt="Download Pip for Windows"></a><br>
+  <sub>Free &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; Portable ZIP &nbsp; · &nbsp; No Windows publisher certificate</sub>
 </p>
 
 <p align="center">
   <a href="#first-flight">First flight</a> &nbsp; · &nbsp;
   <a href="#in-the-cockpit">In the cockpit</a> &nbsp; · &nbsp;
-  <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Release notes &amp; checksum</a> &nbsp; · &nbsp;
+  <a href="https://github.com/KuroBlossom/Pip/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="SUPPORT.md">Help &amp; privacy</a>
 </p>
 
@@ -46,7 +46,7 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 
 ## First flight
 
-1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
+1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
 2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. If you enable click-through, click his tray icon to unlock him.
 3. **Connect when you’re ready.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
 4. **Right-click Pip → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
@@ -60,9 +60,15 @@ Choose a speaking style, add up to **500 of your own lines** under **Sayings**, 
 
 </details>
 
+## Updating Pip
+
+**Already flying with 0.5?** Quit Pip, download the latest ZIP above and extract it into a new folder. Open the new **Pip.exe**. Your companion, settings and pairing stay with your Windows account.
+
+From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and verifies the update. Keep flying and reopen Pip when you’re ready. **Remind me later** waits until next launch. **Skip this version** waits for a newer release. Right-click Pip to check manually or turn off startup checks.
+
 ## What stays on your PC
 
-Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. His expressions, learning and written lines run locally. No cloud AI account is needed.
+Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. His expressions, learning and written lines run locally. No cloud AI account is needed. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
 
 There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation.
 
@@ -72,4 +78,4 @@ There’s one Pip per Windows account. His bond, preferences and learned habits 
 
 ---
 
-<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. Get the app from <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Releases</a>.</sub>
+<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. Get the app from <a href="https://github.com/KuroBlossom/Pip/releases/latest">Releases</a>.</sub>
