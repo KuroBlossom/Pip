@@ -68,7 +68,7 @@ From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and ve
 
 ## What stays on your PC
 
-Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. His expressions, learning and written lines run locally. No cloud AI account is needed. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
+Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
 
 There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation.
 
