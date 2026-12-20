@@ -44,8 +44,6 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 | **Hauling** | Pickup and delivery instructions from the mission text. On timed jobs, he estimates time left after the current jump. |
 | **Trouble** | Incoming hits, missiles, ship warnings and low vitals. Urgent calls take priority over chatter. |
 
-The preview uses example readings. Pip depends on what the game reports. A missing ETA switches the display to elapsed time. The post-jump estimate excludes further travel and unloading. Pip recognizes common English freight terms and can show quantities from the objective. He can’t inspect your hold or confirm a payout. Check the game HUD for critical decisions.
-
 ## First flight
 
 1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/download/v0.5/Pip-0.5-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
@@ -72,18 +70,6 @@ There’s one Pip per Windows account. His bond, preferences and learned habits 
 
 **Issues are public.** Keep personal information, passphrases and save files private.
 
-<details>
-<summary><strong>Pip artwork</strong></summary>
-
-<p align="center"><img src="assets/wink-wordmark.webp" width="300" alt="Pip winks beside his name"></p>
-
-| | Face | Face with name |
-| :--- | :---: | :---: |
-| Transparent PNG | [Pip](assets/pip.png) | [Pip wordmark](assets/wordmark.png) |
-| Animated WebP | [Wink](assets/wink.webp) | [Wink with name](assets/wink-wordmark.webp) |
-
-</details>
-
 ---
 
-<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. This repository contains the guide and artwork. Get the app from <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Releases</a>.</sub>
+<sub>Pip is a free, independent fan project for Star Citizen. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports Pip. The Windows download includes the applicable terms and notices. Get the app from <a href="https://github.com/KuroBlossom/Pip/releases/tag/v0.5">Releases</a>.</sub>
