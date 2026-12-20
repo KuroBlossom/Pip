@@ -19,13 +19,17 @@ Pip lives in the corner of your screen. He gets to know you one flight at a time
 
 ## Meet Pip
 
-He’s a little shy at first. Click his face to pet him, offer him a snack or just take him along on your next run. He’ll start to warm up. Each Pip has his own temperament, and what you do together shapes how he reacts.
+The first time you offer him a snack, he might ask, *“For me? Really?”* Catch him in a mood and you might get *“That’s a bribe. Leave it here.”*
+
+Click his face to pet him, offer him a snack or take him along on your next run. He starts out shy. As he gets to know you, he picks up on the jobs you do together. A regular hauler might catch him wondering how many sandwiches fit in one SCU.
 
 <p align="center">
   <img src="assets/expressions.webp" width="100%" alt="Pip glances around, beams with heart-shaped eyes, looks startled and settles into a smile.">
 </p>
 
-Some days he has a lot to say. On others, a look is enough. **Face only** keeps every expression and hides the text. **Non-verbose** keeps the calls short. **Verbose** gives him room to tell you what’s on his mind.
+Pip has **1,330 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
+
+**Face only** keeps every expression and hides the text. **Non-verbose** keeps the calls short. **Verbose** gives him room to tell you what’s on his mind.
 
 ## In the cockpit
 
@@ -54,7 +58,7 @@ The preview uses example readings. Pip depends on what the game reports. A missi
 
 <p align="center"><img src="assets/settings.png" width="580" alt="Pip settings with speech modes, speaking styles, remark frequency and a greeting toggle."></p>
 
-Choose a speaking style, add your own lines, change Pip’s color or turn on **Alerts only** for warnings and the final countdown. Visit **Memory** to see how he’s settling in.
+Choose a speaking style, add up to **500 of your own lines** under **Sayings**, change Pip’s color or turn on **Alerts only** for warnings and the final countdown. Visit **Memory** to see how he’s settling in.
 
 </details>
 
@@ -67,6 +71,18 @@ There’s one Pip per Windows account. His bond, preferences and learned habits 
 [Storage and troubleshooting](SUPPORT.md) · [Contact @Lordrenki for support or privacy questions](https://github.com/Lordrenki/Pip/issues/new)
 
 **Issues are public.** Keep personal information, passphrases and save files private.
+
+<details>
+<summary><strong>Pip artwork</strong></summary>
+
+<p align="center"><img src="assets/wink-wordmark.webp" width="300" alt="Pip winks beside his name"></p>
+
+| | Face | Face with name |
+| :--- | :---: | :---: |
+| Transparent PNG | [Pip](assets/pip.png) | [Pip wordmark](assets/wordmark.png) |
+| Animated WebP | [Wink](assets/wink.webp) | [Wink with name](assets/wink-wordmark.webp) |
+
+</details>
 
 ---
 
