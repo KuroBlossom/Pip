@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 52" width="344" height="52" role="img" aria-label="Download Pip 0.5 for Windows">
+  <rect x="1" y="1" width="342" height="50" rx="9" fill="#8bd9ff" stroke="#53b5e9" stroke-width="1.5"/>
+  <g stroke="#071b2d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" fill="none">
+    <path d="M32 14v16m-7-7 7 7 7-7M22 31v5h20v-5"/>
+  </g>
+  <text x="187" y="32" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="bold" fill="#071b2d">Download Pip 0.5 for Windows</text>
+</svg>
