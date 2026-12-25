@@ -27,7 +27,9 @@ Click his face to pet him, offer him a snack or take him along on your next run.
   <img src="assets/expressions.webp" width="100%" alt="Pip glances around, beams with heart-shaped eyes, looks startled and settles into a smile.">
 </p>
 
-Pip has **1,330 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
+Pip has **1,370 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
+
+Give him a name to call you in **Settings → Companion**. Type a callsign, leave it blank or change it later. Try `Where to, {name}?` in your own sayings.
 
 **Face only** keeps every expression and hides the text. **Non-verbose** keeps the calls short. **Verbose** gives him room to tell you what’s on his mind.
 
@@ -44,6 +46,20 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 | **Hauling** | Pickup and delivery instructions from the mission text. On timed jobs, he estimates time left after the current jump. |
 | **Trouble** | Incoming hits, missiles, ship warnings and low vitals. Urgent calls take priority over chatter. |
 
+## Talk to Pip
+
+Turn on **Settings → Voice** and try *“Pip, are we there yet?”*, *“Pip, fuel check”* or *“Pip, mission report.”* He answers in his speech bubble. You can even say *“Pip, have a snack.”* Add up to 32 of your own phrases.
+
+Voice starts off. Recognition uses your default microphone and an installed English Windows speech recognizer. Pip saves no recordings or transcripts. Say *“Pip, stop listening”* to switch it off.
+
+## Weather on Nyx I
+
+Can we spot a storm before it arrives? There are two independent ways to try.
+
+**Run your own study.** Enable **Settings → Weather** to record conditions on this PC. Mark a storm as it begins, and mark clear spells too. Try *“Pip, mark a storm”* or *“Pip, mark clear.”* Pip keeps score against guesses he saved about a minute earlier. Weather recording is opt-in. There are no storm alerts, and prediction accuracy is still unknown. [How the local study works](SUPPORT.md#weather).
+
+**[Share a one-minute eyewitness report](https://github.com/KuroBlossom/Pip/issues/new?template=nyx-weather.yml)** even without Pip running. Pick a landmark, make your own guess and watch for a minute. Quiet minutes and wrong guesses matter just as much as storms. The blank form opens on GitHub. Submitting publishes your answers and GitHub username. Leave out telemetry, readings, logs and screenshots.
+
 ## First flight
 
 1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
@@ -54,7 +70,7 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 <details>
 <summary><strong>See the settings</strong></summary>
 
-<p align="center"><img src="assets/settings.png" width="580" alt="Pip settings with speech modes, speaking styles, remark frequency and a greeting toggle."></p>
+<p align="center"><img src="assets/settings.png" width="660" alt="Pip settings with optional pilot name, speech modes, speaking styles and greeting preferences."></p>
 
 Choose a speaking style, add up to **500 of your own lines** under **Sayings**, change Pip’s color or turn on **Alerts only** for warnings and the final countdown. Visit **Memory** to see how he’s settling in.
 
@@ -70,7 +86,7 @@ From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and ve
 
 Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
 
-There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation.
+There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences, local weather logs and pairing after confirmation. It cannot remove a public GitHub issue.
 
 [Storage and troubleshooting](SUPPORT.md) · [Contact @KuroBlossom for support or privacy questions](https://github.com/KuroBlossom/Pip/issues/new)
 

@@ -1,0 +1,63 @@
+name: Nyx I weather
+description: Share a one-minute eyewitness observation, including times when no storm started.
+title: "[Nyx I weather] One-minute watch"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public eyewitness survey for Pip**
+
+        Start outdoors on Nyx I when there is no storm. Pick one visible landmark. Before you know the outcome, choose the most noticeable sign below and make your own guess. Stay in place and watch for **one minute**. Count a storm only if blowing weather sharply reduces visibility and obscures that landmark. Report clear spells, wrong guesses and uneventful minutes too. Please leave at least ten minutes between watches.
+
+        Use only what you saw. Leave out telemetry, Pip's scores, game readings, exact locations, screenshots, personal details and files. Keep the default title. Skip the report if you lost the view or could not finish the minute.
+
+        **Submitting publishes your answers and GitHub username.** KuroBlossom can count your choices to compare visual clues with storm onset. GitHub hosts the issue until removed. Edit this issue and uncheck consent to exclude it from future counts, or ask the maintainer to remove it. Earlier downloads may remain.
+  - type: dropdown
+    id: view
+    attributes:
+      label: Viewing conditions
+      options:
+        - Daylight
+        - Dawn or dusk
+        - Night
+    validations:
+      required: true
+  - type: dropdown
+    id: clue
+    attributes:
+      label: Main sign at the start
+      description: Pick the strongest visible change, or none if conditions looked steady.
+      options:
+        - No noticeable change
+        - Sky darkening
+        - Haze approaching
+        - Blowing surface particles
+        - Lightning
+        - Other visible change
+    validations:
+      required: true
+  - type: dropdown
+    id: guess
+    attributes:
+      label: My guess before the minute
+      options:
+        - Storm expected
+        - No storm expected
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened within one minute
+      options:
+        - Storm began
+        - No storm began
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public report
+      options:
+        - label: I used only my own visual observations and agree to publish and count this report.
+          required: true
