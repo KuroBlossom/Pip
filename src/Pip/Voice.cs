@@ -61,6 +61,7 @@ static class PhraseBook {
 sealed class VoiceListener:IDisposable {
     readonly Dispatcher ui;
     readonly Action<VoiceAction> dispatch;
+    public Action<string,bool>? TradeReceived {get;init;}
     readonly CancellationTokenSource stop=new();
     readonly Task run;
     public string State {get;private set;}="Opening the Windows speech engine…";
@@ -95,15 +96,29 @@ sealed class VoiceListener:IDisposable {
             using var done=new ManualResetEventSlim();
             using var engine=new SpeechRecognitionEngine(language);
             engine.LoadGrammar(PhraseBook.GrammarFor(map,language.Culture));
+            bool tradeReady=false;
+            try{
+                engine.LoadGrammar(TradeSpeech.Build(language.Culture,false));
+                engine.LoadGrammar(TradeSpeech.Build(language.Culture,true));
+                tradeReady=true;
+            }catch(Exception){ /* Keep the standard commands if the optional vocabulary is unavailable. */ }
             engine.BabbleTimeout=TimeSpan.FromSeconds(2);
             engine.EndSilenceTimeout=TimeSpan.FromMilliseconds(360);
             long last=-10000;
             engine.SpeechRecognized+=(_,e)=>{
-                if(PhraseBook.Match(map,e.Result.Text,e.Result.Confidence) is not VoiceAction cmd)return;
+                bool bare=e.Result.Grammar.Name=="Trade follow up";
+                bool trade=bare||e.Result.Grammar.Name=="Trade question";
+                string phrase=e.Result.Text;
+                var matched=PhraseBook.Match(map,phrase,e.Result.Confidence);
+                if(trade?(!float.IsFinite(e.Result.Confidence)||e.Result.Confidence<(bare?.76f:.67f)):matched==null)return;
                 long now=Environment.TickCount64;
                 if(now-Interlocked.Read(ref last)<1000)return;
                 Interlocked.Exchange(ref last,now);
-                Post(()=>{if(Environment.TickCount64-now<2000)dispatch(cmd);});
+                Post(()=>{
+                    if(Environment.TickCount64-now>=2000)return;
+                    if(trade)TradeReceived?.Invoke(phrase,bare);
+                    else if(matched is VoiceAction cmd)dispatch(cmd);
+                });
             };
             engine.RecognizeCompleted+=(_,_)=>{try{done.Set();}catch(ObjectDisposedException){}};
             if(cancel.IsCancellationRequested)return;
@@ -114,7 +129,7 @@ sealed class VoiceListener:IDisposable {
 #endif
             if(cancel.IsCancellationRequested)return;
             engine.RecognizeAsync(RecognizeMode.Multiple);
-            Status("Listening on the default microphone   ·   "+language.Culture.Name,true);
+            Status(tradeReady?"Listening   ·   "+language.Culture.Name+"   ·   Trade ready":"Listening   ·   Trading voice unavailable",true);
             if(WaitHandle.WaitAny(new[]{cancel.WaitHandle,done.WaitHandle})==0){
                 engine.RecognizeAsyncCancel();done.Wait(900);
             }else Status("Listening stopped. Check the microphone and save again.");
@@ -132,17 +147,25 @@ sealed partial class Pet {
     VoiceListener? listener;
     string heard="";
     void ConfigureAudio(){
-        if(!p.Spoken||b.M.Speech==Talk.Off)talkback.Stop(true);
+        if(!p.Spoken||p.VoiceVolumePercent==0||b.M.Speech==Talk.Off)talkback.Stop(true);
+        followUntil=0;
         listener?.Dispose();listener=null;heard="";
-        if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear);
+        if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear){TradeReceived=HearTrade};
     }
     void StopListening(){
-        p.VoiceCommands=false;listener?.Dispose();listener=null;
+        p.VoiceCommands=false;followUntil=0;listener?.Dispose();listener=null;
         if(preferences!=null)preferences.Mic.IsChecked=false;
         Save();
     }
     void ListeningMenu(){
-        if(listener!=null)Item(listener.Active?"Stop listening":"Turn microphone off",StopListening);
+        var mic=Item("Microphone",()=>{
+            if(p.VoiceCommands){StopListening();return;}
+            p.VoiceCommands=true;
+            if(preferences!=null)preferences.Mic.IsChecked=true;
+            ConfigureAudio();Save();
+        },p.VoiceCommands);
+        mic.ToolTipText=p.VoiceCommands?listener?.State??"Turn off listening":
+            "Enable local English voice commands on your default microphone.";
     }
     void Hear(VoiceAction command){
         if(!p.VoiceCommands||listener==null||replacing||talkback.IgnoreEcho&&command!=VoiceAction.Stop)return;

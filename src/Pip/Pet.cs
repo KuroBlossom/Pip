@@ -105,7 +105,7 @@ sealed partial class Pet : Window {
         b.OnCue=Cue;
         b.OnChange=Schedule;
         Closed+=(_,_)=>{
-            listener?.Dispose();listener=null;talkback.Dispose();
+            ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
             StopUpdates();clock.Stop();bubble?.Close();bubble=null;preferences?.Close();StopLink();if(!replacing)Save();
             tray.Visible=false;tray.Dispose();menu.Dispose();font.Dispose();icon.Dispose();
         };
@@ -152,7 +152,7 @@ sealed partial class Pet : Window {
             if(recall?.WaitOne(0)==true)Recall();
             if(dirty&&now>saveDue)Save();
         }
-        b.Step(now);TickSpeech();
+        b.Step(now);TickSpeech();TickTrade(now);
         if(!IsVisible)return;
         if(!art.Moving && !pass && b.Expression==Face.Sleep && now-lastHover<.24)b.Act(Event.Wake);
         double x=0,y=0;
@@ -177,16 +177,17 @@ sealed partial class Pet : Window {
         if(clock.Interval.TotalMilliseconds!=delay)clock.Interval=TimeSpan.FromMilliseconds(delay);
     }
     void SetPass(bool on){
+        if(preferences!=null)preferences.Through.IsChecked=on;
         p.ClickThrough=pass=on;SetWindowLong(hwnd,-20,on?originalFlags|0x20:originalFlags);
         tray.Text=pass?"Pip   •   Click to unlock":status;
     }
     void Recall(){
         SetPass(false);
         if(!IsVisible)Show();
-        p.Top=Topmost=true;
+        Topmost=p.Top;
         b.Act(Event.Wake);
         GetWindowRect(hwnd,out var r);Place(r.L,r.T);
-        SetWindowPos(hwnd,(IntPtr)(-1),0,0,0,0,0x13);
+        SetWindowPos(hwnd,Topmost?(IntPtr)(-1):IntPtr.Zero,0,0,0,0,0x13);
     }
     void Resize(int size){
         GetWindowRect(hwnd,out var was);p.Size=Clamp(size,112,400);
@@ -228,40 +229,29 @@ sealed partial class Pet : Window {
         Dismiss();
         while(menu.Items.Count>0)menu.Items[0].Dispose();
         Item(status,heading:true);
+        menu.Items.Add(new Forms.ToolStripSeparator());
+        Item("Feed Pip",()=>React(Event.Snack));
+        Item("Trade desk…",ShowTrade);
         Item("Settings…",ShowPreferences);
+        menu.Items.Add(new Forms.ToolStripSeparator());
         Item("Spoken voice",()=>{
             p.Spoken=!p.Spoken;
             if(!p.Spoken)talkback.Stop(true);
             if(preferences!=null)preferences.Spoken.IsChecked=p.Spoken;
             Save();
         },p.Spoken);
-        if(!Updates.LocalBuild)Item(UpdateLabel,()=>CheckRelease(true));
-        Item("Pet Pip",()=>React(Event.Pat));
-        Item("Feed Pip",()=>React(Event.Snack));
+        ListeningMenu();
+        Item("Click-through",()=>SetPass(!pass),pass);
         menu.Items.Add(new Forms.ToolStripSeparator());
         LinkMenu();
-        ListeningMenu();
-        var alerts=Item("Ship alerts");
-        var prefs=b.M.Alerts;
-        Item("Weapon faults",()=>{prefs.Weapons=!prefs.Weapons;Save();},prefs.Weapons,alerts);
-        Item("Shield warnings and recovery",()=>{prefs.Shields=!prefs.Shields;Save();},prefs.Shields,alerts);
-        var qt=Item("Quantum HUD");
-        Sub(qt,Preferences.TravelLabels,i=>{
-            b.M.Travel=(TravelDisplay)i;Dismiss(true);Save();
-        },(int)b.M.Travel);
         var place=Item("Move to corner");
         Sub(place,new[]{"Upper left","Upper right","Lower left","Lower right"},Corner);
-        Item("Stay on top",()=>{p.Top=Topmost=!Topmost;Dismiss();},p.Top);
-        Item(pass?"Unlock mouse clicks":"Let clicks pass through",()=>SetPass(!pass),pass);
         menu.Items.Add(new Forms.ToolStripSeparator());
-        var more=Item("More");
-        Item("Using Pip",Instructions,false,more);
-        Item("Privacy and notices",()=>Notices(this),false,more);
-        Item(IsVisible?"Hide companion":"Show companion",()=>{if(IsVisible){Dismiss();Hide();}else Recall();});
+        Item(IsVisible?"Hide Pip":"Show Pip",()=>{if(IsVisible){Dismiss();Hide();}else Recall();});
         Item("Quit Pip",Close);
     }
     void Instructions(){
-        MessageBox.Show("Click to pet Pip, drag to move or scroll to resize. Right-click the face or tray icon to feed Pip or open Settings. Click the tray icon to unlock mouse clicks.\n\nChoose Verbose for casual chatter or Non-verbose for short callouts. Alerts only keeps warnings and the final countdown. Face only hides text. Chirps are separate.\n\nChoose Connect to Star Citizen for optional local pairing. Only Game Telemetry is needed. No game actions are sent.\n\nPip follows your tracked contract automatically. See Flight HUD for options or Memory for what he’s learned. Reset Pip erases local data and pairing.","Pip "+Updates.Current,MessageBoxButton.OK,MessageBoxImage.Information);
+        MessageBox.Show(preferences??(Window)this,"Click to pet Pip, drag to move or scroll to resize. Right-click the face or tray icon to feed Pip or open Settings. Open Trade desk to compare buyers. With the microphone enabled try “Pip, where’s the closest place to sell RMC?” Follow up for 35 seconds without the wake word. Click the tray icon to unlock mouse clicks.\n\nChoose Verbose for casual chatter or Non-verbose for short callouts. Alerts only keeps warnings and the final countdown. Face only hides text. Chirps are separate.\n\nOpen Star Citizen from the right-click menu to pair locally. Only Game Telemetry is needed. No game actions are sent.\n\nPip follows your tracked contract automatically. See Flight HUD for options or Memory for what he’s learned. Memory → Reset Pip erases memories, preferences and pairing.","Pip "+Updates.Current,MessageBoxButton.OK,MessageBoxImage.Information);
     }
     partial void LinkMenu();
     partial void StartLink();

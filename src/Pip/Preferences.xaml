@@ -100,11 +100,65 @@
     </Setter.Value>
    </Setter>
   </Style>
+  <Style TargetType="Expander">
+   <Setter Property="Margin" Value="0,8,0,0"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Expander">
+      <StackPanel>
+       <ToggleButton x:Name="Head" Content="{TemplateBinding Header}" IsChecked="{Binding IsExpanded,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}" Cursor="Hand">
+        <ToggleButton.Template>
+         <ControlTemplate TargetType="ToggleButton">
+          <Border x:Name="Tray" Background="#11273B" BorderBrush="#29465E" BorderThickness="1" CornerRadius="4" Padding="12,8">
+           <DockPanel>
+            <Path x:Name="Arrow" DockPanel.Dock="Right" VerticalAlignment="Center" Stroke="#8DDBFF" StrokeThickness="1.5" Data="M0,0 L5,5 L10,0"/>
+            <ContentPresenter TextElement.Foreground="#A9E4FF" TextElement.FontWeight="SemiBold"/>
+           </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+           <Trigger Property="IsChecked" Value="True"><Setter TargetName="Arrow" Property="Data" Value="M0,5 L5,0 L10,5"/></Trigger>
+           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tray" Property="Background" Value="#193951"/></Trigger>
+           <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tray" Property="BorderBrush" Value="#89DBFF"/></Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate>
+        </ToggleButton.Template>
+       </ToggleButton>
+       <ContentPresenter x:Name="Body" Visibility="Collapsed" Margin="0,10,0,0"/>
+      </StackPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsExpanded" Value="True"><Setter TargetName="Body" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="Rail" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+    <Grid Background="Transparent"><Border Background="{TemplateBinding Background}" Height="5" VerticalAlignment="Center"/></Grid>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Slider">
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+    <Border x:Name="Outline" BorderThickness="1" BorderBrush="Transparent" CornerRadius="4" Padding="2,0">
+     <Track x:Name="PART_Track">
+      <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Rail}" Command="Slider.DecreaseLarge" Background="#71D2FF"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb Width="18" Height="18">
+       <Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse Fill="#C2EFFF" Stroke="#68CFFF" StrokeThickness="3"/></ControlTemplate></Thumb.Template>
+      </Thumb></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Rail}" Command="Slider.IncreaseLarge" Background="#335068"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Outline" Property="BorderBrush" Value="#75CEFC"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
  </Window.Resources>
  <Border Background="#0B1623" BorderBrush="#36556F" BorderThickness="1">
  <Grid>
   <Grid.RowDefinitions>
-   <RowDefinition Height="87"/><RowDefinition Height="48"/><RowDefinition/><RowDefinition Height="78"/>
+   <RowDefinition Height="78"/><RowDefinition Height="46"/><RowDefinition/><RowDefinition Height="66"/>
   </Grid.RowDefinitions>
   <Grid x:Name="Header">
    <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -112,7 +166,7 @@
    </LinearGradientBrush></Grid.Background>
    <ContentControl x:Name="IconFace" Height="62" Width="90" HorizontalAlignment="Left" Margin="14,0,0,0"/>
    <StackPanel VerticalAlignment="Center" Margin="111,0,58,0">
-    <TextBlock FontSize="24" FontWeight="SemiBold">Pip settings<Run FontSize="14" Foreground="#80DEFF" Text="    /    FLIGHT VOICE"/></TextBlock>
+    <TextBlock FontSize="24" FontWeight="SemiBold">Pip settings</TextBlock>
     <TextBlock x:Name="PilotName" TextTrimming="CharacterEllipsis" Foreground="#8FCCF5" FontSize="13" Margin="1,2,0,0"/>
    </StackPanel>
    <Button x:Name="CloseTop" Background="Transparent" Padding="12" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,18,0" ToolTip="Close without saving" AutomationProperties.Name="Close">
@@ -123,7 +177,7 @@
    <UniformGrid x:Name="Tabs" Rows="1" Margin="16,0,16,0"/>
   </Border>
   <ScrollViewer x:Name="Viewport" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-   <Grid Margin="30,21,30,14">
+   <Grid Margin="30,14,30,12">
     <StackPanel x:Name="Companion">
      <Grid Margin="0,0,0,13">
       <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition/></Grid.ColumnDefinitions>
@@ -140,24 +194,25 @@
      <TextBlock Style="{StaticResource Heading}" Text="Speech" Margin="0,0,0,7"/>
      <UniformGrid x:Name="SpeechRow" Rows="1" Margin="0,0,-5,0"/>
      <TextBlock x:Name="SpeechHint" Style="{StaticResource Hint}"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Speaking style" Margin="0,12,0,7"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Personality" Margin="0,9,0,5"/>
      <UniformGrid x:Name="Voices" Rows="1" Margin="0,0,-5,0"/>
      <TextBlock x:Name="VoiceHint" Style="{StaticResource Hint}"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Random remarks" Margin="0,12,0,7"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Random remarks" Margin="0,9,0,5"/>
      <UniformGrid x:Name="RateRow" Rows="1" Margin="0,0,-5,0"/>
      <TextBlock x:Name="RateHint" Style="{StaticResource Hint}"/>
      <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,10,0,0" Padding="0,4,0,0">
       <CheckBox x:Name="Greet" Content="Greet me when Pip opens"/>
      </Border>
-    </StackPanel>
-    <StackPanel x:Name="Sayings" Visibility="Collapsed">
-     <TextBlock Style="{StaticResource Heading}" Text="Your own lines"/>
+     <Expander x:Name="Sayings" Header="Custom sayings">
+      <StackPanel>
      <TextBlock Style="{StaticResource Hint}" Margin="0" Text="Pip mixes these in with his personality’s remarks during quiet moments. Add up to 500 lines, with up to 80 characters each."/>
      <TextBox x:Name="Lines" Margin="0,16,0,0" Height="216" Padding="11,9" FontSize="15" AcceptsReturn="True" TextWrapping="NoWrap" MaxLength="82000" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#08121D" Foreground="White" BorderBrush="#365670" CaretBrush="White" AutomationProperties.Name="One saying per line"/>
      <TextBlock x:Name="Counter" Style="{StaticResource Hint}"/>
      <TextBlock Style="{StaticResource Hint}" Text="Use {name} for your pilot name. If you leave it blank, Pip says “pilot”."/>
      <TextBlock Style="{StaticResource Hint}" Text="One saying per line. These stay on this PC and can appear on screen. Leave out personal details and passphrases."/>
      <TextBlock x:Name="LineInfo" Style="{StaticResource Hint}" Foreground="#87D8FF"/>
+    </StackPanel>
+     </Expander>
     </StackPanel>
     <StackPanel x:Name="Flight" Visibility="Collapsed">
      <TextBlock Style="{StaticResource Heading}" Text="Quantum HUD"/>
@@ -184,33 +239,29 @@
     <StackPanel x:Name="VoicePage" Visibility="Collapsed">
      <CheckBox x:Name="Spoken" Content="Let Pip speak" FontSize="16" FontWeight="SemiBold"/>
      <TextBlock x:Name="SpeakerStatus" Style="{StaticResource Hint}" Margin="0,0,0,8"/>
-     <Grid Margin="0,6,0,6">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
-      <StackPanel VerticalAlignment="Center">
-       <TextBlock Text="Relay" FontSize="20" FontWeight="SemiBold" Foreground="#C6F2FF"/>
-       <TextBlock Text="Cockpit speaker" Style="{StaticResource Hint}" Margin="0,1,0,0"/>
-      </StackPanel>
-      <StackPanel Grid.Column="2">
-       <TextBlock Text="Voice volume" Style="{StaticResource Heading}" Margin="0,1,0,6"/>
-       <UniformGrid x:Name="Volumes" Rows="1" Margin="0,0,-5,0"/>
-      </StackPanel>
-     </Grid>
-     <TextBlock Text="Preview Pip’s voice" Style="{StaticResource Heading}" Margin="0,10,0,6"/>
+     <DockPanel Margin="0,2,0,1">
+      <TextBlock x:Name="VolumeValue" DockPanel.Dock="Right" Foreground="#83DCFF" FontWeight="SemiBold" FontSize="16" Text="72%"/>
+      <TextBlock Text="Voice volume" Style="{StaticResource Heading}" Margin="0"/>
+     </DockPanel>
+     <Slider x:Name="Volume" AutomationProperties.Name="Pip voice volume, percent" Minimum="0" Maximum="100" Value="72"
+      IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" SmallChange="1" LargeChange="10" Height="29" Cursor="Hand"/>
+     <TextBlock Text="Preview Pip’s voice" Style="{StaticResource Heading}" Margin="0,5,0,5"/>
      <UniformGrid x:Name="Moods" Rows="1" Margin="0,0,-5,0"/>
-     <Border CornerRadius="6" Background="#10273B" Margin="0,7,0,0" Padding="15,8">
+     <Border CornerRadius="6" Background="#10273B" Margin="0,5,0,0" Padding="15,8">
       <DockPanel>
        <Button DockPanel.Dock="Right" x:Name="Audition" Content="Hear Pip" MinWidth="120"/>
        <TextBlock x:Name="PreviewLine" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#ACDBFF"/>
       </DockPanel>
      </Border>
-     <TextBlock Text="Pip changes his tone as he reacts. The preview won’t change his mood." Style="{StaticResource Hint}" Margin="0,5,0,0"/>
-    </StackPanel>
-    <StackPanel x:Name="MicPage" Visibility="Collapsed">
-     <CheckBox x:Name="Mic" Content="Listen for commands starting with “Pip”" FontSize="16" FontWeight="SemiBold"/>
-     <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,9" Text="After saving, Pip listens on your default microphone while open. English recognition runs on this PC. No recordings or transcripts are saved. Say the whole phrase together."/>
-     <Border Background="#10273B" Padding="12,9" CornerRadius="5">
-      <TextBlock x:Name="MicState" TextTrimming="CharacterEllipsis" Foreground="#80DEFF" FontWeight="SemiBold"/>
+     <Border BorderThickness="0,1,0,0" BorderBrush="#253F55" Margin="0,11,0,0" Padding="0,5,0,0">
+      <StackPanel>
+       <CheckBox x:Name="Mic" Content="Microphone" FontSize="16" FontWeight="SemiBold"/>
+       <TextBlock x:Name="MicState" TextTrimming="CharacterEllipsis" Foreground="#80DEFF" FontWeight="SemiBold"/>
+       <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Try “Pip, where’s the closest place to sell RMC?” Follow up for 35 seconds without saying “Pip”. English recognition uses your default mic locally. No audio is saved."/>
+      </StackPanel>
      </Border>
+     <Expander x:Name="Commands" Header="Voice commands and custom phrases">
+      <StackPanel>
      <TextBlock Text="Try saying “Pip, mission report”" Style="{StaticResource Heading}" Margin="0,12,0,6"/>
      <UniformGrid Columns="2" Rows="1">
       <StackPanel>
@@ -225,6 +276,8 @@
      <TextBlock Text="Custom phrases" Style="{StaticResource Heading}" Margin="0,13,0,3"/>
      <TextBlock x:Name="ShortcutHint" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
      <TextBox x:Name="Shortcuts" Height="61" Padding="9,4" FontSize="14" AcceptsReturn="True" TextWrapping="NoWrap" MaxLength="3000" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#08121D" Foreground="White" BorderBrush="#365670" CaretBrush="White" AutomationProperties.Name="Voice shortcuts"/>
+    </StackPanel>
+     </Expander>
     </StackPanel>
     <StackPanel x:Name="MemoryPage" Visibility="Collapsed">
      <TextBlock Style="{StaticResource Heading}" Text="Your bond"/>
@@ -241,6 +294,7 @@
      <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,16,0,0">
       <TextBlock Style="{StaticResource Hint}" Text="Pip remembers habits on this PC. Recent events fade in a few minutes. Mission details disappear when tracking or the connection ends."/>
      </Border>
+     <Button x:Name="Reset" HorizontalAlignment="Left" Margin="0,16,0,0" Content="Reset Pip…" Foreground="#FFBBAA" Background="#35252A"/>
     </StackPanel>
     <StackPanel x:Name="Display" Visibility="Collapsed">
      <DockPanel><TextBlock x:Name="ColorLabel" DockPanel.Dock="Right" Foreground="#86D2FF" FontSize="13" Margin="0,4,0,0"/>
@@ -263,7 +317,10 @@
   </ScrollViewer>
   <Border Grid.Row="3" BorderBrush="#263F55" BorderThickness="0,1,0,0" Background="#0E1D2B" Padding="24,0">
    <DockPanel LastChildFill="False" VerticalAlignment="Center">
-    <Button x:Name="Reset" Content="Reset Pip…" Background="Transparent" Padding="7,9" Foreground="#FFB19F"/>
+     <TextBlock x:Name="VersionText" FontWeight="SemiBold" VerticalAlignment="Center" FontSize="13" Foreground="#9AB8D2" Margin="0,0,12,0"/>
+     <Button x:Name="UpdatesButton" Content="Check for updates…" Background="Transparent" Padding="7,8" FontSize="13" Foreground="#82DAFF"/>
+     <Button x:Name="Help" Content="Help" Background="Transparent" Padding="9,8" FontSize="13"/>
+     <Button x:Name="Privacy" Content="Privacy" Background="Transparent" Padding="9,8" FontSize="13" ToolTip="Privacy and SDK notices"/>
     <Button DockPanel.Dock="Right" x:Name="Apply" Content="Save settings" Padding="21,10" Background="#7DD6FF" Foreground="#042033"/>
     <Button DockPanel.Dock="Right" x:Name="Cancel" Content="Cancel" Margin="0,0,10,0" Padding="18,10" IsCancel="True"/>
    </DockPanel>

@@ -23,17 +23,15 @@ sealed partial class Pet {
     bool LinkLocked=>session!=null&&phase is Stage.Connecting or Stage.Online;
     Pairing Vault=>Pairing.For(p.Current);
     partial void LinkMenu(){
+        var link=Item("Star Citizen");
         string caption=phase switch{
-            Stage.Online=>"Star Citizen   •   Connected",
-            Stage.Waiting=>"Star Citizen   •   Waiting for game",
-            Stage.Retry=>"Star Citizen   •   Reconnecting",
-            Stage.Connecting=>"Star Citizen   •   Connecting…",
             Stage.Denied=>"Update telemetry passphrase…",
-            _=>saved?"Star Citizen   •   Paused":"Connect to Star Citizen…"
+            Stage.Online=>"Connection settings…",
+            _=>saved||session!=null?"Pairing settings…":"Connect to Star Citizen…"
         };
-        Item(caption,ShowLink);
-        if(session!=null)Item(saved?"Pause auto-connect":"Disconnect",Disconnect);
-        else if(saved)Item("Resume auto-connect",StartSession);
+        Item(caption,ShowLink,parent:link);
+        if(session!=null)Item(saved?"Pause auto-connect":"Disconnect",Disconnect,parent:link);
+        else if(saved)Item("Resume auto-connect",StartSession,parent:link);
     }
     partial void StartLink(){
         saved=!test&&Vault.Exists;
@@ -214,7 +212,7 @@ sealed partial class Pet {
         }
         var w=new Window{Icon=Brand.Face,Title="Pip   /   Privacy and SDK notices",Owner=dialog,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=610,Height=560};
         w.Content=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(20),FontSize=14,
-            Text="Pip is a free, independent, local companion. It is neither endorsed nor supported by RSI or Cloud Imperium Games. Pip uses the published v1 telemetry field numbers with its own reader. It includes no game artwork or viewer code. The upstream terms and notice follow unmodified.\n\nPip reacts to ship and weapon status, flight, quantum travel, vitals, environment, contract progress, location, CrimeStat and balance changes. Pip remembers your optional pilot name, local preferences, sayings, bond, time together, care and visit times, counts, activity patterns and flight habits. Mission text and recent events stay in memory during the connection. Hauling cues use English keywords. Pip does not read player handles. The name you enter in Companion stays on this PC and can appear in speech bubbles. Pip never sends game actions or uploads telemetry. Speech runs on this PC. Voice command recognition is off by default. When enabled, local Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts. Local builds skip automatic update checks. Published builds check GitHub at startup unless disabled in Updates. GitHub sees the network request, your IP address and Pip version. No game data is included. Updates are verified and installed only after you choose Install. Windows DPAPI protects your saved phrase on this Windows account. Use Forget passphrase to remove it or Pause auto-connect to stop automatic connections. A one-time connection does not store your phrase. Quit to end the connection. Settings → Reset Pip removes your local memories, preferences, pairing and previous Pip saves. For help or privacy questions, contact @KuroBlossom through https://github.com/KuroBlossom/Pip/issues. Issues are public. Keep personal information, telemetry, settings and passphrases out of your report.\n\n"+Read("NOTICE")+"\n\n"+Read("LICENSE")};
+            Text="Pip is a free, independent, local companion. It is neither endorsed nor supported by RSI or Cloud Imperium Games. Pip uses the published v1 telemetry field numbers with its own reader. It includes no game artwork or viewer code. The upstream terms and notice follow unmodified.\n\nPip reacts to ship and weapon status, flight, quantum travel, vitals, environment, contract progress, location, CrimeStat and balance changes. Pip remembers your optional pilot name, local preferences, sayings, bond, time together, care and visit times, counts, activity patterns and flight habits. Mission text and recent events stay in memory during the connection. Hauling cues use English keywords. Pip does not read player handles. The name you enter in Companion stays on this PC and can appear in speech bubbles. Pip never sends game actions or uploads telemetry. Trading requests load public UEX tables over HTTPS. UEX receives your IP and Pip version. Your origin, cargo, questions and price watch stay in memory here. Clear them with New trip or quit Pip. A watch requests public data every 30 minutes while Pip runs. Orbital estimates and community prices can be out of date. Speech runs on this PC. Voice command recognition is off by default. When enabled, local Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts. Local builds skip automatic update checks. Published builds check GitHub at startup unless disabled in Updates. GitHub sees the network request, your IP address and Pip version. No game data is included. Updates are verified and installed only after you choose Install. Windows DPAPI protects your saved phrase on this Windows account. Use Forget passphrase to remove it or Pause auto-connect to stop automatic connections. A one-time connection does not store your phrase. Quit to end the connection. Settings → Memory → Reset Pip removes your local memories, preferences, pairing and previous Pip saves. For help or privacy questions, contact @KuroBlossom through https://github.com/KuroBlossom/Pip/issues. Issues are public. Keep personal information, telemetry, settings and passphrases out of your report.\n\n"+Read("NOTICE")+"\n\n"+Read("LICENSE")};
         w.ShowDialog();
     }
 }

@@ -12,6 +12,7 @@ Pip lives in the corner of your screen. He gets to know you one flight at a time
 
 <p align="center">
   <a href="#first-flight">First flight</a> &nbsp; · &nbsp;
+  <a href="#trade-desk">Trade desk</a> &nbsp; · &nbsp;
   <a href="#in-the-cockpit">In the cockpit</a> &nbsp; · &nbsp;
   <a href="https://github.com/KuroBlossom/Pip/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="SUPPORT.md">Help &amp; privacy</a> &nbsp; · &nbsp;
@@ -48,17 +49,27 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 | **Hauling** | Pickup and delivery instructions from the mission text. On timed jobs, he estimates time left after the current jump. |
 | **Trouble** | Incoming hits, missiles, ship warnings and low vitals. Urgent calls take priority over chatter. |
 
+## Trade desk
+
+*“Pip, where’s the closest place to sell RMC?”*
+
+Ask while you fly. Pip can answer aloud and show up to three buyers beside his face. Follow up with *“I’ve got a hundred SCU”*, *“What about somewhere safer?”* or *“How much would I make?”* For 35 seconds after each answer, you can leave out “Pip”.
+
+Right-click **Trade desk** to type instead. Try a mixed load, tell him what you paid or set a price watch. Without a game connection, enter a city like Lorville as your starting point.
+
+Pip uses [UEX community market reports](https://uexcorp.space/api/documentation/). He compares buyers on your PC. Reports may be old, demand is an estimate and orbital distance leaves out the last leg. You supply your cargo. [How ranking, privacy and price watches work](SUPPORT.md#trade-desk).
+
 ## Hear Pip
 
 Pip speaks by default. His **Relay** voice comes through a simulated cockpit speaker. Listen for the difference between a shy hello and a warning on approach. Everything runs on your PC, even offline. No microphone or extra download is needed.
 
-Open **Settings → Voice** to change the volume or select a mood and click **Hear Pip**. Right-click Pip and toggle **Spoken voice** to mute him while keeping speech bubbles. **Face only** silences speech and hides the bubbles.
+Open **Settings → Voice & Mic** to set the volume from 0 to 100%. Pick a mood and click **Hear Pip** to preview the level before saving. At 0%, voice is silent. Sound effects use separate controls. Right-click Pip and toggle **Spoken voice** to mute him while keeping speech bubbles. **Face only** silences speech and hides the bubbles.
 
 <p align="center"><img src="assets/voice.png" width="660" alt="Relay voice settings with volume controls and five previews."></p>
 
 ## Talk to Pip
 
-**Settings → Mic → Listen for commands** is optional and starts off. Enable it, save and try *“Pip, are we there yet?”*, *“Pip, fuel check”* or *“Pip, mission report.”* You can even say *“Pip, have a snack.”* Add up to 32 of your own phrases.
+**Settings → Voice & Mic → Microphone** is optional and starts off. Enable it, save and try *“Pip, are we there yet?”*, *“Pip, fuel check”* or *“Pip, mission report.”* You can even say *“Pip, have a snack.”* Expand **Voice commands and custom phrases** to add up to 32 shortcuts.
 
 Recognition uses your default microphone and an installed English Windows speech recognizer. Pip saves no recordings or transcripts. Say *“Pip, stop listening”* to switch it off.
 
@@ -67,14 +78,14 @@ Recognition uses your default microphone and an installed English Windows speech
 1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
 2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. If you enable click-through, click his tray icon to unlock him.
 3. **Connect when you’re ready.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
-4. **Right-click Pip → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
+4. **Right-click Pip → Star Citizen → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
 
 <details>
 <summary><strong>See the settings</strong></summary>
 
 <p align="center"><img src="assets/settings.png" width="660" alt="Pip settings with optional pilot name, speech modes, speaking styles and greeting preferences."></p>
 
-Choose a speaking style, add up to **500 of your own lines** under **Sayings**, change Pip’s color or turn on **Alerts only** for warnings and the final countdown. Visit **Memory** to see how he’s settling in.
+Choose a personality, add up to **500 of your own lines** under **Companion → Custom sayings**, change Pip’s color or turn on **Alerts only** for warnings and the final countdown. Visit **Memory** to see how he’s settling in.
 
 </details>
 
@@ -82,13 +93,13 @@ Choose a speaking style, add up to **500 of your own lines** under **Sayings**, 
 
 **Already flying with 0.5?** Quit Pip, download the latest ZIP above and extract it into a new folder. Open the new **Pip.exe**. Your companion, settings and pairing stay with your Windows account.
 
-From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and verifies the update. Keep flying and reopen Pip when you’re ready. **Remind me later** waits until next launch. **Skip this version** waits for a newer release. Right-click Pip to check manually or turn off startup checks.
+From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and verifies the update. Keep flying and reopen Pip when you’re ready. **Remind me later** waits until next launch. **Skip this version** waits for a newer release. On 0.5.1 through 0.5.3, right-click Pip and choose **Check for updates**. Starting in 0.6.0, use **Settings → Check for updates** in the footer to check manually or turn off startup checks.
 
 ## What stays on your PC
 
-Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
+Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. When you use trading, UEX receives requests for the same public tables regardless of your location. Your game data and memories stay on your PC.
 
-There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation. It cannot remove a public GitHub issue.
+There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Memory → Reset Pip** clears his memory, preferences and pairing after confirmation. It cannot remove a public GitHub issue.
 
 [Storage and troubleshooting](SUPPORT.md) · [Contact @KuroBlossom for support or privacy questions](https://github.com/KuroBlossom/Pip/issues/new)
 
@@ -134,7 +145,7 @@ A push of a `vX.Y.Z` tag or publication of its GitHub release starts the build. 
 
 ## License
 
-Pip’s original software and documentation are available under the [MIT License](LICENSE). Pip uses its own reader for the published Star Citizen telemetry interface. The [RSI terms](third-party/StarCitizenSDK/LICENSE) and [notice](third-party/StarCitizenSDK/NOTICE) are preserved unchanged. They govern use of the game interface and any applicable RSI materials. Pip does not bundle the SDK viewer or game assets. Relay uses [KittenTTS 2 Nano](third-party/Kitten/README.md) under the [Apache License 2.0](third-party/Kitten/LICENSE.txt) and Microsoft ONNX Runtime. See [voice credits](docs/voices.txt) and the licenses and third-party notices included in the Windows ZIP.
+Pip’s original software and documentation are available under the [MIT License](LICENSE). The trading feature uses the [UEX API](https://uexcorp.space/api/documentation/). Pip uses its own reader for the published Star Citizen telemetry interface. The [RSI terms](third-party/StarCitizenSDK/LICENSE) and [notice](third-party/StarCitizenSDK/NOTICE) are preserved unchanged. They govern use of the game interface and any applicable RSI materials. Pip does not bundle the SDK viewer or game assets. Relay uses [KittenTTS 2 Nano](third-party/Kitten/README.md) under the [Apache License 2.0](third-party/Kitten/LICENSE.txt) and Microsoft ONNX Runtime. See [voice credits](docs/voices.txt) and the licenses and third-party notices included in the Windows ZIP.
 
 ---
 

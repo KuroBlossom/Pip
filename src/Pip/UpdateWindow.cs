@@ -109,7 +109,7 @@ sealed partial class Pet {
                     body.Text="Quit Pip and reopen it when you’re ready. Your current flight won’t be interrupted.";
                 }catch(OperationCanceledException){
                     heading.Text=request.IsCancellationRequested?"Download canceled":"Download timed out";
-                    body.Text="Open Check for updates to try again.";
+                    body.Text="Open Settings → Check for updates to try again.";
                 }catch(Exception err){
                     heading.Text="Update stopped";
                     body.Text=err is UnauthorizedAccessException or IOException?

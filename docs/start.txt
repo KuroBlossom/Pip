@@ -15,7 +15,7 @@ This portable build includes the .NET 10 Windows desktop runtime. Extract the fo
 Updates
 -------
 
-Pip checks the latest stable GitHub release at startup. GitHub receives your network request and Pip version, never your telemetry, profile or pairing. Right-click Pip or the tray icon and select Check for updates to check manually or switch off startup checks.
+Pip checks the latest stable GitHub release at startup. GitHub receives your network request and Pip version, never your telemetry, profile or pairing. Right-click Pip or the tray icon and select Settings → Check for updates in the footer to check manually or switch off startup checks.
 
 Choose Install to download the verified ZIP and replace only Pip.exe. Keep flying until you want to quit and reopen Pip. The previous executable stays next to Pip.exe as a .previous file. Skip this version silences just that release. Remind me later waits for the next launch. A manual check also shows skipped versions. Avoid running Pip from inside the ZIP or from a folder requiring administrator privileges.
 
@@ -24,7 +24,7 @@ Pip checks a public-key signature and SHA-256 before replacing the executable. T
 Meet Pip’s voice
 -----------------
 
-Relay is Pip’s voice. He speaks through a simulated cockpit speaker and changes his delivery with his mood. Right-click Pip and choose Settings → Voice. Choose a volume and an example, then select Hear Pip. Choose Save settings to keep your volume and speech preferences. The Spoken voice menu item lets you mute him quickly.
+Relay is Pip’s voice. He speaks through a simulated cockpit speaker and changes his delivery with his mood. Right-click Pip and choose Settings → Voice & Mic. Move the voice slider between 0 and 100%, choose a mood, then select Hear Pip. At 0%, voice is muted. The old Soft, Normal and Loud levels carry over at 43%, 72% and 100%. Choose Save settings to keep your volume and speech preferences. The Spoken voice menu item lets you mute him quickly.
 
 Spoken lines follow the speech choices under Companion. Face only mutes them. Sound effects remain a separate option. Listening for commands has its own permission and can stay off. Pip ignores voice commands during playback and briefly afterwards, except for Stop listening.
 
@@ -35,8 +35,8 @@ Getting started
 
 • Right-click the face or tray icon and choose Settings. Drag the face to move it, scroll to resize or click to pet Pip. Choose Feed Pip from the same menu to give him a snack. Click the tray icon to unlock a click-through face.
 • Choose Verbose for full reactions and idle remarks. Non-verbose keeps short callouts and skips casual chatter. Alerts only keeps warnings and the final countdown. Face only hides all automatic text. Sound is independent.
-• In Companion, add a pilot name or callsign if you like. Pip uses it when addressing you in speech and on screen, including warnings. It stays on this PC. Try the examples under Voice to hear it before saving. Clear the name and save to go back to “pilot”.
-• Choose a speaking style and remark frequency. Your choices leave his bond and expressiveness intact. On the Sayings tab, enter up to 500 short lines of your own. Use {name} to include your pilot name. It becomes “pilot” when the field is blank. Direct greetings such as “Hey, pilot!” also use the name. Pip shuffles these lines into the active personality’s rotation. Keep private details out of the lines you add. They may be visible to anyone looking at your screen.
+• In Companion, add a pilot name or callsign if you like. Pip uses it when addressing you in speech and on screen, including warnings. It stays on this PC. Try the examples under Voice & Mic to hear it before saving. Clear the name and save to go back to “pilot”.
+• Choose a speaking style and remark frequency. Your choices leave his bond and expressiveness intact. Under Companion → Custom sayings, enter up to 500 short lines of your own. Use {name} to include your pilot name. It becomes “pilot” when the field is blank. Direct greetings such as “Hey, pilot!” also use the name. Pip shuffles these lines into the active personality’s rotation. Keep private details out of the lines you add. They may be visible to anyone looking at your screen.
 • Flight HUD controls mission updates, quantum timing, weapon and shield alerts, readings and chirps. Appearance controls face color, size, motion, click-through and window placement behavior. Choose Save settings to apply changes.
 • Open Memory to see your bond, activity, recent reactions and current mission. A new Pip starts shy. Time together, petting and feeding build trust. Petting and feeding always get a reaction when it’s safe. They count toward trust at most once every minute for pets and every three minutes for food.
 
@@ -49,18 +49,31 @@ The mission text comes from the game. Pip recognizes common English freight, pic
 
 On timed jobs Pip can estimate time left after the current jump by subtracting its ETA from the contract clock. This excludes landing, unloading and any further travel. The destination of a jump may be unrelated to the job.
 
+Trade desk
+----------
+
+Right-click Pip → Trade desk to type, or enable Microphone and ask “Pip, where’s the closest place to sell RMC?” Say each letter separately. The desk can stay closed. After each answer you have 35 seconds for a follow-up without saying “Pip”. With the desk focused you can also ask a complete sale question directly. The recognizer accepts supported English phrases. Check numbers in the desk or type a correction.
+
+Try “I have 32 SCU of RMC and 8 of gold”, “anything closer?”, “the second one”, “how far is it?” or “clear filters”. You supply your cargo. Best fit weighs gross, forecast demand, report age and travel. Gross assumes a full sale. “I paid 5000” means per SCU. “I paid 100000 total” uses your current quantity. Profit excludes fuel and fees.
+
+Pip uses recent telemetry when available. Enter a city and choose Set to override it, or Live to resume. Distance compares orbital regions. Rough time assumes 0.15 GM/s and four minutes per system crossing, excluding takeoff, local travel and landing. Safer suggestions use UEE city terminals in Stanton. Pip cannot assess local threats. Verify prices and demand at the terminal.
+
+“Let me know when RMC hits 8000” sets one session watch. It checks immediately and about every 30 minutes while Pip is running even with the desk closed. It alerts once if a report under 24 hours old meets the price and demand threshold. Say “stop watching” to cancel. New trip clears the conversation, cargo, filters, manual starting point and watch.
+
+Trading loads public UEX tables from api.uexcorp.uk over HTTPS. UEX sees the network request, IP address and Pip version. Everyone requests the same tables. No microphone input, location, question, pairing, pilot name or game data goes to UEX. Calculations are local and trading data stays in memory until exit. Reports may be old. See https://uexcorp.space/api/documentation/ for the data source.
+
 Optional Star Citizen connection
 ---------------------------------
 
 1. In the game open Options → Comms, FOIP, VR & Head Tracking. Set Local Services Access to Local Only and enable Game Telemetry. Leave Game Telemetry Actions and debug information off.
-2. Right-click Pip and choose Connect to Star Citizen. Enter only the Game Telemetry Passphrase directly in Pip. Never use your account password.
+2. Right-click Pip and choose Star Citizen → Connect to Star Citizen. Enter only the Game Telemetry Passphrase directly in Pip. Never use your account password.
 3. Select Save & connect to remember it on this PC. Uncheck the box for a one-time connection. Pip reconnects automatically while running if you chose to save. Use Pause auto-connect or Disconnect to stop. Borderless or windowed mode may be needed to see Pip.
 4. For quantum travel, the HUD shows calibration, time and distance when available. It uses observed time if the ETA is missing. Distance switches from m and km to MM (megameters), GM (gigameters) and TM (terameters) as range increases. Longer jumps have reminders near 30 and 10 seconds. End-of-jump time does not establish arrival at the planned destination.
 
 Optional microphone commands
 ------------------------------
 
-Settings → Mic → Listen for commands enables local English recognition using your default microphone. Save, then try “Pip, mission report”, “Pip, fuel check”, “Pip, are we there yet” or “Pip, stop listening”. Add up to 32 aliases like “jump time = are we there yet”. Pip can answer aloud and sends no game inputs.
+Settings → Voice & Mic → Microphone enables local English recognition using your default microphone. Save, then try “Pip, mission report”, “Pip, fuel check”, “Pip, are we there yet” or “Pip, stop listening”. Expand Voice commands and custom phrases to add up to 32 aliases like “jump time = are we there yet”. Pip can answer aloud and sends no game inputs.
 
 
 Privacy and removal
@@ -74,7 +87,7 @@ Your bond, settings, custom sayings, activity summaries, care and visit times, c
 
 Upgrading keeps your existing Pip and pairing. If an earlier build had multiple companions, only the active companion is used and a local copy of the old save is kept for recovery.
 
-Use Forget passphrase to remove the current pairing. Settings → Reset Pip asks for confirmation, then clears memories, preferences, custom sayings, saved pairings and prior Pip save backups on this Windows account. Pip starts fresh and needs pairing again. To remove all local data manually, quit Pip from the tray and delete %LOCALAPPDATA%\PipFace. To uninstall, delete the extracted app folder. The .NET runtime may cache extracted libraries under %TEMP%\.net\Pip.
+Use Forget passphrase to remove the current pairing. Settings → Memory → Reset Pip asks for confirmation, then clears memories, preferences, custom sayings, saved pairings and prior Pip save backups on this Windows account. Pip starts fresh and needs pairing again. To remove all local data manually, quit Pip from the tray and delete %LOCALAPPDATA%\PipFace. To uninstall, delete the extracted app folder. The .NET runtime may cache extracted libraries under %TEMP%\.net\Pip.
 
 Support and privacy
 -------------------

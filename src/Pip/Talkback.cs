@@ -23,7 +23,7 @@ sealed class Talkback:IDisposable {
     public bool IgnoreEcho{get{lock(sync)return playing!=null||Environment.TickCount64<quietThrough;}}
     public bool Previewing{get{lock(sync)return next?.Preview==true||current?.Preview==true;}}
     public void Speak(string text,Delivery mood,int volume,bool preview=false){
-        if(string.IsNullOrWhiteSpace(text))return;
+        if(volume<=0||string.IsNullOrWhiteSpace(text))return;
         lock(sync){
             if(closed)return;
             if(!preview&&Previewing&&mood!=Delivery.Warning)return;
@@ -90,6 +90,6 @@ sealed partial class Pet {
             b.M.Furious||b.Expression is Face.Fuming or Face.Sulk?Delivery.Grumpy:
             b.Expression is Face.Shy or Face.Sleep or Face.Teary||b.M.Shy&&cue is Event.Hello or Event.Pat?Delivery.Bashful:
             b.Expression is Face.Grin or Face.Wink or Face.Kiss or Face.Nibble||cue is Event.Snack or Event.Hello or Event.Home or Event.Objective?Delivery.Happy:Delivery.Normal;
-        talkback.Speak(text,mood,p.VoiceVolume);
+        talkback.Speak(text,mood,p.VoiceVolumePercent);
     }
 }

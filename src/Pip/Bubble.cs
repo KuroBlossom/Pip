@@ -44,12 +44,13 @@ sealed partial class Pet {
     void ClearTelemetry(){
         bool active=route.HasValue||senses.HasValue||mission.HasValue||b.Memory.ConnectedUntil>=0;
         mission=null;missionUntil=0;b.Memory.Clear();gunUntil=0;
-        route=null;senses=null;
+        route=null;senses=null;tradingFix=null;
         if(active)Dismiss(true);
     }
     void ApplyTelemetry(LinkUpdate update){
         if(update.Stage!=Stage.Online){ClearTelemetry();return;}
         if(!update.Playing&&(senses!=null||mission!=null||b.Memory.ConnectedUntil>=0))ClearTelemetry();
+        tradingFix=update.Playing?update.TradingFix:null;
         UpdateMission(update);
         senses=update.Senses;sensedAt=b.Now;
         if(senses?.Shooting==true)gunUntil=b.Now+.24;
@@ -158,7 +159,7 @@ sealed partial class Pet {
         var area=Forms.Screen.FromHandle(hwnd).WorkingArea;
         var scale=VisualTreeHelper.GetDpi(this);
         double font=Clamp(15.6+(p.Size-112)/82.0,15.6,19);
-        double ideal=job.HasValue?Clamp(p.Size+184,352,418):nav.HasValue?Clamp(p.Size+149,322,386):Clamp(p.Size+118,270,368);
+        double ideal=detail?.StartsWith("UEX   ")==true?400:job.HasValue?Clamp(p.Size+184,352,418):nav.HasValue?Clamp(p.Size+149,322,386):Clamp(p.Size+118,270,368);
         var drawing=new Balloon(message??"",message==null?0:speech.Priority,font,scale.PixelsPerDip,
             Min(area.Width/scale.DpiScaleX-12,ideal),nav,detail,job);
         bool visible=bubble.IsVisible;

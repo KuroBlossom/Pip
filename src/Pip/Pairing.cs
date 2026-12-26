@@ -98,7 +98,7 @@ static class GameListener {
 }
 
 enum Stage { Offline, Waiting, Connecting, Online, Retry, Denied, Unreadable, Incompatible, Ended }
-readonly record struct LinkUpdate(Stage Stage,string Text,Event? Cue=null,bool Playing=false,Route? Panel=null,string? Detail=null,Impression? Senses=null,bool Started=false,MissionView? Mission=null);
+readonly record struct LinkUpdate(Stage Stage,string Text,Event? Cue=null,bool Playing=false,Route? Panel=null,string? Detail=null,Impression? Senses=null,bool Started=false,MissionView? Mission=null,LocalFix? TradingFix=null);
 
 static class LinkPump {
     public static async Task Run(Pairing vault,string? once,Action<LinkUpdate> post,CancellationToken stop
@@ -157,7 +157,7 @@ static class LinkPump {
                     lastJob=reactions.Mission?.Job;hasPanel=nextPanel;shown=now;
                     inGame=s.HasPilot;
                     last=Stage.Online;
-                    post(new(Stage.Online,s.HasPilot?"Connected   •   In game":"Connected   •   Waiting for pilot",e,s.HasPilot,reactions.Panel,reactions.Detail,reactions.Senses,reactions.Started,reactions.Mission));
+                    post(new(Stage.Online,s.HasPilot?"Connected   •   In game":"Connected   •   Waiting for pilot",e,s.HasPilot,reactions.Panel,reactions.Detail,reactions.Senses,reactions.Started,reactions.Mission,s.TradingFix));
                 },stop
 #if TESTING
                  ,port

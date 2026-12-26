@@ -6,7 +6,7 @@ namespace Pocket;
 sealed partial class Pet {
     internal void VoiceSettings(){
         ShowPreferences();
-        if(preferences!=null)((System.Windows.Controls.RadioButton)preferences.Tabs.Children[5]).IsChecked=true;
+        preferences?.SelectAudio();
     }
     bool replacing;
 

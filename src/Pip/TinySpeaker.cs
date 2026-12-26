@@ -194,6 +194,19 @@ sealed class TinySpeaker : IDisposable {
         if(samples.Length<1200||samples.Length>24000*40||samples.Any(x=>!float.IsFinite(x)))throw new InvalidDataException("No speech");
         return samples;
     }
+#if TESTING
+    internal static void VerifyGain(){
+        var input=Enumerable.Range(0,12000).Select(i=>(float)(.45*Sin(i*.017))).ToArray();
+        double peak=0;
+        foreach(int level in new[]{100,72,57,43,2,1,0}){
+            var bytes=Finish(input,1.0,Delivery.Normal,level,false);
+            int maximum=0;
+            for(int i=44;i<bytes.Length;i+=2)maximum=Max(maximum,Abs((int)BitConverter.ToInt16(bytes,i)));
+            if(level==100)peak=maximum;
+            if(peak==0||Abs(maximum-peak*level/100d)>1)throw new Exception("Voice gain "+level);
+        }
+    }
+#endif
     static byte[] Finish(float[] wave,double shift,Delivery mood,int volume,bool question){
         const int hz=24000;
         int start=Array.FindIndex(wave,v=>Abs(v)>.006f);
@@ -248,7 +261,7 @@ sealed class TinySpeaker : IDisposable {
                 Min(1,Min(i,Max(0,(end-at)/shift))/135.0);
             voiced[i]=y;power+=y*y;peak=Max(peak,Abs(y));
         }
-        var gain=Min(.88/Max(.001,peak),.133/Max(.001,Sqrt(power/count)))*(volume switch{0=>.43,2=>1.0,_=>.72});
+        var gain=Min(.88/Max(.001,peak),.133/Max(.001,Sqrt(power/count)))*(Clamp(volume,0,100)/100d);
         using var ms=new MemoryStream();using var writer=new BinaryWriter(ms);
         writer.Write(0x46464952);writer.Write(36+2*count);writer.Write(0x45564157);
         writer.Write(0x20746d66);writer.Write(16);writer.Write((short)1);writer.Write((short)1);

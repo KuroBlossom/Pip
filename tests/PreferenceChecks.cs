@@ -11,15 +11,24 @@ namespace Pocket;
 
 static class PreferenceChecks {
     internal static void Check(){
+        TinySpeaker.VerifyGain();
         var migrated=Profile.Parse("{\"Size\":184,\"Tone\":2,\"Spoken\":false,\"VoiceVolume\":2,\"VoiceShortcuts\":[\"check now = weather report\",\"jump time = are we there yet\"]}");
-        if(migrated.Spoken||migrated.VoiceVolume!=2||migrated.VoiceShortcuts.Length!=1||migrated.VoiceShortcuts[0]!="jump time = are we there yet")throw new Exception("Voice migration");
+        if(migrated.Spoken||migrated.VoiceVolumePercent!=100||migrated.VoiceShortcuts.Length!=1||migrated.VoiceShortcuts[0]!="jump time = are we there yet")throw new Exception("Voice migration");
+        foreach(int n in new[]{0,1,2,19,43,71,72,99,100}){
+            var profile=new Profile{VoiceVolumePercent=n};
+            var back=Profile.Parse(JsonSerializer.Serialize(profile));
+            if(back.VoiceVolumePercent!=n)throw new Exception("Exact volume roundtrip "+n);
+        }
+        if(Profile.Parse("{\"Size\":184,\"VoiceVolume\":1}").VoiceVolumePercent!=72||
+           Profile.Parse("{\"Size\":184,\"VoiceVolumePercent\":155}").VoiceVolumePercent!=100||
+           Profile.Parse("{\"Size\":184,\"VoiceVolumePercent\":-5}").VoiceVolumePercent!=0)throw new Exception("Volume migration");
         foreach(int oldTone in new[]{0,1,2}){
             var old=Profile.Parse("{\"Size\":184,\"RadioTone\":"+oldTone+",\"CockpitVoice\":false,\"VoiceVolume\":0,\"Spoken\":false}");
             var save=JsonSerializer.Serialize(old);
-            if(old.Spoken||old.VoiceVolume!=0||save.Contains("RadioTone")||save.Contains("CockpitVoice"))throw new Exception("Retired voice settings");
+            if(old.Spoken||old.VoiceVolumePercent!=43||save.Contains("RadioTone")||save.Contains("CockpitVoice"))throw new Exception("Retired voice settings");
         }
         var older=Profile.Parse("{\"Size\":184}");
-        if(!older.Spoken||older.VoiceVolume!=1||older.VoiceCommands)throw new Exception("Existing profile voice defaults");
+        if(!older.Spoken||older.VoiceVolumePercent!=72||older.VoiceCommands)throw new Exception("Existing profile voice defaults");
         if(!TinySpeaker.Expand("QT 02:07").Contains("two minutes, seven seconds")||
            !TinySpeaker.Expand("01:01:01").Contains("one hour, one minute, one second"))throw new Exception("Speak time");
         var p=new Profile();var m=p.Current;
@@ -72,12 +81,18 @@ sealed partial class Pet {
         ShowPreferences();
         var ui=preferences!;
         if(menu.Items.Cast<System.Windows.Forms.ToolStripItem>().Any(i=>i.Text is "Play" or "Pilot" or "Take a nap" or "How are you?"))throw new Exception("Simulation visible");
+        Populate();
+        var labels=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Select(x=>x.Text).Skip(1);
+        if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
+        var link=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Single(m=>m.Text=="Star Citizen");
+        if(link.DropDownItems.Count==0||ui.UpdatesButton.Visibility!=Visibility.Visible||ui.VersionText.Text!="Pip "+Updates.Current)throw new Exception("Settings shortcuts");
+        VoiceSettings();if(!ui.VoicePage.IsVisible)throw new Exception("Audio tab shortcut");
         ui.RunReview();
         if(p.Current.PilotName!="Nova"||message!=null)throw new Exception("Save name in quiet mode");
         if(p.VoiceCommands||listener!=null||p.VoiceShortcuts.Length!=1)throw new Exception("Command preferences");
         if(p.Current.Speech!=Talk.NonVerbose||p.Current.Sayings.Length!=2||!p.ClickThrough||p.Size!=152||p.FollowCursor)throw new Exception("Save preferences");
         ShowPreferences();preferences!.CancelReview();
-        if(p.Current.Speech!=Talk.NonVerbose||p.Current.Sayings.Length!=2||p.Current.PilotName!="Nova")throw new Exception("Cancel preferences");
+        if(p.VoiceVolumePercent!=57||p.Current.Speech!=Talk.NonVerbose||p.Current.Sayings.Length!=2||p.Current.PilotName!="Nova")throw new Exception("Cancel preferences");
         ShowPreferences();preferences!.SaveName("Sol");
         if(message?.Contains("Sol")!=true||p.Current.PilotName!="Sol")throw new Exception("Greet with new name");
         ShowPreferences();preferences!.SaveName("Ari",false);
@@ -93,6 +108,7 @@ sealed partial class Pet {
 }
 internal partial class Preferences {
     internal void RunReview(){
+        if(pages.Length!=5||Tabs.Children.Count!=5||Sayings.IsExpanded||Commands.IsExpanded)throw new Exception("Settings navigation");
         Select(Voices,1);
         for(int i=0;i<pages.Length;i++){
             Select(Tabs,i);UpdateLayout();
@@ -108,7 +124,7 @@ internal partial class Preferences {
         Lines.Text+="\r\nOne too many";
         if(ValidateLines())throw new Exception("Custom library limit");
         Lines.Text=new string('Z',81);Commit();
-        if(!IsVisible||Index(Tabs)!=1)throw new Exception("Long line validation");
+        if(!IsVisible||Index(Tabs)!=0||!Sayings.IsExpanded)throw new Exception("Long line validation");
         Lines.Text="First\r\n\r\nSecond\r\nfirst";
         if(CallMe.Text!=""||NamePrompt.Visibility!=Visibility.Visible)throw new Exception("No implicit pilot name");
         CallMe.Text=" Nova ";
@@ -123,20 +139,25 @@ internal partial class Preferences {
         Select(Moods,0);
         if(Mic.IsChecked!=false)throw new Exception("Field defaults");
 
-        if(Spoken.IsChecked!=true||Index(Volumes)!=1)throw new Exception("Voice defaults");
-        Select(Volumes,0);Spoken.IsChecked=false;
+        if(Spoken.IsChecked!=true||Volume.Value!=72)throw new Exception("Voice defaults");
+        SelectMic();UpdateLayout();
+        Volume.Value=0;
+        if(Index(Tabs)!=1||Audition.IsEnabled||VolumeValue.Text!="0%")throw new Exception("Zero volume");
+        Volume.Value=57;
+        if(!Audition.IsEnabled||VolumeValue.Text!="57%")throw new Exception("Adjust volume");
+        Spoken.IsChecked=false;
 
         Shortcuts.Text="bad phrase";Commit();
-        if(!IsVisible||Index(Tabs)!=6)throw new Exception("Shortcut validation");
+        if(!IsVisible||Index(Tabs)!=1||!Commands.IsExpanded)throw new Exception("Shortcut validation");
         Shortcuts.Text="jump time = are we there yet";
         Select(SpeechRow,1);Through.IsChecked=true;CursorLook.IsChecked=false;
         if(RateRow.IsEnabled)throw new Exception("Non-verbose frequency");
         Commit();
     }
     internal void CancelReview(){
-        if(Spoken.IsChecked!=false||Index(Volumes)!=0)throw new Exception("Saved spoken voice");
+        if(Spoken.IsChecked!=false||Volume.Value!=57)throw new Exception("Saved spoken voice");
         if(Index(SpeechRow)!=1||CallMe.Text!="Nova")throw new Exception("Reload choice");
-        CallMe.Text="Changed";
+        Volume.Value=13;CallMe.Text="Changed";
         Select(SpeechRow,0);Lines.Text="";Close();
     }
     internal void SaveName(string name,bool greet=true){

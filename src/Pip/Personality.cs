@@ -87,7 +87,9 @@ sealed class Profile {
     public int Format {get;set;}=4;
     public bool CheckUpdates {get;set;}=true;
     public bool Spoken {get;set;}=true;
-    public int VoiceVolume {get;set;}=1;
+    // Retain the closest legacy preset for people who reopen an older executable.
+    public int VoiceVolumePercent {get;set;}=72;
+    public int VoiceVolume=>VoiceVolumePercent<58?0:VoiceVolumePercent<86?1:2;
     public bool VoiceCommands {get;set;}
     public string[] VoiceShortcuts {get;set;}=Array.Empty<string>();
     public string? SkippedUpdate {get;set;}
@@ -125,7 +127,10 @@ sealed class Profile {
             (raw.ValueKind!=JsonValueKind.Object||!raw.TryGetProperty("Seed",out _)))throw new JsonException();
         var m=p.Current;
         if(m==null||!m.Valid)throw new JsonException();
-        p.VoiceVolume=Clamp(p.VoiceVolume,0,2);
+        if(!root.TryGetProperty(nameof(VoiceVolumePercent),out _)&&
+            root.TryGetProperty(nameof(VoiceVolume),out var legacy)&&legacy.ValueKind==JsonValueKind.Number&&legacy.TryGetInt32(out int level))
+            p.VoiceVolumePercent=level switch{<=0=>43,>=2=>100,_=>72};
+        p.VoiceVolumePercent=Clamp(p.VoiceVolumePercent,0,100);
         m.PilotName=Mind.CleanPilotName(m.PilotName);
         if((!root.TryGetProperty("Format",out var version)||version.GetInt32()<3)&&m.Speech==Talk.NonVerbose){
             m.Speech=Talk.Verbose;m.Remarks=Frequency.Often;

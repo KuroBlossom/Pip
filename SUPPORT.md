@@ -8,7 +8,7 @@ Click Pip’s tray icon to bring him back and unlock mouse input. Right-click th
 
 Start Star Citizen on the same PC. Under **Options → Comms, FOIP, VR & Head Tracking**, set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
 
-Right-click Pip, choose **Connect to Star Citizen** and enter the current **Game Telemetry Passphrase**. Never enter your account password. Use **Save & connect** for automatic reconnection while Pip runs. For one session, uncheck the remember option. If the game’s passphrase changes, use **Forget passphrase** before pairing again.
+Right-click Pip, choose **Star Citizen → Connect to Star Citizen** and enter the current **Game Telemetry Passphrase**. Never enter your account password. Use **Save & connect** for automatic reconnection while Pip runs. For one session, uncheck the remember option. If the game’s passphrase changes, use **Forget passphrase** before pairing again.
 
 ## I can see Pip but there’s no timer
 
@@ -18,11 +18,21 @@ Right-click Pip, choose **Connect to Star Citizen** and enter the current **Game
 
 ## Voice and names
 
-Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen. In **Sayings**, use `{name}` to include your name. It falls back to “pilot” when blank. The wake word is always “Pip”.
+Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen. In **Companion → Custom sayings**, use `{name}` to include your name. It falls back to “pilot” when blank. Start a voice request with “Pip”. Trading also supports short follow-ups without the wake word.
 
-**Hearing Pip.** Relay is on by default. Try **Settings → Voice → Hear Pip**. Check **Let Pip speak**, the voice volume, your Windows audio output and the **Companion** speech setting. **Face only** hides automatic messages and silences speech. You can mute **Spoken voice** independently of sound effects. The first line can take a moment to load. Speech is generated locally, and unusual names may sound different than expected.
+**Hearing Pip.** Relay is on by default. Try **Settings → Voice & Mic → Hear Pip**. Check **Let Pip speak**, the **Voice volume** slider (0% mutes speech), your Windows audio output and the **Companion** speech setting. **Face only** hides automatic messages and silences speech. You can mute **Spoken voice** independently of sound effects. The first line can take a moment to load. Speech is generated locally, and unusual names may sound different than expected.
 
-**Talking to Pip.** The microphone starts off. Enable **Settings → Mic → Listen for commands** and save. Check the status there and verify Windows microphone access and local English speech recognition. Wait for Pip to finish speaking and say the whole phrase together. For a custom shortcut, try `jump time = are we there yet` and say “Pip, jump time”. Pip does not send game controls. Say “Pip, stop listening” or use the tray menu to turn listening off.
+**Talking to Pip.** The microphone starts off. Enable **Settings → Voice & Mic → Microphone** and save. Check the status there and verify Windows microphone access and local English speech recognition. Wait for Pip to finish speaking and say the whole phrase together. Expand **Voice commands and custom phrases** for shortcuts. Try `jump time = are we there yet` and say “Pip, jump time”. Pip does not send game controls. Say “Pip, stop listening” or use the tray menu to turn listening off.
+
+## Trade desk
+
+**First question.** Right-click **Trade desk** to type or enable **Microphone** and say “Pip, where’s the closest place to sell RMC?” Say R, M and C separately. Voice uses a local English grammar with supported phrasings. After a trading answer you have 35 seconds for follow-ups. When the desk has focus, a complete sale question can also work without “Pip”. Check the cargo and numbers in the desk if recognition sounds wrong.
+
+**Location.** Pip uses a recent game location when available. If he can’t place you, answer with a city or enter a location and click **Set**. The override lasts until **Live**, **New trip** or quit. The closest match uses reported orbital distances and prefers a matching city within the same orbit. Flight times assume 0.15 GM/s and four minutes per system crossing. Takeoff, local travel and landing are extra. A safer suggestion filters to UEE city terminals in Stanton. Pip cannot detect threats.
+
+**Cargo.** Say “I have 32 SCU of RMC and 8 of gold”. Compare up to eight materials at a single terminal. Enter your amounts because Pip cannot see your cargo grid. Best fit weighs price, estimated demand, report age and travel. Ask for “highest price”, “freshest report”, “avoid Pyro” or “clear filters”. Click a buyer or say “the second one” to focus follow-ups. Gross assumes a full sale. “I paid 5000” is per SCU. “I paid 100000 total” applies to the current amount. Profit excludes fees and fuel.
+
+**Price watch.** Try “let me know when RMC hits 8000”. A new watch replaces the previous one. It checks immediately and roughly every 30 minutes while Pip runs, including with the desk closed. It alerts once for a matching price with enough forecast demand and a report less than 24 hours old. Say “stop watching” or choose **Cancel watch** to stop. Zero or missing demand is unconfirmed. The oldest record determines age for a mix. Check the terminal before committing.
 
 ## Earlier weather studies
 
@@ -36,7 +46,7 @@ Your GitHub username and answers become public only when you submit the issue. K
 
 ## How do I update?
 
-Use the [latest Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip). Starting with 0.5.1, you can also right-click the face or tray icon and choose **Check for updates**. A manual check shows a skipped release again. Clear **Check GitHub when Pip opens** to disable automatic checks.
+Use the [latest Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip). In 0.6.0 and later, right-click Pip and choose **Settings → Check for updates** in the footer. In 0.5.1 through 0.5.3, choose **Check for updates** directly from the right-click menu. A manual check shows a skipped release again. Clear **Check GitHub when Pip opens** to disable automatic checks.
 
 Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP address and the current app version. The update request contains no game data or passphrases. Before installing, Pip verifies the release signature, file size and SHA-256 hash. This is separate from Windows publisher verification. The EXE has no Windows publisher certificate.
 
@@ -48,7 +58,11 @@ This is Pip’s privacy policy. [Update checks](#how-do-i-update) contact GitHub
 
 Pip uses your mouse position for optional glances and reads local game telemetry for reactions. He keeps the briefing in memory while tracked and connected. Settings, optional pilot name, voice shortcuts, custom lines, bond, counters, recent visit and care times, and learned habits stay under `%LOCALAPPDATA%\PipFace`. There is one Pip per Windows account. The app sends no telemetry to the developer and saves no microphone recordings or transcripts.
 
-Windows protects a remembered telemetry phrase for the current Windows account. **Pause auto-connect** stops reconnection. **Forget passphrase** removes the current pairing. **Settings → Reset Pip** asks for confirmation before clearing memories, preferences, sayings, saved pairings and old Pip backups. This cannot be undone.
+**Trading and UEX.** A trading request can download [public price](https://uexcorp.space/api/documentation/id/get_commodities_prices_all/), terminal, commodity and [orbital tables](https://uexcorp.space/api/documentation/id/get_orbits_distances/) from api.uexcorp.uk over HTTPS. UEX sees the network request, IP address and app version. Pip uses the same requests for everyone, with no game data, pilot name, location, questions or cargo attached. It compares reports locally. The in-memory feed is reused for 30 minutes and manual refreshes are rate limited. If a refresh fails, older quotes can be shown with an offline warning.
+
+Closing Trade desk clears its visible chat when the window is discarded. Filters, cargo, selected offers, manual starting point and a price watch can stay in memory until **New trip** or exit. Quitting clears the market cache as well. Trading history is never written to your profile.
+
+Windows protects a remembered telemetry phrase for the current Windows account. **Pause auto-connect** stops reconnection. **Forget passphrase** removes the current pairing. **Settings → Memory → Reset Pip** asks for confirmation before clearing memories, preferences, sayings, saved pairings and old Pip backups. This cannot be undone.
 
 To uninstall, quit Pip and delete his extracted folder. To remove remaining local saves, also remove `%LOCALAPPDATA%\PipFace`.
 

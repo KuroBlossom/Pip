@@ -105,6 +105,7 @@ partial struct Sample {
     public long? Balance;
     public int? Crime,Intox;
     public string? Place;
+    public LocalFix? TradingFix;
     public Event? Life;
     public static Sample Read(ReadOnlySpan<byte> bytes){
         Proto packet=new(bytes);Sample s=new();
@@ -157,17 +158,28 @@ partial struct Sample {
                 s.Armistice=location.UInt(3)!=0;
                 s.Crime=(int)actor.UInt(8);
                 int level=0;
+                var names=new System.Text.StringBuilder();
+                string system="";
                 while(location.Next()){
                     if(location.Field!=1||location.Wire!=2)continue;
                     var place=new Proto(location.Bytes);
                     string id=place.Text(1),name=place.Text(2);
+                    if(level<12){
+                        if(id.Length>0)names.Append(id).Append('|');
+                        if(name.Length>0)names.Append(name).Append('|');
+                    }
                     if(level++==0){
+                        foreach(var candidate in new[]{"Stanton","Pyro","Nyx"})
+                            if(id.StartsWith(candidate,StringComparison.OrdinalIgnoreCase)||name.StartsWith(candidate,StringComparison.OrdinalIgnoreCase)){
+                                system=candidate;break;
+                            }
                         s.HasLocation=id.Length+name.Length>0;
                         s.Pyro=id.StartsWith("Pyro",StringComparison.OrdinalIgnoreCase)||name.Equals("Pyro",StringComparison.OrdinalIgnoreCase)||name.Equals("Pyro system",StringComparison.OrdinalIgnoreCase);
                     }else if(level>=3 && id.Length+name.Length>0){
                         s.Place=id.Length>0?id:name;
                     }
                 }
+                if(s.HasLocation&&!s.Quantum)s.TradingFix=new LocalFix(system,names.ToString());
             }
         }
         if(!s.HasHeader)throw new InvalidDataException("Missing stream header.");

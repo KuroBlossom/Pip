@@ -25,7 +25,7 @@ internal partial class Preferences : Window {
     readonly System.Windows.Threading.DispatcherTimer pulse=new();
     readonly Brain? brain;
     readonly Func<MissionView?>? getMission;
-    internal Func<string>? ListenerText;
+    internal Func<string>? ListenerText,UpdateText;
     internal Talkback? Speaker;
     (string,Delivery) PreviewText(){
         var name=Mind.CleanPilotName(CallMe.Text);
@@ -41,16 +41,19 @@ internal partial class Preferences : Window {
     void UpdateSpeaker(){
         string state=Speaker?.Status??"";
         Audition.Content=Speaker?.Previewing==true?"Stop preview":"Hear Pip";
-        SpeakerStatus.Text=state.Length>0?state:TalkModes[Index(SpeechRow)]==Talk.Off?
+        int level=(int)Volume.Value;
+        VolumeValue.Text=level+"%";
+        Audition.IsEnabled=level>0||Speaker?.Previewing==true;
+        SpeakerStatus.Text=state.Length>0?state:level==0?"Muted at 0%. Raise the slider to hear Pip.":TalkModes[Index(SpeechRow)]==Talk.Off?
             "Face only mutes spoken lines. You can still hear Pip here.":
-            "Speech runs on this PC. It follows Companion’s speech setting. No microphone needed.";
+            "Relay   /   Cockpit speaker   ·   Voice runs locally and needs no microphone.";
     }
     void PreviewSpeaker(){
         if(Speaker==null)return;
         if(Speaker.Previewing){Speaker.Stop(true);UpdateSpeaker();return;}
         if(Speaker.Active){SpeakerStatus.Text="Let Pip finish first.";return;}
         var (line,mood)=PreviewText();
-        Speaker.Speak(line,mood,Index(Volumes),true);UpdateSpeaker();
+        Speaker.Speak(line,mood,(int)Volume.Value,true);UpdateSpeaker();
     }
     void SetUpCommands(){
         Shortcuts.TextChanged+=(_,_)=>ValidateShortcuts();
@@ -67,8 +70,6 @@ internal partial class Preferences : Window {
         if(VoicePage.Visibility==Visibility.Visible){
             UpdateSpeaker();
             PreviewLine.Text=PreviewText().Item1;
-        }
-        if(MicPage.Visibility==Visibility.Visible){
             MicState.Text=Mic.IsChecked!=live.VoiceCommands?(Mic.IsChecked==true?"Save to start listening.":"Save to stop listening."):
                 ListenerText?.Invoke()??"Microphone off";
             MicState.ToolTip=MicState.Text;
@@ -76,6 +77,7 @@ internal partial class Preferences : Window {
     }
     void RecallMemory(){
         RefreshAudio();
+        UpdatesButton.Content=UpdateText?.Invoke()??"Check for updates…";
         static string Count(int n,string noun)=>n+" "+noun+(n==1?"":"s");
         PilotName.Text=pilot.Bond+"    /    "+Count(pilot.Jumps,"jump")+" together" + (pilot.Close?"    ♥":"");
         if(!MemoryPage.IsVisible){Briefing.Text="";return;}
@@ -104,6 +106,8 @@ internal partial class Preferences : Window {
             "No active mission data. Pip follows the contract you track in Star Citizen.";
     }
     static void Select(Panel row,int index)=>((RadioButton)row.Children[index]).IsChecked=true;
+    internal void SelectAudio()=>Select(Tabs,1);
+    internal void SelectMic(){SelectAudio();Mic.Focus();Mic.BringIntoView();}
     internal void SetVoiceMode(Talk value)=>Select(SpeechRow,Array.IndexOf(TalkModes,value));
     static int Index(Panel row)=>row.Children.OfType<RadioButton>().Select((x,i)=>x.IsChecked==true?i:-1).FirstOrDefault(i=>i>=0,0);
     void Populate(UniformGrid row,string[] names,Action<int> action){
@@ -123,19 +127,27 @@ internal partial class Preferences : Window {
         pulse.Interval=TimeSpan.FromSeconds(1);pulse.Tick+=(_,_)=>RecallMemory();
         Closed+=(_,_)=>{pulse.Stop();if(Speaker?.Previewing==true)Speaker.Stop(true);};
         Loaded+=(_,_)=>{RecallMemory();pulse.Start();};
-        pages=new FrameworkElement[]{Companion,Sayings,Flight,Display,MemoryPage,VoicePage,MicPage};
+        pages=new FrameworkElement[]{Companion,VoicePage,Flight,Display,MemoryPage};
         SetUpCommands();
         face=new Portrait(new Brain(portraitModel)){Width=90,Height=62,IsHitTestVisible=false};
         IconFace.Content=face;
         Header.MouseLeftButtonDown+=(_,e)=>{if(e.LeftButton==MouseButtonState.Pressed&&!CloseTop.IsMouseOver)DragMove();};
-        Populate(Tabs,new[]{"Companion","Sayings","Flight HUD","Appearance","Memory","Voice","Mic"},i=>{
+        Populate(Tabs,new[]{"Companion","Voice & Mic","Flight HUD","Appearance","Memory"},i=>{
             foreach(var page in pages)page.Visibility=page==pages[i]?Visibility.Visible:Visibility.Collapsed;
             Viewport.ScrollToTop();RecallMemory();
         });
         Populate(SpeechRow,TalkLabels,i=>Refresh());
         Populate(Moods,new[]{"Happy","Shy","Grumpy","Alert","Flight"},_=>PreviewLine.Text=PreviewText().Item1);
         Select(Moods,0);
-        Populate(Volumes,new[]{"Soft","Normal","Loud"},_=>{});
+        Volume.ValueChanged+=(_,_)=>{
+            if(Speaker?.Previewing==true)Speaker.Stop(true);
+            UpdateSpeaker();
+        };
+        VersionText.Text="Pip "+Updates.Current;
+        UpdatesButton.Visibility=Updates.LocalBuild?Visibility.Collapsed:Visibility.Visible;
+        foreach(var section in new[]{Sayings,Commands}){
+            section.Expanded+=(_,_)=>Dispatcher.BeginInvoke(new Action(()=>section.BringIntoView()));
+        }
         Audition.Click+=(_,_)=>PreviewSpeaker();
         Populate(RateRow,Enum.GetNames<Frequency>(),i=>Refresh());
         Populate(Voices,Enum.GetNames<Voice>(),i=>{
@@ -206,7 +218,7 @@ internal partial class Preferences : Window {
         var m=profile.Current;
         CallMe.Text=m.PilotName;PreviewName();
         Select(SpeechRow,Array.IndexOf(TalkModes,m.Speech));
-        Spoken.IsChecked=profile.Spoken;Select(Volumes,profile.VoiceVolume);
+        Spoken.IsChecked=profile.Spoken;Volume.Value=profile.VoiceVolumePercent;UpdateSpeaker();
         Select(Voices,(int)m.Voice);Select(RateRow,(int)m.Remarks);
         Select(MissionRow,(int)m.Missions);Select(TravelRow,(int)m.Travel);Select(ColorsRow,profile.Theme);Select(StyleRow,profile.Style);
         Lines.Text=string.Join(Environment.NewLine,m.Sayings);
@@ -227,12 +239,12 @@ internal partial class Preferences : Window {
         return valid;
     }
     void Commit(){
-        if(!ValidateLines()){Select(Tabs,1);Lines.Focus();return;}
-        if(!ValidateShortcuts()){Select(Tabs,6);Shortcuts.Focus();return;}
+        if(!ValidateLines()){Select(Tabs,0);Sayings.IsExpanded=true;Lines.Focus();Lines.BringIntoView();return;}
+        if(!ValidateShortcuts()){SelectAudio();Commands.IsExpanded=true;Shortcuts.Focus();Shortcuts.BringIntoView();return;}
         if(live.Current!=pilot){Close();return;}
         pilot.PilotName=Mind.CleanPilotName(CallMe.Text);
         live.VoiceCommands=Mic.IsChecked==true;
-        live.Spoken=Spoken.IsChecked==true;live.VoiceVolume=Index(Volumes);
+        live.Spoken=Spoken.IsChecked==true;live.VoiceVolumePercent=(int)Volume.Value;
         live.VoiceShortcuts=ShortcutLines();
         pilot.Speech=TalkModes[Index(SpeechRow)];
         pilot.Voice=(Voice)Index(Voices);pilot.Remarks=(Frequency)Index(RateRow);
@@ -257,6 +269,10 @@ sealed partial class Pet{
         string previousName=b.M.PilotName;
         win.ListenerText=()=>listener==null?"Microphone off":listener.State+(heard.Length>0?"    /    "+heard:"");
         win.ResetRequested+=ResetCompanion;
+        win.Help.Click+=(_,_)=>Instructions();
+        win.Privacy.Click+=(_,_)=>Notices(win);
+        win.UpdateText=()=>UpdateLabel;
+        win.UpdatesButton.Click+=(_,_)=>CheckRelease(true);
         win.Saved+=()=>{
             bool busy=speech.Priority>=3&&b.Now<speech.Until;
             if(!busy||b.M.Speech==Talk.Off)Dismiss(true);

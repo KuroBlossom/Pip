@@ -53,7 +53,10 @@ sealed class Balloon : FrameworkElement {
                     if(words.Height>h+.1){words.MaxTextWidth=width+4;break;}
                 }
             }
-            if(!string.IsNullOrEmpty(info))reading=Type(info,Max(12.5,font*.8),priority>=3?Tint:sky,true,free);
+            if(!string.IsNullOrEmpty(info)){
+                reading=Type(info,Max(12.5,font*.8),priority>=3?Tint:sky,true,free);
+                if(info.StartsWith("UEX   ",StringComparison.Ordinal))reading.MaxLineCount=4;
+            }
             voiceHeight=Ceiling(Max(42,words.Height+(reading?.Height??0)+(reading==null?18:21)));
         }
         Width=nav.HasValue||mission.HasValue?Floor(maxWidth):Ceiling(Clamp(Max(words?.Width??0,reading?.Width??0)+62,128,Max(128,Floor(maxWidth))));
