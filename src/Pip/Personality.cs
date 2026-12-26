@@ -22,7 +22,20 @@ sealed partial class Mind {
         if(char.IsHighSurrogate(name[end-1]))end--;
         return name[..end].TrimEnd();
     }
-    public string Address(string template)=>template.Replace("{name}",PilotName.Length==0?"pilot":PilotName,StringComparison.OrdinalIgnoreCase);
+    // Resolve templates only when a line is used. Never rescan an inserted callsign.
+    // Custom sayings also accept direct address such as "Hey, pilot!" or "Pilot, ...".
+    // A job title, "copilot", and "the pilot’s seat" are not forms of address.
+    static readonly Regex Callsign=new(
+        @"\{name\}|(?<=^|[,!?.:…]\s*|\b(?:hey|hi|hello|thanks|easy|morning|goodnight|welcome back|nice work|good job)\s+)pilot(?=\s*[,!?.:…]|$)",
+        RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+    public string Address(string template)=>Address(template,PilotName);
+    public static string Address(string template,string name)=>Callsign.Replace(template,match=>{
+        if(name.Length>0)return name;
+        if(match.Value[0]!='{')return match.Value;
+        int i=match.Index-1;
+        while(i>=0&&char.IsWhiteSpace(template[i]))i--;
+        return i<0||".!?".Contains(template[i])?"Pilot":"pilot";
+    });
     public MissionDisplay Missions {get;set;}
     public int Seed {get;set;}=Random.Shared.Next(1,int.MaxValue);
     public Voice Voice {get;set;}
@@ -73,7 +86,8 @@ sealed partial class Mind {
 sealed class Profile {
     public int Format {get;set;}=4;
     public bool CheckUpdates {get;set;}=true;
-    public bool RecordNyx {get;set;}
+    public bool Spoken {get;set;}=true;
+    public int VoiceVolume {get;set;}=1;
     public bool VoiceCommands {get;set;}
     public string[] VoiceShortcuts {get;set;}=Array.Empty<string>();
     public string? SkippedUpdate {get;set;}
@@ -111,12 +125,19 @@ sealed class Profile {
             (raw.ValueKind!=JsonValueKind.Object||!raw.TryGetProperty("Seed",out _)))throw new JsonException();
         var m=p.Current;
         if(m==null||!m.Valid)throw new JsonException();
+        p.VoiceVolume=Clamp(p.VoiceVolume,0,2);
         m.PilotName=Mind.CleanPilotName(m.PilotName);
         if((!root.TryGetProperty("Format",out var version)||version.GetInt32()<3)&&m.Speech==Talk.NonVerbose){
             m.Speech=Talk.Verbose;m.Remarks=Frequency.Often;
         }
         m.Alerts??=new();m.Sayings??=Array.Empty<string>();
         p.VoiceShortcuts??=Array.Empty<string>();
+        // Retire aliases for removed commands individually, keeping unrelated bindings.
+        p.VoiceShortcuts=Array.FindAll(p.VoiceShortcuts,line=>{
+            if(line==null)return false;
+            var parts=line.Split('=');
+            return parts.Length!=2||Array.Exists(PhraseBook.BuiltIn,item=>Array.IndexOf(item.Lines,PhraseBook.Clean(parts[1]))>=0);
+        });
         if(Array.Exists(p.VoiceShortcuts,x=>x==null)||!PhraseBook.Build(p.VoiceShortcuts,out _,out _)){
             p.VoiceCommands=false;p.VoiceShortcuts=Array.Empty<string>();
         }
@@ -159,7 +180,6 @@ sealed class Profile {
             string folder=Path.GetDirectoryName(path)!;
             if(Path.GetFileName(path)!="profile.json")return false;
             if(Directory.Exists(folder)){
-                NyxStation.ClearFiles(Path.Combine(folder,"Nyx-I"));
                 foreach(var file in Directory.GetFiles(folder)){
                     if(Regex.IsMatch(Path.GetFileName(file),@"\A(?:profile\.json\.(?:new|previous|(?:legacy|recovery)-[0-9]+)|telemetry-[0-9A-F]{8}\.bin(?:\.new)?)\z"))
                         File.Delete(file);

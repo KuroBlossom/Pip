@@ -81,12 +81,6 @@ ref struct Proto {
     }
 }
 partial struct Sample {
-    public int World;
-    public long UniverseTime;
-    public float? SeaLevel,Ground,Density,Pressure,AirSpeed,BodyC;
-    public bool? WindCompensation;
-    public bool NyxOne;
-    public string? LocalArea;
     public Drive Jump;
     public long GameTime;
     public int? Decoys,Noise,Movement,Operator;
@@ -115,10 +109,6 @@ partial struct Sample {
     public static Sample Read(ReadOnlySpan<byte> bytes){
         Proto packet=new(bytes);Sample s=new();
         s.HasHeader=packet.Child(1,out var header);s.Sequence=header.UInt(1);s.GameTime=(long)header.UInt(2);s.ReadEquipment(packet);
-        if(packet.Child(9,out var world)){
-            s.World=(int)world.UInt(1);
-            if(world.Child(5,out var debug))s.UniverseTime=(long)debug.UInt(9);
-        }
         if(packet.Child(3,out var vehicle)&&vehicle.Child(2,out var state)){
             s.ReadShip(state);
             if(state.Child(8,out var flight)&&flight.Child(1,out var mechanical)){
@@ -129,8 +119,6 @@ partial struct Sample {
                     s.Vertical=instruments.Scalar(8);s.Speed=instruments.Real(1);
                     s.Hydrogen=instruments.Scalar(2);s.QuantumFuel=instruments.Scalar(3);
                     s.Altitude=instruments.Real(7);s.Heading=instruments.Scalar(10);
-                    s.SeaLevel=instruments.Scalar(6);s.Ground=instruments.Scalar(7);
-                    s.Density=instruments.Scalar(9);s.AirSpeed=instruments.Scalar(1);
                     if(instruments.Child(4,out var meter))s.G=meter.Real(1);
                 }
             }
@@ -169,20 +157,15 @@ partial struct Sample {
                 s.Armistice=location.UInt(3)!=0;
                 s.Crime=(int)actor.UInt(8);
                 int level=0;
-                bool nyxSystem=false;
                 while(location.Next()){
                     if(location.Field!=1||location.Wire!=2)continue;
                     var place=new Proto(location.Bytes);
                     string id=place.Text(1),name=place.Text(2);
                     if(level++==0){
-                        nyxSystem=NyxPoint.SystemMatches(id,name);
                         s.HasLocation=id.Length+name.Length>0;
                         s.Pyro=id.StartsWith("Pyro",StringComparison.OrdinalIgnoreCase)||name.Equals("Pyro",StringComparison.OrdinalIgnoreCase)||name.Equals("Pyro system",StringComparison.OrdinalIgnoreCase);
-                    }else if(level==2){
-                        s.NyxOne=nyxSystem&&NyxPoint.PlanetMatches(id,name);
                     }else if(level>=3 && id.Length+name.Length>0){
                         s.Place=id.Length>0?id:name;
-                        if(s.NyxOne)s.LocalArea=name.Length>0?name:id;
                     }
                 }
             }

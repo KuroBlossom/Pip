@@ -41,8 +41,6 @@ partial struct Sample {
         }
         if(!state.Child(8,out var flight))return;
         if(flight.Child(2,out var set)&&set.Child(1,out var coupled)&&coupled.UInt(1)==1)Coupled=coupled.UInt(2)!=0;
-        if(flight.Child(2,out var prefs)&&prefs.Child(16,out var wind)&&wind.UInt(1)!=0)
-            WindCompensation=wind.UInt(2)!=0;
         if(flight.Child(3,out var inst)&&inst.Child(5,out var boost)){
             BoostCritical=boost.UInt(3)!=0;Boost=boost.Real(2);
         }
@@ -52,8 +50,7 @@ partial struct Sample {
             Temperature=env.Scalar(1);Radiation=env.Real(2);Breathable=env.UInt(3)!=0;
         }
         if(player.Child(1,out var vitals)){
-            Pulse=vitals.Scalar(7);Pressure=vitals.Scalar(9);
-            if(vitals.Child(5,out var core))BodyC=core.Scalar(1);
+            Pulse=vitals.Scalar(7);
         }
         if(!player.Child(2,out var a))return;
         Movement=(int)a.UInt(1);

@@ -1,0 +1,9 @@
+Pip • Relay voice credits
+
+KittenML, KittenTTS 2 Nano
+https://huggingface.co/KittenML/kitten-tts-2-nano/tree/0843ae614780b04e4260c91b601e374c4b81250d
+The English int8 ONNX weights, English voice data, vocabulary and cmu_misaki_us pronunciation dictionary are provided under Apache License 2.0. Pip’s Relay voice archive contains only the Vincent array extracted from the English pack. The model weights and selected array are unchanged. Pip supplies the pronunciation, phrasing and cockpit audio processing. See Kitten-Apache-2.0.txt and Kitten-model-card.md. No endorsement is implied.
+
+Microsoft ONNX Runtime and its managed bindings, 1.32.0
+https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.32.0
+See the accompanying runtime licenses and third-party notices.

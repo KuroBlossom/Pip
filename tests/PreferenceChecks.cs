@@ -11,6 +11,17 @@ namespace Pocket;
 
 static class PreferenceChecks {
     internal static void Check(){
+        var migrated=Profile.Parse("{\"Size\":184,\"Tone\":2,\"Spoken\":false,\"VoiceVolume\":2,\"VoiceShortcuts\":[\"check now = weather report\",\"jump time = are we there yet\"]}");
+        if(migrated.Spoken||migrated.VoiceVolume!=2||migrated.VoiceShortcuts.Length!=1||migrated.VoiceShortcuts[0]!="jump time = are we there yet")throw new Exception("Voice migration");
+        foreach(int oldTone in new[]{0,1,2}){
+            var old=Profile.Parse("{\"Size\":184,\"RadioTone\":"+oldTone+",\"CockpitVoice\":false,\"VoiceVolume\":0,\"Spoken\":false}");
+            var save=JsonSerializer.Serialize(old);
+            if(old.Spoken||old.VoiceVolume!=0||save.Contains("RadioTone")||save.Contains("CockpitVoice"))throw new Exception("Retired voice settings");
+        }
+        var older=Profile.Parse("{\"Size\":184}");
+        if(!older.Spoken||older.VoiceVolume!=1||older.VoiceCommands)throw new Exception("Existing profile voice defaults");
+        if(!TinySpeaker.Expand("QT 02:07").Contains("two minutes, seven seconds")||
+           !TinySpeaker.Expand("01:01:01").Contains("one hour, one minute, one second"))throw new Exception("Speak time");
         var p=new Profile();var m=p.Current;
         var b=new Brain(p);
         if(Profile.Parse("{\"Pilots\":[{\"Speech\":3}]}").Current.Remarks!=Frequency.Often)throw new Exception("Migration");
@@ -47,35 +58,23 @@ static class PreferenceChecks {
 }
 sealed partial class Pet {
     void CheckPreferences(){
-        if(p.RecordNyx||station.Enabled||Profile.Parse("{\"Size\":184}").RecordNyx)throw new Exception("Weather recording must be opt-in");
-        if(Preferences.EyewitnessForm!="https://github.com/KuroBlossom/Pip/issues/new?template=nyx-weather.yml")throw new Exception("Public form destination");
-        station.Enable(true);
         var oldStage=phase;var oldFlight=b.InFlight;var oldTalk=b.M.Speech;
         phase=Stage.Online;b.InFlight=true;b.M.Speech=Talk.Verbose;
-        var live=new Sample{HasHeader=true,HasPilot=true,HasLocation=true,NyxOne=true,World=3,Temperature=17,Pressure=.94f,Movement=1};
-        long stamp=Environment.TickCount64;
-        ApplyTelemetry(new(Stage.Online,"",Playing:true,Weather:NyxPoint.Read(live),Received:stamp));
-        if(station.Current(stamp)==null||message!=null)throw new Exception("Background collection should be quiet");
-        Respond(VoiceAction.Storm);
-        if(heard!="Storm marked."||message!=null)throw new Exception("Weather mark triggered speech");
-        Respond(VoiceAction.Conditions);
-        if(detail?.Contains("17 °C")!=true||detail.Contains("Storm"))throw new Exception("Voice requested live readings only");
-        ApplyTelemetry(new(Stage.Online,"",Playing:true,Panel:new Route("Destination","","ETA","01:23",40)));
+        ApplyTelemetry(new(Stage.Online,"",Playing:true,Panel:new Route("Destination","3.72 GM left","ETA","01:23",40)));
         Respond(VoiceAction.Time);
-        if(detail?.Contains("01:23")!=true||station.Current(stamp)!=null)throw new Exception("Voice ETA or leaving Nyx I");
+        if(detail?.Contains("01:23")!=true||!detail.Contains("3.72 GM left"))throw new Exception("Voice ETA");
         speech.Priority=3;speech.Until=b.Now+4;Respond(VoiceAction.Fuel);
-        if(detail?.Contains("01:23")!=true)throw new Exception("Voice displaced a warning");
+        if(detail?.Contains("01:23")!=true||!detail.Contains("3.72 GM left"))throw new Exception("Voice displaced a warning");
         ClearTelemetry();Dismiss(true);
         Respond(VoiceAction.Quiet);if(b.M.Speech!=Talk.NonVerbose)throw new Exception("Voice quiet mode");
         Respond(VoiceAction.Resume);if(b.M.Speech!=Talk.Verbose)throw new Exception("Voice chatty mode");
         phase=oldStage;b.InFlight=oldFlight;b.M.Speech=oldTalk;
-        station.Enable(false);
         ShowPreferences();
         var ui=preferences!;
         if(menu.Items.Cast<System.Windows.Forms.ToolStripItem>().Any(i=>i.Text is "Play" or "Pilot" or "Take a nap" or "How are you?"))throw new Exception("Simulation visible");
         ui.RunReview();
         if(p.Current.PilotName!="Nova"||message!=null)throw new Exception("Save name in quiet mode");
-        if(!p.RecordNyx||!station.Enabled||!Profile.Parse(JsonSerializer.Serialize(p)).RecordNyx||p.VoiceCommands||listener!=null||p.VoiceShortcuts.Length!=1)throw new Exception("Weather and voice preferences");
+        if(p.VoiceCommands||listener!=null||p.VoiceShortcuts.Length!=1)throw new Exception("Command preferences");
         if(p.Current.Speech!=Talk.NonVerbose||p.Current.Sayings.Length!=2||!p.ClickThrough||p.Size!=152||p.FollowCursor)throw new Exception("Save preferences");
         ShowPreferences();preferences!.CancelReview();
         if(p.Current.Speech!=Talk.NonVerbose||p.Current.Sayings.Length!=2||p.Current.PilotName!="Nova")throw new Exception("Cancel preferences");
@@ -114,15 +113,28 @@ internal partial class Preferences {
         if(CallMe.Text!=""||NamePrompt.Visibility!=Visibility.Visible)throw new Exception("No implicit pilot name");
         CallMe.Text=" Nova ";
         if(!NameSample.Text.Contains("Nova")||live.Current.PilotName!="")throw new Exception("Name preview");
-        if(Mic.IsChecked!=false||TrackSky.IsChecked!=false||SkyButtons.IsEnabled||!ReportSky.IsEnabled)throw new Exception("Field defaults");
+        for(int i=0;i<Moods.Children.Count;i++){
+            Select(Moods,i);
+            if(!PreviewText().Item1.Contains("Nova"))throw new Exception("Preview name "+i);
+            CallMe.Text=" ";
+            if(!PreviewText().Item1.Contains("pilot",StringComparison.OrdinalIgnoreCase))throw new Exception("Preview fallback "+i);
+            CallMe.Text=" Nova ";
+        }
+        Select(Moods,0);
+        if(Mic.IsChecked!=false)throw new Exception("Field defaults");
+
+        if(Spoken.IsChecked!=true||Index(Volumes)!=1)throw new Exception("Voice defaults");
+        Select(Volumes,0);Spoken.IsChecked=false;
+
         Shortcuts.Text="bad phrase";Commit();
         if(!IsVisible||Index(Tabs)!=6)throw new Exception("Shortcut validation");
-        TrackSky.IsChecked=true;Shortcuts.Text="jump time = are we there yet";
+        Shortcuts.Text="jump time = are we there yet";
         Select(SpeechRow,1);Through.IsChecked=true;CursorLook.IsChecked=false;
         if(RateRow.IsEnabled)throw new Exception("Non-verbose frequency");
         Commit();
     }
     internal void CancelReview(){
+        if(Spoken.IsChecked!=false||Index(Volumes)!=0)throw new Exception("Saved spoken voice");
         if(Index(SpeechRow)!=1||CallMe.Text!="Nova")throw new Exception("Reload choice");
         CallMe.Text="Changed";
         Select(SpeechRow,0);Lines.Text="";Close();

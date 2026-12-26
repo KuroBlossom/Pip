@@ -37,7 +37,7 @@ try {
     $assets = Get-Content -Raw src/Pip/obj/project.assets.json | ConvertFrom-Json -AsHashtable
     function Find-PipPackageFile([string]$Id, [string]$Name) {
         $key = $Id.ToLowerInvariant()
-        if ($Id -eq 'System.Speech') {
+        if ($Id -in @('System.Speech', 'Microsoft.ML.OnnxRuntime', 'Microsoft.ML.OnnxRuntime.Managed')) {
             $entry = $assets.libraries.Keys | Where-Object { $_ -like "$Id/*" }
             $version = $entry.Split('/')[1]
         } else {
@@ -62,6 +62,13 @@ try {
         'LICENSE' = 'LICENSE'
         'Notices/StarCitizenSDK/LICENSE' = 'third-party/StarCitizenSDK/LICENSE'
         'Notices/StarCitizenSDK/NOTICE' = 'third-party/StarCitizenSDK/NOTICE'
+        'Notices/Kitten-Apache-2.0.txt' = 'third-party/Kitten/LICENSE.txt'
+        'Notices/Kitten-model-card.md' = 'third-party/Kitten/README.md'
+        'Notices/Voice-sources.txt' = 'docs/voices.txt'
+        'Notices/ONNX-LICENSE.txt' = Find-PipPackageFile Microsoft.ML.OnnxRuntime LICENSE
+        'Notices/ONNX-third-party-notices.txt' = Find-PipPackageFile Microsoft.ML.OnnxRuntime ThirdPartyNotices.txt
+        'Notices/ONNX-Managed-LICENSE.txt' = Find-PipPackageFile Microsoft.ML.OnnxRuntime.Managed LICENSE.txt
+        'Notices/ONNX-Managed-third-party-notices.txt' = Find-PipPackageFile Microsoft.ML.OnnxRuntime.Managed ThirdPartyNotices.txt
         'Notices/Dotnet-LICENSE.txt' = Find-PipPackageFile Microsoft.NETCore.App.Runtime.win-x64 LICENSE.TXT
         'Notices/Desktop-LICENSE.txt' = Find-PipPackageFile Microsoft.WindowsDesktop.App.Runtime.win-x64 LICENSE
         'Notices/Dotnet-third-party-notices.txt' = Find-PipPackageFile Microsoft.NETCore.App.Runtime.win-x64 THIRD-PARTY-NOTICES.TXT

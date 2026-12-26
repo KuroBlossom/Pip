@@ -17,7 +17,7 @@
   <Nullable>enable</Nullable>
   <AssemblyName>Pip</AssemblyName>
   <Product>Pip</Product>
-  <Version>0.5.2</Version>
+  <Version>0.5.3</Version>
   <InformationalVersion>$(Version)</InformationalVersion>
   <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -29,6 +29,11 @@
  </PropertyGroup>
  <ItemGroup>
   <PackageReference Include="System.Speech" Version="10.0.16" />
+  <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+  <EmbeddedResource Include="../../third-party/Kitten/kitten_tts_2_nano_en.onnx" LogicalName="Talk.Model" />
+  <EmbeddedResource Include="../../third-party/Kitten/relay.npz" LogicalName="Talk.Relay" />
+  <EmbeddedResource Include="../../third-party/Kitten/cmu_misaki_us.json" LogicalName="Talk.Words" />
+  <EmbeddedResource Include="../../third-party/Kitten/vocab.json" LogicalName="Talk.Tokens" />
   <EmbeddedResource Include="Pip.ico" LogicalName="Pip.Face" />
   <EmbeddedResource Include="../../third-party/StarCitizenSDK/LICENSE" LogicalName="RSI.LICENSE" />
   <EmbeddedResource Include="../../third-party/StarCitizenSDK/NOTICE" LogicalName="RSI.NOTICE" />

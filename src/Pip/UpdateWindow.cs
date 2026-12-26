@@ -34,6 +34,7 @@ sealed partial class Pet {
         updateRequest?.Cancel();updateWindow?.Close();updateWindow=null;
     }
     async void CheckRelease(bool manual){
+        if(Updates.LocalBuild)return;
         if(updateWindow!=null){updateWindow.Activate();return;}
         if(updateRequest!=null){showResult|=manual;return;}
         if(installed||offered!=null){PresentUpdate(false,true);return;}

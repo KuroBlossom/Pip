@@ -29,9 +29,9 @@ Click his face to pet him, offer him a snack or take him along on your next run.
   <img src="assets/expressions.webp" width="100%" alt="Pip glances around, beams with heart-shaped eyes, looks startled and settles into a smile.">
 </p>
 
-Pip has **1,370 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
+Pip has **2,410 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
 
-Give him a name to call you in **Settings → Companion**. Type a callsign, leave it blank or change it later. Try `Where to, {name}?` in your own sayings.
+Give him a name to call you in **Settings → Companion**. He can use your callsign in 566 lines, both out loud and on screen. Leave it blank and he’ll call you “pilot”. Try `Where to, {name}?` in your own sayings.
 
 **Face only** keeps every expression and hides the text. **Non-verbose** keeps the calls short. **Verbose** gives him room to tell you what’s on his mind.
 
@@ -43,24 +43,24 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 
 | While you’re flying | What Pip watches |
 | :--- | :--- |
-| **Quantum travel** | Calibration, destination, distance and ETA. On longer jumps, he gives you a heads-up near 30 and 10 seconds. |
+| **Quantum travel** | Calibration, destination, distance and ETA. Long ranges switch to MM, GM and larger units. On longer jumps, he gives you a heads-up near 30 and 10 seconds. |
 | **Missions** | The contract you track in game, its current objective, visible steps and deadline. Pin it or let it appear when something changes. |
 | **Hauling** | Pickup and delivery instructions from the mission text. On timed jobs, he estimates time left after the current jump. |
 | **Trouble** | Incoming hits, missiles, ship warnings and low vitals. Urgent calls take priority over chatter. |
 
+## Hear Pip
+
+Pip speaks by default. His **Relay** voice comes through a simulated cockpit speaker. Listen for the difference between a shy hello and a warning on approach. Everything runs on your PC, even offline. No microphone or extra download is needed.
+
+Open **Settings → Voice** to change the volume or select a mood and click **Hear Pip**. Right-click Pip and toggle **Spoken voice** to mute him while keeping speech bubbles. **Face only** silences speech and hides the bubbles.
+
+<p align="center"><img src="assets/voice.png" width="660" alt="Relay voice settings with volume controls and five previews."></p>
+
 ## Talk to Pip
 
-Turn on **Settings → Voice** and try *“Pip, are we there yet?”*, *“Pip, fuel check”* or *“Pip, mission report.”* He answers in his speech bubble. You can even say *“Pip, have a snack.”* Add up to 32 of your own phrases.
+**Settings → Mic → Listen for commands** is optional and starts off. Enable it, save and try *“Pip, are we there yet?”*, *“Pip, fuel check”* or *“Pip, mission report.”* You can even say *“Pip, have a snack.”* Add up to 32 of your own phrases.
 
-Voice starts off. Recognition uses your default microphone and an installed English Windows speech recognizer. Pip saves no recordings or transcripts. Say *“Pip, stop listening”* to switch it off.
-
-## Weather on Nyx I
-
-Can we spot a storm before it arrives? There are two independent ways to try.
-
-**Run your own study.** Enable **Settings → Weather** to record conditions on this PC. Mark a storm as it begins, and mark clear spells too. Try *“Pip, mark a storm”* or *“Pip, mark clear.”* Pip keeps score against guesses he saved about a minute earlier. Weather recording is opt-in. There are no storm alerts, and prediction accuracy is still unknown. [How the local study works](SUPPORT.md#weather).
-
-**[Share a one-minute eyewitness report](https://github.com/KuroBlossom/Pip/issues/new?template=nyx-weather.yml)** even without Pip running. Pick a landmark, make your own guess and watch for a minute. Quiet minutes and wrong guesses matter just as much as storms. The blank form opens on GitHub. Submitting publishes your answers and GitHub username. Leave out telemetry, readings, logs and screenshots.
+Recognition uses your default microphone and an installed English Windows speech recognizer. Pip saves no recordings or transcripts. Say *“Pip, stop listening”* to switch it off.
 
 ## First flight
 
@@ -88,7 +88,7 @@ From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and ve
 
 Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. Your game data and memories stay on your PC.
 
-There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences, local weather logs and pairing after confirmation. It cannot remove a public GitHub issue.
+There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Reset Pip** clears his memory, preferences and pairing after confirmation. It cannot remove a public GitHub issue.
 
 [Storage and troubleshooting](SUPPORT.md) · [Contact @KuroBlossom for support or privacy questions](https://github.com/KuroBlossom/Pip/issues/new)
 
@@ -108,11 +108,11 @@ git rev-parse HEAD
 Get-FileHash ./artifacts/Pip-win-x64.zip -Algorithm SHA256
 ```
 
-To build a future tagged release, run `git switch --detach vX.Y.Z` after cloning and before building, replacing `vX.Y.Z` with the actual tag. Confirm the commit matches the [Actions run](https://github.com/KuroBlossom/Pip/actions/workflows/build-windows.yml). The script restores [locked packages](src/Pip/packages.lock.json), publishes a self-contained executable from [Pip.csproj](src/Pip/Pip.csproj) and assembles the ZIP with the icon embedded, instructions, licenses and notices.
+To build a tagged release starting with v0.5.3, run `git switch --detach vX.Y.Z` after cloning and before building, replacing `vX.Y.Z` with the actual tag. Confirm the commit matches the [Actions run](https://github.com/KuroBlossom/Pip/actions/workflows/build-windows.yml). The script restores [locked packages](src/Pip/packages.lock.json), publishes a self-contained executable from [Pip.csproj](src/Pip/Pip.csproj) and assembles the ZIP with the icon embedded, instructions, licenses and notices.
 
 **Verify the download.** Download the `Pip-win-x64-unsigned` artifact from the successful run for that tag. Extract the outer Actions archive. In the extracted folder, run `Get-FileHash ./Pip-win-x64.zip -Algorithm SHA256` and compare it with the run summary and the enclosed `.sha256` file. The checksum covers the inner ZIP. Compare a published download with its own [release checksum](https://github.com/KuroBlossom/Pip/releases/latest). Signing changes the bytes, and different build environments can also produce different hashes.
 
-**Run the checks.** With Node.js 24 installed, run `./scripts/test.ps1` for synthetic loopback telemetry and Windows pairing tests. Add `-Desktop` on a Windows desktop with an English speech recognizer for UI, speech, weather and companion checks. Test entry points are excluded from the release executable.
+**Run the checks.** With Node.js 24 installed, run `./scripts/test.ps1` for synthetic loopback telemetry and Windows pairing tests. Add `-Desktop` on a Windows desktop with an English speech recognizer for UI, speech and companion checks. Test entry points are excluded from the release executable.
 
 ## Code signing policy
 
@@ -134,7 +134,7 @@ A push of a `vX.Y.Z` tag or publication of its GitHub release starts the build. 
 
 ## License
 
-Pip’s original software and documentation are available under the [MIT License](LICENSE). Pip uses its own reader for the published Star Citizen telemetry interface. The [RSI terms](third-party/StarCitizenSDK/LICENSE) and [notice](third-party/StarCitizenSDK/NOTICE) are preserved unchanged. They govern use of the game interface and any applicable RSI materials. Pip does not bundle the SDK viewer or game assets. The ZIP also includes the Microsoft runtime licenses and third-party notices.
+Pip’s original software and documentation are available under the [MIT License](LICENSE). Pip uses its own reader for the published Star Citizen telemetry interface. The [RSI terms](third-party/StarCitizenSDK/LICENSE) and [notice](third-party/StarCitizenSDK/NOTICE) are preserved unchanged. They govern use of the game interface and any applicable RSI materials. Pip does not bundle the SDK viewer or game assets. Relay uses [KittenTTS 2 Nano](third-party/Kitten/README.md) under the [Apache License 2.0](third-party/Kitten/LICENSE.txt) and Microsoft ONNX Runtime. See [voice credits](docs/voices.txt) and the licenses and third-party notices included in the Windows ZIP.
 
 ---
 

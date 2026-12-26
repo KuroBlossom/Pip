@@ -16,8 +16,8 @@ static class Brief {
         Event.Flares=>"Countermeasures low",Event.Extreme=>"Extreme temperature",Event.Unsafe=>"Leaving armistice",
         Event.Deadline=>"Contract expiring",Event.Stall=>"Stall warning",Event.Air=>"Unsafe atmosphere",
         Event.Rads=>"Radiation detected",Event.SystemFault=>"System warning",Event.Down=>"Incapacitated",
-        Event.Lost=>"Pilot lost",Event.Safe=>"Respawned",Event.Final=>"Almost there",Event.Near=>"Approaching",
-        Event.Aligned=>"Drive ready",Event.Drop=>"Quantum ended",Event.Approach=>"Gear down",
+        Event.Lost=>"{name} lost",Event.Safe=>"Respawned",Event.Final=>"Almost there",Event.Near=>"Approaching",
+        Event.Aligned=>"Quantum drive ready",Event.Drop=>"Quantum ended",Event.Approach=>"Gear down",
         Event.Refill=>"Fuel rising",Event.Repair=>"Ship health rising",Event.Zone=>"Armistice zone",
         Event.Tracking=>"Tracking mission",Event.TaskChanged=>"Objective updated",Event.Objective=>"Objective complete",Event.Pulse=>"Elevated pulse",Event.CheckIn=>"Right here, {name}.",
         _=>null
@@ -31,7 +31,7 @@ sealed class Remarks {
             "My copilot license is a drawing of me.","I checked. I still don’t have knees.",
             "I’m keeping a very close eye on this corner.","No crumbs in the cockpit. That was the deal.",
             "I’d salute, but you know. Arms.","I can blink in Morse. Mostly by accident.",
-            "I’ve named the dust on the windshield.","I was promised a dental plan.",
+            "I’ve named the specks on the canopy.","I was promised a dental plan.",
             "I saved you a seat. You’re in it.","I have a very convincing serious face."
         },
         new[]{
@@ -43,10 +43,10 @@ sealed class Remarks {
             "If you need a break, I’ll keep your seat warm.","I’ve got your back. And this corner."
         },
         new[]{
-            "Do you think I could fly a tiny ship?","Pick a moon. Any moon.",
+            "Think they make a single-seater my size?","Pick a moon. Any moon.",
             "I bet I could hold a grin through a barrel roll.","I’m calling dibs on the next adventure.",
-            "One day I’m getting a racing stripe.","Think they make helmets in my size?",
-            "I’d race you to the other side of the screen.","I want a window that opens. Bad idea?",
+            "One day I’m getting my own flight suit.","Think they make helmets in my size?",
+            "I’d race you to the other side of the screen.","I’d love a better view. How big can a canopy get?",
             "There’s got to be a faster way to make coffee.","We should name our best turn.",
             "I vote for a scenic detour.","I like the bit right before takeoff."
         },

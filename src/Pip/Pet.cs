@@ -68,7 +68,6 @@ sealed partial class Pet : Window {
     public Pet(EventWaitHandle? signal,bool testing=false){
         recall=signal;test=testing;
         p=test?new Profile():Profile.Read();
-        station=new NyxStation(p.RecordNyx,NyxStation.Folder,test);
         b=new Brain(p);
         art=new Portrait(b);
         Title="Pip";ShowInTaskbar=false;ShowActivated=false;
@@ -97,7 +96,7 @@ sealed partial class Pet : Window {
             if(p.X!=int.MinValue && p.Y!=int.MinValue) Place(p.X,p.Y); else Corner(3);
             b.Step(watch.Elapsed.TotalSeconds);
             StartLink();
-            ConfigureFieldKit();
+            ConfigureAudio();
             if(!test&&p.CheckUpdates&&!Updates.LocalBuild)CheckRelease(false);
             ScheduleAside();
             if(!test&&b.M.Greet&&b.M.Speech==Talk.Verbose)React(Event.Hello);
@@ -106,7 +105,7 @@ sealed partial class Pet : Window {
         b.OnCue=Cue;
         b.OnChange=Schedule;
         Closed+=(_,_)=>{
-            listener?.Dispose();listener=null;station.Dispose();
+            listener?.Dispose();listener=null;talkback.Dispose();
             StopUpdates();clock.Stop();bubble?.Close();bubble=null;preferences?.Close();StopLink();if(!replacing)Save();
             tray.Visible=false;tray.Dispose();menu.Dispose();font.Dispose();icon.Dispose();
         };
@@ -230,12 +229,18 @@ sealed partial class Pet : Window {
         while(menu.Items.Count>0)menu.Items[0].Dispose();
         Item(status,heading:true);
         Item("Settings…",ShowPreferences);
-        Item(UpdateLabel,()=>CheckRelease(true));
+        Item("Spoken voice",()=>{
+            p.Spoken=!p.Spoken;
+            if(!p.Spoken)talkback.Stop(true);
+            if(preferences!=null)preferences.Spoken.IsChecked=p.Spoken;
+            Save();
+        },p.Spoken);
+        if(!Updates.LocalBuild)Item(UpdateLabel,()=>CheckRelease(true));
         Item("Pet Pip",()=>React(Event.Pat));
         Item("Feed Pip",()=>React(Event.Snack));
         menu.Items.Add(new Forms.ToolStripSeparator());
         LinkMenu();
-        FieldMenu();
+        ListeningMenu();
         var alerts=Item("Ship alerts");
         var prefs=b.M.Alerts;
         Item("Weapon faults",()=>{prefs.Weapons=!prefs.Weapons;Save();},prefs.Weapons,alerts);
@@ -302,7 +307,7 @@ sealed partial class Pet : Window {
                         p.Style=0;Corner(3);CheckPreferences();
                         break;
                     case 9:
-                        var demoNav=new Route("ArcCorp","55,000 km left","ETA","00:09",95,true);
+                        var demoNav=new Route("ArcCorp",HudText.Range(55e6)+" left","ETA","00:09",95,true);
                         ApplyTelemetry(new LinkUpdate(Stage.Online,"Connected",Event.Final,true,demoNav));
                         TickSpeech();
                         if(shownRoute!=demoNav||message==null)throw new Exception("Live route priority");

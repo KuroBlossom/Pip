@@ -25,13 +25,25 @@ static class HudText {
         return buf.ToString().Trim();
     }
     public static string Time(int seconds)=>seconds>=3600?$"{seconds/3600}:{seconds/60%60:00}:{seconds%60:00}":$"{seconds/60:00}:{seconds%60:00}";
-    public static string Range(double m)=>m>=1e9?(m/1e9).ToString("0.00",en)+" M km":
-        m>=1e6?(m/1e3).ToString("N0",en)+" km":m>=1e3?(m/1e3).ToString("0.#",en)+" km":m.ToString("0",en)+" m";
+    // Match the flight HUD’s uppercase long-range labels. The feed stays in meters.
+    static readonly string[] units={"m","km","MM","GM","TM","PM","EM"};
+    public static string Range(double meters){
+        int unit=0;
+        double value=meters;
+        while(unit<units.Length-1&&Round(value,unit==0?0:2,MidpointRounding.AwayFromZero)>=1000){
+            value/=1000;
+            unit++;
+        }
+        return value.ToString(unit==0?"0":"0.##",en)+" "+units[unit];
+    }
     public static string Percent(float? x)=>x.HasValue?Round(Clamp(x.Value,0,1)*100)+"%":"N/A";
 }
 
 // No projected arrival on lost data. A partial jump can only report observed time.
-readonly record struct Route(string Target,string Detail,string Label,string Value,int Progress,bool Final=false,bool Aligning=false);
+readonly record struct Route(string Target,string Detail,string Label,string Value,int Progress,bool Final=false,bool Aligning=false){
+    public string TimeReport => Label+"   "+Value+
+        (!Aligning&&Detail.EndsWith(" left",StringComparison.Ordinal)?"   ·   "+Detail:"");
+}
 sealed class Navigator {
     double start,firstRange,readyAgain;
     bool flying,partial,aligned,called30,called10;

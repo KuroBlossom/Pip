@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 namespace Pocket;
 
-enum VoiceAction { Hello, Feed, Pet, Time, Mission, Status, Fuel, Conditions, Clear, Rain, Storm, Snow, Fog, Quiet, Resume, Stop }
+enum VoiceAction { Hello, Feed, Pet, Time, Mission, Status, Fuel, Quiet, Resume, Stop }
 static class PhraseBook {
     public static readonly (VoiceAction Command,string[] Lines)[] BuiltIn={
         (VoiceAction.Hello,new[]{"hello","how are you","hey buddy"}),
@@ -19,12 +19,6 @@ static class PhraseBook {
         (VoiceAction.Mission,new[]{"mission report","what is my mission","what is next","next objective"}),
         (VoiceAction.Status,new[]{"status report","pilot status"}),
         (VoiceAction.Fuel,new[]{"fuel check","how much fuel"}),
-        (VoiceAction.Conditions,new[]{"local conditions","weather report","check the weather"}),
-        (VoiceAction.Clear,new[]{"mark clear","mark clear skies"}),
-        (VoiceAction.Rain,new[]{"mark rain","mark the rain"}),
-        (VoiceAction.Storm,new[]{"mark a storm","mark storm","storm starting"}),
-        (VoiceAction.Snow,new[]{"mark snow"}),
-        (VoiceAction.Fog,new[]{"mark fog"}),
         (VoiceAction.Quiet,new[]{"quiet mode","keep it short"}),
         (VoiceAction.Resume,new[]{"chatty mode","let's talk"}),
         (VoiceAction.Stop,new[]{"stop listening","microphone off"})
@@ -58,7 +52,6 @@ static class PhraseBook {
     }
     public static VoiceAction? Match(Dictionary<string,VoiceAction> map,string text,float confidence){
         if(!float.IsFinite(confidence)||confidence<.72f||!map.TryGetValue(Clean(text),out var command))return null;
-        if(command is >=VoiceAction.Clear and <=VoiceAction.Fog && confidence<.82f)return null;
         return command;
     }
 }
@@ -137,10 +130,9 @@ sealed class VoiceListener:IDisposable {
 
 sealed partial class Pet {
     VoiceListener? listener;
-    NyxStation station;
     string heard="";
-    void ConfigureFieldKit(){
-        station.Enable(p.RecordNyx);
+    void ConfigureAudio(){
+        if(!p.Spoken||b.M.Speech==Talk.Off)talkback.Stop(true);
         listener?.Dispose();listener=null;heard="";
         if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear);
     }
@@ -149,24 +141,16 @@ sealed partial class Pet {
         if(preferences!=null)preferences.Mic.IsChecked=false;
         Save();
     }
-    void FieldMenu(){
-        if(listener!=null)Item(listener.Active?"Stop listening":"Turn voice off",StopListening);
-        if(station.Current(Environment.TickCount64)!=null){
-            var group=Item("Mark weather on Nyx I");
-            foreach(var mark in Enum.GetValues<SkyMark>())Item(mark.ToString(),()=>station.Mark(mark,Environment.TickCount64),false,group);
-        }
+    void ListeningMenu(){
+        if(listener!=null)Item(listener.Active?"Stop listening":"Turn microphone off",StopListening);
     }
     void Hear(VoiceAction command){
-        if(!p.VoiceCommands||listener==null||replacing)return;
+        if(!p.VoiceCommands||listener==null||replacing||talkback.IgnoreEcho&&command!=VoiceAction.Stop)return;
         Respond(command);
     }
     void Respond(VoiceAction command){
         heard="Pip, "+PhraseBook.BuiltIn.First(x=>x.Command==command).Lines[0];
         if(command==VoiceAction.Stop){StopListening();return;}
-        if(command is >=VoiceAction.Clear and <=VoiceAction.Fog){
-            var mark=Enum.Parse<SkyMark>(command.ToString());
-            heard=station.Mark(mark,Environment.TickCount64);return;
-        }
         if(command is VoiceAction.Quiet or VoiceAction.Resume){
             b.M.Speech=command==VoiceAction.Quiet?Talk.NonVerbose:Talk.Verbose;
             if(speech.Priority<3)Dismiss(true);
@@ -180,17 +164,12 @@ sealed partial class Pet {
         if(b.M.Speech==Talk.Off)return;
         bool fresh=phase==Stage.Online&&b.InFlight&&b.Now-lastRoute<2.5;
         string answer="I don’t have a live reading.",value="";
-        if(command==VoiceAction.Conditions){
-            if(station.Current(Environment.TickCount64) is NyxPoint weather){
-                answer=weather.Area.Length>0?"Nyx I   ·   "+weather.Area:"Here’s what I can measure.";
-                value=weather.Reading;
-            }else answer=station.Enabled?"No recent Nyx I readings.":"Nyx I logging is off.";
-        }else if(fresh){
+        if(fresh){
             switch(command){
                 case VoiceAction.Time:
                     if(route is Route trip){
                         answer=trip.Target.Length>0?trip.Target:"Quantum travel";
-                        value=trip.Label+"   "+trip.Value;
+                        value=trip.TimeReport;
                     }else answer="I don’t see an active jump.";
                     break;
                 case VoiceAction.Mission:
@@ -201,7 +180,7 @@ sealed partial class Pet {
                     break;
                 case VoiceAction.Status:
                     if(senses is Impression health){
-                        answer="Pilot status";value="HEALTH   "+HudText.Percent(health.Health)+"    O₂   "+HudText.Percent(health.Oxygen);
+                        answer=b.M.PilotName.Length==0?"Pilot status":b.M.Address("Vitals for {name}");value="HEALTH   "+HudText.Percent(health.Health)+"    O₂   "+HudText.Percent(health.Oxygen);
                     }
                     break;
                 case VoiceAction.Fuel:
@@ -213,5 +192,6 @@ sealed partial class Pet {
         }
         speaking=null;speech.Priority=1;speech.Until=b.Now+5.5;ScheduleAside();
         Say(answer.Length>112?answer[..110]+"…":answer,value.Length>0?value:null);
+        ReadLine(message+(value.Length>0?". "+value:""));
     }
 }

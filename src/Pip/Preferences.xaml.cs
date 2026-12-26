@@ -25,29 +25,36 @@ internal partial class Preferences : Window {
     readonly System.Windows.Threading.DispatcherTimer pulse=new();
     readonly Brain? brain;
     readonly Func<MissionView?>? getMission;
-    internal Func<NyxStation>? Station;
     internal Func<string>? ListenerText;
-    internal const string EyewitnessForm=Updates.Home+"/issues/new?template=nyx-weather.yml";
-    void SetUpFieldPages(){
-        // Fixed URL. No game state, observations, identity or text enters it.
-        ReportSky.Click+=(_,_)=>{
-            try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(EyewitnessForm){UseShellExecute=true});}
-            catch{MarkResult.Text="Open KuroBlossom/Pip on GitHub and choose Issues → New issue → Nyx I weather.";}
+    internal Talkback? Speaker;
+    (string,Delivery) PreviewText(){
+        var name=Mind.CleanPilotName(CallMe.Text);
+        var (line,mood)=Index(Moods) switch{
+            1=>("So... you saved me a seat, {name}?",Delivery.Bashful),
+            2=>("{name}. We talked about the landing gear.",Delivery.Grumpy),
+            3=>("We're coming out of quantum. Eyes up, {name}!",Delivery.Warning),
+            4=>("We’ve got "+HudText.Range(3.72e9)+" left, {name}.",Delivery.Normal),
+            _=>("There you are, {name}! Ready for another flight?",Delivery.Happy)
         };
-        foreach(var mark in Enum.GetValues<SkyMark>()){
-            var button=new Button{Content=mark.ToString(),Margin=new Thickness(0,0,6,0)};
-            button.Click+=(_,_)=>MarkResult.Text=Station?.Invoke().Mark(mark,Environment.TickCount64)??"No live reading.";
-            SkyButtons.Children.Add(button);
-        }
-        OpenSky.Click+=(_,_)=>{
-            try{
-                System.IO.Directory.CreateDirectory(NyxStation.Folder);
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(NyxStation.Folder){UseShellExecute=true});
-            }catch{MarkResult.Text="Couldn’t open the log folder.";}
-        };
+        return (Mind.Address(line,name),mood);
+    }
+    void UpdateSpeaker(){
+        string state=Speaker?.Status??"";
+        Audition.Content=Speaker?.Previewing==true?"Stop preview":"Hear Pip";
+        SpeakerStatus.Text=state.Length>0?state:TalkModes[Index(SpeechRow)]==Talk.Off?
+            "Face only mutes spoken lines. You can still hear Pip here.":
+            "Speech runs on this PC. It follows Companion’s speech setting. No microphone needed.";
+    }
+    void PreviewSpeaker(){
+        if(Speaker==null)return;
+        if(Speaker.Previewing){Speaker.Stop(true);UpdateSpeaker();return;}
+        if(Speaker.Active){SpeakerStatus.Text="Let Pip finish first.";return;}
+        var (line,mood)=PreviewText();
+        Speaker.Speak(line,mood,Index(Volumes),true);UpdateSpeaker();
+    }
+    void SetUpCommands(){
         Shortcuts.TextChanged+=(_,_)=>ValidateShortcuts();
-        Mic.Checked+=(_,_)=>RefreshField();Mic.Unchecked+=(_,_)=>RefreshField();
-        TrackSky.Checked+=(_,_)=>RefreshField();TrackSky.Unchecked+=(_,_)=>RefreshField();
+        Mic.Checked+=(_,_)=>RefreshAudio();Mic.Unchecked+=(_,_)=>RefreshAudio();
     }
     string[] ShortcutLines()=>Shortcuts.Text.Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries);
     bool ValidateShortcuts(){
@@ -56,23 +63,19 @@ internal partial class Preferences : Window {
         ShortcutHint.Text=valid?"Up to 32 phrases, one per line. Leave out “Pip”. Try    jump time = are we there yet":message;
         return valid;
     }
-    void RefreshField(){
+    void RefreshAudio(){
         if(VoicePage.Visibility==Visibility.Visible){
+            UpdateSpeaker();
+            PreviewLine.Text=PreviewText().Item1;
+        }
+        if(MicPage.Visibility==Visibility.Visible){
             MicState.Text=Mic.IsChecked!=live.VoiceCommands?(Mic.IsChecked==true?"Save to start listening.":"Save to stop listening."):
                 ListenerText?.Invoke()??"Microphone off";
             MicState.ToolTip=MicState.Text;
         }
-        if(FieldPage.Visibility!=Visibility.Visible||Station?.Invoke() is not NyxStation st)return;
-        var current=st.Current(Environment.TickCount64);
-        SampleCount.Text=$"{st.Count:N0} readings this session";
-        SkyButtons.IsEnabled=current!=null&&TrackSky.IsChecked==true;
-        SkyStatus.Text=TrackSky.IsChecked!=st.Enabled?"Save to change recording.":!st.Enabled?"Local recording is off":
-            current is NyxPoint point?"Recording   ·   "+point.Mode+(point.Area==""?"":"   /   "+point.Area):"Waiting for Nyx I telemetry";
-        SkyReading.Text=st.Problem!=""?st.Problem:current?.Reading??(st.Enabled?"Live readings will appear here.":"Enable recording and save to start a private study.");
-        StudyStatus.Text=st.Summary;
     }
     void RecallMemory(){
-        RefreshField();
+        RefreshAudio();
         static string Count(int n,string noun)=>n+" "+noun+(n==1?"":"s");
         PilotName.Text=pilot.Bond+"    /    "+Count(pilot.Jumps,"jump")+" together" + (pilot.Close?"    ♥":"");
         if(!MemoryPage.IsVisible){Briefing.Text="";return;}
@@ -118,17 +121,22 @@ internal partial class Preferences : Window {
         InitializeComponent();Icon=Brand.Face;
         Width=Math.Min(Width,SystemParameters.WorkArea.Width-16);Height=Math.Min(Height,SystemParameters.WorkArea.Height-16);
         pulse.Interval=TimeSpan.FromSeconds(1);pulse.Tick+=(_,_)=>RecallMemory();
-        Closed+=(_,_)=>pulse.Stop();Loaded+=(_,_)=>{RecallMemory();pulse.Start();};
-        pages=new FrameworkElement[]{Companion,Sayings,Flight,Display,MemoryPage,FieldPage,VoicePage};
-        SetUpFieldPages();
+        Closed+=(_,_)=>{pulse.Stop();if(Speaker?.Previewing==true)Speaker.Stop(true);};
+        Loaded+=(_,_)=>{RecallMemory();pulse.Start();};
+        pages=new FrameworkElement[]{Companion,Sayings,Flight,Display,MemoryPage,VoicePage,MicPage};
+        SetUpCommands();
         face=new Portrait(new Brain(portraitModel)){Width=90,Height=62,IsHitTestVisible=false};
         IconFace.Content=face;
         Header.MouseLeftButtonDown+=(_,e)=>{if(e.LeftButton==MouseButtonState.Pressed&&!CloseTop.IsMouseOver)DragMove();};
-        Populate(Tabs,new[]{"Companion","Sayings","Flight HUD","Appearance","Memory","Weather","Voice"},i=>{
+        Populate(Tabs,new[]{"Companion","Sayings","Flight HUD","Appearance","Memory","Voice","Mic"},i=>{
             foreach(var page in pages)page.Visibility=page==pages[i]?Visibility.Visible:Visibility.Collapsed;
             Viewport.ScrollToTop();RecallMemory();
         });
         Populate(SpeechRow,TalkLabels,i=>Refresh());
+        Populate(Moods,new[]{"Happy","Shy","Grumpy","Alert","Flight"},_=>PreviewLine.Text=PreviewText().Item1);
+        Select(Moods,0);
+        Populate(Volumes,new[]{"Soft","Normal","Loud"},_=>{});
+        Audition.Click+=(_,_)=>PreviewSpeaker();
         Populate(RateRow,Enum.GetNames<Frequency>(),i=>Refresh());
         Populate(Voices,Enum.GetNames<Voice>(),i=>{
             portraitModel.Current.Voice=(Voice)i;
@@ -155,7 +163,7 @@ internal partial class Preferences : Window {
         Sounds.Checked+=(_,_)=>Refresh();Sounds.Unchecked+=(_,_)=>Refresh();
         CloseTop.Click+=(_,_)=>Close();Cancel.Click+=(_,_)=>Close();
         KeyDown+=(_,e)=>{if(e.Key==Key.Escape)Close();};
-        Reset.ToolTip="Erase memories, weather logs, settings and pairing and start over.";
+        Reset.ToolTip="Erase memories, settings and pairing and start over.";
         Reset.Click+=(_,_)=>ResetRequested?.Invoke();
         Apply.Click+=(_,_)=>Commit();
         Select(Tabs,0);LoadChoices(profile);
@@ -192,12 +200,13 @@ internal partial class Preferences : Window {
     void PreviewName(){
         var name=Mind.CleanPilotName(CallMe.Text);
         NamePrompt.Visibility=CallMe.Text.Length==0?Visibility.Visible:Visibility.Collapsed;
-        NameSample.Text=name.Length==0?"Shown in Pip’s speech bubbles. Saved only on this PC.":$"“Hey, {name}. Where to?”";
+        NameSample.Text=name.Length==0?"Leave blank for “pilot” in speech and text. Saved on this PC.":$"“Hey, {name}. Where to?”";
     }
     void LoadChoices(Profile profile){
         var m=profile.Current;
         CallMe.Text=m.PilotName;PreviewName();
         Select(SpeechRow,Array.IndexOf(TalkModes,m.Speech));
+        Spoken.IsChecked=profile.Spoken;Select(Volumes,profile.VoiceVolume);
         Select(Voices,(int)m.Voice);Select(RateRow,(int)m.Remarks);
         Select(MissionRow,(int)m.Missions);Select(TravelRow,(int)m.Travel);Select(ColorsRow,profile.Theme);Select(StyleRow,profile.Style);
         Lines.Text=string.Join(Environment.NewLine,m.Sayings);
@@ -205,7 +214,7 @@ internal partial class Preferences : Window {
         Numbers.IsChecked=m.ShowReadings;Arrival.IsChecked=m.ArrivalChime;Sounds.IsChecked=profile.Chimes;
         Select(Sizes,Array.IndexOf(sizes,profile.Size));Always.IsChecked=profile.Top;Through.IsChecked=profile.ClickThrough;
         CursorLook.IsChecked=profile.FollowCursor;Motion.IsChecked=profile.ShipMotion;
-        TrackSky.IsChecked=profile.RecordNyx;Mic.IsChecked=profile.VoiceCommands;
+        Mic.IsChecked=profile.VoiceCommands;
         Shortcuts.Text=string.Join(Environment.NewLine,profile.VoiceShortcuts);
         Refresh();ValidateLines();ValidateShortcuts();
     }
@@ -222,7 +231,8 @@ internal partial class Preferences : Window {
         if(!ValidateShortcuts()){Select(Tabs,6);Shortcuts.Focus();return;}
         if(live.Current!=pilot){Close();return;}
         pilot.PilotName=Mind.CleanPilotName(CallMe.Text);
-        live.RecordNyx=TrackSky.IsChecked==true;live.VoiceCommands=Mic.IsChecked==true;
+        live.VoiceCommands=Mic.IsChecked==true;
+        live.Spoken=Spoken.IsChecked==true;live.VoiceVolume=Index(Volumes);
         live.VoiceShortcuts=ShortcutLines();
         pilot.Speech=TalkModes[Index(SpeechRow)];
         pilot.Voice=(Voice)Index(Voices);pilot.Remarks=(Frequency)Index(RateRow);
@@ -243,8 +253,8 @@ sealed partial class Pet{
     void ShowPreferences(){
         if(preferences!=null){preferences.Activate();return;}
         var win=preferences=new Preferences(p,b,()=>mission);
+        if(!test)win.Speaker=talkback;
         string previousName=b.M.PilotName;
-        win.Station=()=>station;
         win.ListenerText=()=>listener==null?"Microphone off":listener.State+(heard.Length>0?"    /    "+heard:"");
         win.ResetRequested+=ResetCompanion;
         win.Saved+=()=>{
@@ -252,7 +262,7 @@ sealed partial class Pet{
             if(!busy||b.M.Speech==Talk.Off)Dismiss(true);
             ScheduleAside();Topmost=p.Top;SetPass(p.ClickThrough);
             if((int)Width!=p.Size)Resize(p.Size);
-            ConfigureFieldKit();art.InvalidateVisual();Save();
+            ConfigureAudio();art.InvalidateVisual();Save();
             if(!busy&&b.M.PilotName.Length>0&&b.M.PilotName!=previousName&&b.M.Greet&&b.M.Speech==Talk.Verbose)
                 React(Event.Hello);
         };

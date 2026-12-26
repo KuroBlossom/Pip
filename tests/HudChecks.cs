@@ -11,7 +11,7 @@ static class HudChecks {
     public static void Packet(Sample s,Reactions r){
         if(s.Sequence==1)CheckThat(s.GameTime==1000&&s.Decoys==6&&s.Noise==2&&s.Tracked&&s.Job?.Total==4&&s.Boost==.5f&&s.Breathable==true,"sensor decode");
         if(s.Sequence==3)CheckThat(r.Panel?.Value=="READY","alignment decode");
-        if(s.Sequence==4)CheckThat(r.Panel?.Value=="01:24"&&r.Panel?.Target=="ArcCorp"&&s.Jump.Distance==18765432123d,"ETA and double distance");
+        if(s.Sequence==4)CheckThat(r.Panel?.Value=="01:24"&&r.Panel?.Target=="ArcCorp"&&s.Jump.Distance==18765432123d&&r.Panel?.Detail=="18.77 GM left","ETA and double distance");
         if(s.Sequence==6)CheckThat(r.Panel?.Label=="ELAPSED","missing ETA");
         if(s.Sequence==7)CheckThat(r.Panel?.Value=="00:10"&&r.Panel?.Final==true,"countdown");
         if(s.Sequence==8)CheckThat(r.Panel==null&&r.Detail?.Contains("QUANTUM")==true,"early stop");
@@ -41,7 +41,16 @@ static class HudChecks {
         CheckThat(nav.Read(default,88)==null&&nav.Panel==null,"telemetry loss");
         CheckThat(nav.Read(start with{Eta=null},93)==null&&nav.Panel?.Label=="TRACKED"&&nav.Panel?.Progress==-1,"joined late");
         CheckThat(nav.Read(idle,96)==Event.Drop&&nav.Summary=="TRACKED   00:03","partial duration");
-        CheckThat(HudText.Time(3700)=="1:01:40"&&HudText.Range(4000000)=="4,000 km","units");
+        CheckThat(HudText.Time(3700)=="1:01:40","time units");
+        foreach(var (meters,label) in new (double,string)[]{
+            (0,"0 m"),(999,"999 m"),(1000,"1 km"),(12020,"12.02 km"),(999990,"999.99 km"),
+            (1e6,"1 MM"),(4e6,"4 MM"),(175420000,"175.42 MM"),(999999999,"1 GM"),
+            (1e9,"1 GM"),(3.72e9,"3.72 GM"),(1e12,"1 TM"),(2e15,"2 PM")})
+            CheckThat(HudText.Range(meters)==label,"distance "+meters+" became "+HudText.Range(meters));
+        CheckThat(TinySpeaker.Expand("1 MM left")=="one megameter left"&&
+            TinySpeaker.Expand("3.72 GM left")=="three point seven two gigameters left"&&
+            TinySpeaker.Expand("420 km")=="four hundred twenty kilometers","spoken units");
+        CheckThat(TinySpeaker.Expand("ETA 02:07   ·   5 MM left")=="two minutes, seven seconds to go, five megameters left","spoken distance and time");
         var b=new Brain(Profile.Parse(@"{""Theme"":0,""Style"":0,""Size"":184}"));
         b.Act(Event.Jump);b.Act(Event.Land);b.Act(Event.Land);b.Act(Event.Land);
         CheckThat(Dialogue.Line(Event.Land,b,0).Contains("3 smooth"),"memory");
@@ -90,7 +99,7 @@ static class HudChecks {
             dc.DrawRectangle(new LinearGradientBrush(Color.FromRgb(16,44,58),Color.FromRgb(6,17,28),58),null,new Rect(0,0,1212,364));
             for(int i=0;i<3;i++){
                 string text=i==0?"Hi… I’m Pip.":i==1?"I’ll keep the cargo brief handy.":"Eyes up. I’ve got the job details.";
-                Route? trip=i==2?new Route("ArcCorp","175,420 km left","ETA","00:09",92,true):null;
+                Route? trip=i==2?new Route("ArcCorp",HudText.Range(175420000)+" left","ETA","00:09",92,true):null;
                 MissionView? card=i==0?null:new MissionView(new("a",i==1?0:1,3,100000,"Local freight",i==1?"Collect 16 SCU of medical supplies.":"Deliver 16 SCU of medical supplies to Area18."),true,i==1?1560:874,i==2?865:null);
                 var panel=new Balloon(text,2,16.48,1,366,trip,null,card);
                 double center=202+i*404;
@@ -107,7 +116,7 @@ static class HudChecks {
             dc.DrawRectangle(wash,null,new Rect(0,0,1128,258));
             for(int i=0;i<3;i++){
                 var line=i==0?"I call the window seat.":i==1?"Almost there, pilot!":"Shields are charging again.";
-                var route=i==1?new Route("ArcCorp","175,420 km left","ETA","00:09",92,true):(Route?)null;
+                var route=i==1?new Route("ArcCorp",HudText.Range(175420000)+" left","ETA","00:09",92,true):(Route?)null;
                 var panel=new Balloon(line,2,16.48,1,route.HasValue?333:302,route,i==2?"SHIELDS   28%":null);
                 double center=257+376*i;
                 panel.Tail=panel.Width-96;
@@ -127,10 +136,10 @@ static class HudChecks {
                 Route? r=i switch{
                     0=>new Route("MIC-L1 Shallow Frontier Station","Spool 100%  ·  Cal 99%","DRIVE","99%",99,false,true),
                     1=>new Route("Orison","Fully calibrated","DRIVE","READY",100,false,true),
-                    2=>new Route("Wala","3.72 M km left","ETA","03:21",65),
+                    2=>new Route("Wala",HudText.Range(3.72e9)+" left","ETA","03:21",65),
                     3=>new Route("Quantum travel","In quantum","TRACKED","00:39",-1),
-                    4=>new Route("Port Tressler","1,272 km left","ETA","1:10:00",16,false,false),
-                    5=>new Route("ArcCorp","420 km left","ETA","00:01",99,true),
+                    4=>new Route("Port Tressler",HudText.Range(1272000)+" left","ETA","1:10:00",16,false,false),
+                    5=>new Route("ArcCorp",HudText.Range(420000)+" left","ETA","00:01",99,true),
                     _=>null
                 };
                 var panel=new Balloon(i switch{3=>"The stars are still again.",4=>"I’m resting my pixels.",5=>"Missile warning! Watch out!",6=>"Shields down. I liked those.",7=>"Your health is low. Stay with me.",8=>"Time’s slipping by on this job.",_=>""},

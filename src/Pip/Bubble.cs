@@ -42,14 +42,12 @@ sealed partial class Pet {
     bool ShowTimer=>route is Route r&&b.M.Speech!=Talk.Off&&b.M.Travel!=TravelDisplay.Off&&
         (r.Final||b.M.Speech!=Talk.Alerts&&b.M.Travel==TravelDisplay.Live);
     void ClearTelemetry(){
-        station.Leave();
         bool active=route.HasValue||senses.HasValue||mission.HasValue||b.Memory.ConnectedUntil>=0;
         mission=null;missionUntil=0;b.Memory.Clear();gunUntil=0;
         route=null;senses=null;
         if(active)Dismiss(true);
     }
     void ApplyTelemetry(LinkUpdate update){
-        station.Observe(update.Stage==Stage.Online&&update.Playing?update.Weather:null,update.Received,Environment.TickCount64);
         if(update.Stage!=Stage.Online){ClearTelemetry();return;}
         if(!update.Playing&&(senses!=null||mission!=null||b.Memory.ConnectedUntil>=0))ClearTelemetry();
         UpdateMission(update);
@@ -104,6 +102,7 @@ sealed partial class Pet {
         return (x,y,(center-x)/(double)width,below);
     }
     void Dismiss(bool clear=false){
+        if(message!=null||clear||!IsVisible||art.Moving)talkback.Stop();
         if(bubble!=null&&bubble.IsVisible)bubble.Hide();
         message=detail=null;speaking=null;shownRoute=null;shownMission=null;
         if(bubble!=null)bubble.Content=null;
@@ -119,7 +118,7 @@ sealed partial class Pet {
     void Cue(Event e){
         if(!IsVisible||MissionCue(e)&&b.M.Missions==MissionDisplay.Off||Speech.Timing(e)&&b.M.Travel==TravelDisplay.Off)return;
         bool arrival=e is Event.Near or Event.Final or Event.Drop;
-        if(p.Chimes&&!test&&!spontaneous&&e!=Event.Hello&&(!arrival||b.M.ArrivalChime)&&
+        if(p.Chimes&&!test&&!talkback.Active&&!spontaneous&&e!=Event.Hello&&(!arrival||b.M.ArrivalChime)&&
             (b.M.Speech is Talk.Off or Talk.Verbose||Dialogue.Priority(e)>=3||e==Event.Final))Chirps.Play(e,b.M.Furious);
         string? line=speech.Choose(b,e,spontaneous);
         ScheduleAside();
@@ -130,6 +129,7 @@ sealed partial class Pet {
             }
             bool essential=e is Event.SystemFault or Event.Deadline or Event.Drop or Event.Near;
             speaking=e;Say(line,essential||b.M.ShowReadings?custom??sensor:null);
+            ReadLine(line,e);
         }
         else if(b.Now>=speech.Until&&e!=Event.Pat)Dismiss();
     }

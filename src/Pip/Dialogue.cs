@@ -7,18 +7,18 @@ namespace Pocket;
 static class Dialogue {
     static readonly Dictionary<Event,string> Script=new(){
         [Event.Aligned]="All lined up. Your move.|Spool and calibration ready.|Light it up!|There’s our little star.|Ready when you are!",
-        [Event.Near]="I’d put the coffee down.|Coming up on our stop.|Last stretch, pilot.|The lights are getting closer.|Almost there!",
-        [Event.Final]="Eyes up. Nearly there.|Almost there. Get ready.|Here comes the fun bit!|Look up. We’re close.|Almost there, pilot!",
+        [Event.Near]="I’d put the coffee down.|We’re almost out of quantum.|Last stretch, {name}.|The lights are getting closer.|Almost there!",
+        [Event.Final]="Eyes up. Nearly there.|Almost there. Get ready.|Here comes the fun bit!|Look up. We’re close.|Almost there, {name}!",
         [Event.Drop]="And there’s the sky again.|Out of quantum. All yours.|And we’re out!|The stars are still again.|Back in normal space!",
         [Event.Restored]="Shields are back. I missed them.|Shields are charging again.|Our shields are back!|Our bubble’s back.|Shields coming back up!",
-        [Event.Doors]="We’re flying with a door open.|Door open on takeoff. Check it.|Hey, we left a door open!|An open door. That’s a draft.|Door still open, pilot!",
-        [Event.Stall]="Stick shaker. I’m shaking too.|Stall warning. Watch your speed.|Stick shaker!|I feel the stick shaking!|Stall warning, pilot!",
+        [Event.Doors]="We’re flying with a door open.|Door open on takeoff. Check it.|Hey, we left a door open!|An open door. That’s a draft.|Door still open, {name}!",
+        [Event.Stall]="Stick shaker. I’m shaking too.|Stall warning. Watch your speed.|Stick shaker!|I feel the stick shaking!|Stall warning, {name}!",
         [Event.Close]="Proximity alert. Too close.|Proximity alert. Check clearance.|Whoa! Close pass!|Something’s very close.|Proximity alert!",
         [Event.Boost]="Boost needs a breather.|Boost reserves critical.|We spent all our boost!|Even thrusters get tired.|Boost low. Let it recharge!",
         [Event.Flares]="Running low on countermeasures.|Check countermeasures. Running low.|Low on countermeasures!|Few countermeasures left.|Check your countermeasures!",
         [Event.Air]="No breathable air here.|Air isn’t breathable. Check your seal.|No air out here!|We can’t breathe this air.|Air unsafe. Check your helmet!",
         [Event.Rads]="Radiation. That’s a new glow.|Radiation detected. Check exposure.|Radiation! Watch your dose!|There’s radiation here.|Radiation detected!",
-        [Event.Extreme]="That temperature’s a bit much.|Extreme temperature outside.|Now that’s extreme weather!|Feel that temperature change?|Check the outside temperature.",
+        [Event.Extreme]="That temperature’s a bit much.|Extreme temperature outside.|Temperature warning!|Feel that temperature change?|Check the outside temperature.",
         [Event.Unsafe]="Armistice ended. Lovely.|Leaving armistice. Stay sharp.|Out of armistice!|Past the edge of armistice.|Armistice ended. Eyes up!",
         [Event.Zone]="Armistice. I’ll unclench.|Inside an armistice zone.|Armistice zone. Easy now.|A little pocket of quiet.|We’re in armistice!",
         [Event.Eva]="Goodbye, floor.|EVA. I’ll watch your oxygen.|Free flight! No ship!|We’re floating with the stars.|Look at you fly!",
@@ -26,18 +26,18 @@ static class Dialogue {
         [Event.Board]="I call the little seat.|I’m aboard. Let’s check the ship.|Can I sit over here?|I like the view from here.|Reporting for copilot duty!",
         [Event.Mining]="Time to stare at rocks.|Mining mode. Nice and steady.|Let’s crack a rock!|Wonder what’s inside.|Let’s find something good!",
         [Event.Drift]="Decoupled. I’ll hold on.|Decoupled flight. Watch your drift.|Let it slide!|Now we can drift.|Decoupled! Nice and smooth.",
-        [Event.Pulse]="Your pulse is racing.|Heart rate up. Take a breath.|Heart’s going fast!|I can almost hear your heartbeat.|Easy, pilot. Heart rate’s up.",
-        [Event.Healed]="Less broken. Excellent.|Your health is coming back.|Back in fighting shape!|You’re mending.|Looking better, pilot!",
+        [Event.Pulse]="Your pulse is racing.|Heart rate up. Take a breath.|Heart’s going fast!|I can almost hear your heartbeat.|Easy, {name}. Heart rate’s up.",
+        [Event.Healed]="Less broken. Excellent.|Your health is coming back.|Back in fighting shape!|You’re mending.|Looking better, {name}!",
         [Event.Drink]="Water. A sound investment.|Hydration’s looking better.|Much better. My turn?|A little sip for me too?|That’s better. Cheers!",
-        [Event.Eat]="And my share?|Good. You’ve had something to eat.|Fuel for the pilot!|Saved me a bite?|Snack time was a great idea!",
-        [Event.Tracking]="I’ll mind the paperwork.|I’ve got the brief.|We’ve got a job!|Let’s see where this takes us.|On it, pilot!",
+        [Event.Eat]="And my share?|Good. You’ve had something to eat.|Save me a bite, {name}!|Saved me a bite?|Snack time was a great idea!",
+        [Event.Tracking]="I’ll mind the paperwork.|I’ve got the brief.|We’ve got a job!|Let’s see where this takes us.|On it, {name}!",
         [Event.TaskChanged]="Small change of plans.|Here’s the latest objective.|New instructions!|The plan just changed.|I’ve updated our notes!",
         [Event.Objective]="One more box checked.|Another objective done.|Cross that one off!|One step closer.|Nice work on that objective!",
-        [Event.Deadline]="Check the time on that job.|Watch the contract timer.|Clock’s ticking, pilot!|Time’s slipping by on this job.|Check the contract time!",
-        [Event.SystemFault]="Major ship warning. That’s new.|Major warning. Check the panel.|Ship system warning!|Something’s wrong with the ship.|Major system warning, pilot!",
-        [Event.Hello]="I call the window seat.|Preflight check. You and me.|Ready to make some noise?|Where are we going today?|Hey, pilot! Good to see you.",
+        [Event.Deadline]="Check the time on that job.|Watch the contract timer.|Clock’s ticking, {name}!|Time’s slipping by on this job.|Check the contract time!",
+        [Event.SystemFault]="Major ship warning. That’s new.|Major warning. Check the panel.|Ship system warning!|Something’s wrong with the ship.|Major system warning, {name}!",
+        [Event.Hello]="Dibs on the corner by the radar.|Preflight check. You and me.|Ready to make some noise?|Where are we going today?|Hey, {name}! Good to see you.",
         [Event.CheckIn]="I’ve been practicing my unimpressed face.|I’m keeping an eye out for you.|I vote we take the fast way.|Do you think stars get lonely?|I like being your copilot!",
-        [Event.Launch]="Let’s try to bring all the parts back.|We’re airborne. Take it easy.|Punch it!|Look how small everything gets.|Up we go!",
+        [Event.Launch]="Let’s try to bring all the parts back.|We’ve lifted off. Easy now.|Punch it!|Look how small everything gets.|Up we go!",
         [Event.Jump]="I’ll watch the timer.|Quantum travel. Catch your breath.|Now THAT’S a shortcut.|All those little streaks are stars.|Next stop, somewhere new!",
         [Event.Shields]="Shields down. I liked those.|Shields down. Please be careful.|Shields down! Time to move!|Shields down. We’re exposed.|Shields down! Stay sharp!",
         [Event.Bump]="Did the pad owe you money?|Oof. Are you all right?|We stuck it. Technically.|I just saw every star at once.|We made it! Let’s aim for softer.",
@@ -45,7 +45,7 @@ static class Dialogue {
         [Event.Missile]="Missile incoming. Rude.|Missile warning! Watch out!|Incoming missile! Move!|Incoming missile! I see the light!|Missile incoming! You’ve got this!",
         [Event.Danger]="Hey, your oxygen’s low.|Your oxygen is low. Check your air.|Oxygen low! Find air!|Your oxygen is dropping!|Low oxygen! Let’s get you air!",
         [Event.Health]="Low health. I prefer you in one piece.|You’re hurt. Check your health.|Health low. Time to patch up!|Your health is low. Stay with me.|Low health! Let’s get you patched up.",
-        [Event.Down]="You’re down. I’ll keep watch.|You’re down. I’m right here.|You’re down. Hang in there!|I’ll sit with you until help arrives.|Hold on, pilot. You’re down.",
+        [Event.Down]="You’re down. I’ll keep watch.|You’re down. I’m right here.|You’re down. Hang in there!|I’ll sit with you until help arrives.|You’re down. Hold on, {name}.",
         [Event.Lost]="I’m saving your seat.|I’ll wait for you.|Next run, we get them.|It’s quiet without you.|I know you’ll be back.",
         [Event.Safe]="Welcome back. I touched nothing.|There you are. I was worried.|Round two?|There’s my favorite star.|You’re back! I missed you!",
         [Event.Hit]="We got hit. I felt that.|We took a hit!|Incoming fire!|Something just hit us!|We took a hit. Stay steady!",
@@ -60,28 +60,28 @@ static class Dialogue {
         [Event.Crime]="CrimeStat went up. I saw nothing.|Your CrimeStat went up. Easy now.|Higher CrimeStat. We’re famous.|Our CrimeStat just went up…|CrimeStat up. Let’s behave for a bit.",
         [Event.Gain]="Balance up. I accept tips.|Credits up. Save some for repairs.|Big jump in credits!|We could buy so many little stars.|Our balance just shot up!",
         [Event.Spend]="Well, there goes payday.|Our credit balance fell a lot.|Ouch. There goes the boost budget.|Where did all those credits go?|Big drop in credits. We’ll bounce back.",
-        [Event.Hungry]="When did you last eat?|You look hungry. Snack break?|Can’t fly on empty. Grab food!|I can almost smell the noodles.|Time for a snack, pilot!",
+        [Event.Hungry]="When did you last eat?|You look hungry. Snack break?|Can’t fly on empty. Grab food!|I can almost smell the noodles.|Time for a snack, {name}!",
         [Event.Thirsty]="Hey, get some water.|You’re thirsty. Have some water.|Grab a drink before the next run.|A cold drink sounds nice.|Water break!",
-        [Event.Tipsy]="Why are there two of you?|You’re intoxicated. Take a break.|Whoa. Let’s park for a bit.|The stars are wobbling.|Let’s sit this one out, pilot.",
-        [Event.Home]="I know this place. Same parking spot?|Back somewhere familiar. I’m glad.|Our old stomping grounds!|I remember those lights.|We’re back! I love this place!",
+        [Event.Tipsy]="Why are there two of you?|You’re intoxicated. Take a break.|Whoa. Let’s take a breather.|The stars are wobbling.|Let’s sit this one out, {name}.",
+        [Event.Home]="I know this place. Missed it a little.|Back somewhere familiar. I’m glad.|Our old stomping grounds!|I remember those lights.|We’re back! I love this place!",
         [Event.Recovered]="Quiet again. I was perfectly calm.|Things have gone quiet. You okay?|We’re still here! Nice flying.|I can hear myself think again.|We made it through that one!",
-        [Event.LowFuel]="Fuel low. Please tell me we planned this.|Fuel low. Let’s plan a stop.|Low fuel. Pit stop!|The tank is almost empty.|Fuel’s low. Time for a refill!",
-        [Event.Approach]="Gear down. Be nice to the floor.|Gear down. Take it slow.|Let’s nail this landing.|Look for a soft place.|Gear down. You’ve got this!",
+        [Event.LowFuel]="Fuel low. Please tell me we planned this.|Fuel low. Let’s plan a stop.|Low fuel. Let’s find a refuel pad!|The tank is almost empty.|Fuel’s low. Time for a refill!",
+        [Event.Approach]="Gear down. Be kind to the landing struts.|Gear down. Take it slow.|Let’s nail this landing.|Look for a soft place.|Gear down. You’ve got this!",
         [Event.Pat]="You can keep doing that.|That helps. Thank you.|Ha! Again!|That feels like sunshine.|You’re my favorite!",
         [Event.Snack]="This is now a snack ship.|You remembered my treat.|Oh, I like these.|Tastes like stardust.|My favorite! Thank you!",
-        [Event.Wake]="I was absolutely awake.|I’m here.|Let’s go!|Oh, I was dreaming.|Morning, pilot!"
+        [Event.Wake]="I was absolutely awake.|I’m here.|Let’s go!|Oh, I was dreaming.|Morning, {name}!"
     };
     static readonly Dictionary<Event,string[]> More=new(){
-        [Event.Near]=new[]{"We’re on the last stretch.","Coming up on our stop.","Time to sit up, pilot."},
+        [Event.Near]=new[]{"We’re on the last stretch.","We’re almost out of quantum.","Back to the controls, {name}. We’re close."},
         [Event.Final]=new[]{"Almost there. Eyes up!","Get ready. We’re close!","Last few seconds!"},
-        [Event.Drop]=new[]{"Out of quantum.","Back to normal space.","The drive’s quiet again."},
+        [Event.Drop]=new[]{"Out of quantum.","Back to normal space.","Quantum drive’s quiet again."},
         [Event.Restored]=new[]{"Shields are coming back.","We’ve got shields again."},
-        [Event.Board]=new[]{"Saving me a seat?","I’ve got the gauges.","I’m buckled in."},
+        [Event.Board]=new[]{"Saving me a seat?","I’ve got the gauges.","Flight harness snug. Ready."},
         [Event.Zone]=new[]{"Back in armistice.","Armistice zone. Taking a breath."},
         [Event.Unsafe]=new[]{"Leaving armistice.","Clear of armistice. Heads up."},
-        [Event.Bump]=new[]{"Was that a landing or a handshake?","I felt that in my pixels.","The floor came up fast."},
-        [Event.Land]=new[]{"Barely felt a thing.","Right on the pad.","Can we do that one again?"},
-        [Event.Launch]=new[]{"Next stop?","There goes the ground.","All yours, pilot."},
+        [Event.Bump]=new[]{"Was that a landing or a handshake?","I felt that in my pixels.","That last meter went by fast."},
+        [Event.Land]=new[]{"Barely felt a thing.","That was a gentle touchdown.","Can we do that one again?"},
+        [Event.Launch]=new[]{"Where are we headed?","There goes the ground.","All yours, {name}."},
         [Event.Jump]=new[]{"See you on the other side.","Here come the stars.","I love this part."},
         [Event.Pat]=new[]{"Right there. Perfect.","Another one?","I needed that."},
         [Event.Snack]=new[]{"Crunchy!","Do we have more?","That hit the spot."},
@@ -109,7 +109,8 @@ static class Dialogue {
         Event.Hello or Event.CheckIn or Event.Snack or Event.Pat or Event.Wake=>1,
         _=>2
     };
-    public static string Line(Event e,Brain b,int occurrence){
+    public static string Line(Event e,Brain b,int occurrence)=>b.M.Address(Template(e,b,occurrence));
+    static string Template(Event e,Brain b,int occurrence){
         Mind m=b.M;
         if(b.Words.Context(b,e,occurrence) is string personal)return personal;
         if(e==Event.Land&&b.RecordLanding&&m.SmoothStreak>=4&&(m.SmoothStreak==4||m.SmoothStreak%10==0))return $"New record! {m.SmoothStreak} gentle landings in a row.";
@@ -119,10 +120,10 @@ static class Dialogue {
         if(e==Event.CheckIn){
             if(m.Jumps>=3&&occurrence%4==1)return m.Jumps+" jumps together. I still love the view.";
             if(m.SmoothStreak>=2&&occurrence%4==2)return "You’ve landed smoothly "+m.SmoothStreak+" times in a row.";
-            if(m.Landing<.37)return "I still brace for every landing.";
-            if(m.Nerve>.78)return "I’m getting braver out there.";
-            if(m.Trust>.8)return "I’d fly anywhere with you.";
-            if(m.Energy<.2)return "I could use a little rest.";
+            if(m.Landing<.37)return b.Words.Pick("CheckNervous");
+            if(m.Nerve>.78)return b.Words.Pick("CheckBrave");
+            if(m.Trust>.8)return b.Words.Pick("CheckClose");
+            if(m.Energy<.2)return b.Words.Pick("CheckTired");
         }
         if(e==Event.Launch&&b.Anticipating&&occurrence%4==1)return "Last time we did this, things got rough.";
         if(e==Event.Recovered&&m.Courage>.75&&occurrence%4==2)return "I hardly flinched that time.";
@@ -153,7 +154,7 @@ sealed class Speech {
         string? text;
         if(spontaneous){
             if(mode!=Talk.Verbose||brain.M.Remarks==Frequency.Off||t<Until)return null;
-            text=brain.Words.Aside(brain,n)??idle.Pick(brain.M);
+            text=brain.Words.Aside(brain,n) is string aside?brain.M.Address(aside):idle.Pick(brain.M);
         }else if(mode is Talk.NonVerbose or Talk.Alerts)
             text=Brief.Line(e) is string brief?brain.M.Address(brief):null;
         else text=Dialogue.Line(e,brain,n);

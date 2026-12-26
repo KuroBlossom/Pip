@@ -112,7 +112,7 @@
    </LinearGradientBrush></Grid.Background>
    <ContentControl x:Name="IconFace" Height="62" Width="90" HorizontalAlignment="Left" Margin="14,0,0,0"/>
    <StackPanel VerticalAlignment="Center" Margin="111,0,58,0">
-    <TextBlock Text="Pip settings" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock FontSize="24" FontWeight="SemiBold">Pip settings<Run FontSize="14" Foreground="#80DEFF" Text="    /    FLIGHT VOICE"/></TextBlock>
     <TextBlock x:Name="PilotName" TextTrimming="CharacterEllipsis" Foreground="#8FCCF5" FontSize="13" Margin="1,2,0,0"/>
    </StackPanel>
    <Button x:Name="CloseTop" Background="Transparent" Padding="12" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,18,0" ToolTip="Close without saving" AutomationProperties.Name="Close">
@@ -181,38 +181,31 @@
      </Grid>
      <TextBlock Style="{StaticResource Hint}" Text="Pip filters power changes and jump transitions automatically."/>
     </StackPanel>
-    <StackPanel x:Name="FieldPage" Visibility="Collapsed">
-     <CheckBox x:Name="TrackSky" Content="Record conditions automatically on Nyx I" FontSize="16" FontWeight="SemiBold"/>
-     <TextBlock Style="{StaticResource Hint}" Margin="0,1,0,8" Text="Samples every five seconds. Readings and one-minute predictions stay on this PC. No storm alerts."/>
-     <Border Background="#10273B" Padding="15,9" CornerRadius="6">
-      <StackPanel>
-       <DockPanel>
-        <TextBlock x:Name="SampleCount" DockPanel.Dock="Right" Foreground="#8CB8D8" FontSize="13" VerticalAlignment="Center"/>
-        <TextBlock x:Name="SkyStatus" Foreground="#80DEFF" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
-       </DockPanel>
-       <TextBlock x:Name="SkyReading" TextTrimming="CharacterEllipsis" Margin="0,6,0,0"/>
+    <StackPanel x:Name="VoicePage" Visibility="Collapsed">
+     <CheckBox x:Name="Spoken" Content="Let Pip speak" FontSize="16" FontWeight="SemiBold"/>
+     <TextBlock x:Name="SpeakerStatus" Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+     <Grid Margin="0,6,0,6">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="Relay" FontSize="20" FontWeight="SemiBold" Foreground="#C6F2FF"/>
+       <TextBlock Text="Cockpit speaker" Style="{StaticResource Hint}" Margin="0,1,0,0"/>
       </StackPanel>
-     </Border>
-     <TextBlock Text="Mark local conditions" Style="{StaticResource Heading}" Margin="0,10,0,3"/>
-     <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,6" Text="Mark a storm at its onset. Mark clear skies for comparison. These buttons only save to this PC."/>
-     <UniformGrid x:Name="SkyButtons" Rows="1" Margin="0,0,-6,0"/>
-     <TextBlock x:Name="MarkResult" Margin="0,2,0,0" FontSize="13" Foreground="#8CDFFF" TextTrimming="CharacterEllipsis"/>
-     <DockPanel Margin="0,4,0,0">
-      <Button DockPanel.Dock="Right" Content="Open log folder" x:Name="OpenSky" VerticalAlignment="Center"/>
-      <TextBlock x:Name="StudyStatus" FontSize="14" TextWrapping="Wrap" LineHeight="22" Foreground="#CEEEFF"/>
-     </DockPanel>
-     <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Stay on foot or landed for three minutes. Leave ten minutes between marks in the same area and mode."/>
-     <Border BorderBrush="#33516B" BorderThickness="0,1,0,0" Margin="0,9,0,0" Padding="0,8,0,0">
+      <StackPanel Grid.Column="2">
+       <TextBlock Text="Voice volume" Style="{StaticResource Heading}" Margin="0,1,0,6"/>
+       <UniformGrid x:Name="Volumes" Rows="1" Margin="0,0,-5,0"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock Text="Preview Pip’s voice" Style="{StaticResource Heading}" Margin="0,10,0,6"/>
+     <UniformGrid x:Name="Moods" Rows="1" Margin="0,0,-5,0"/>
+     <Border CornerRadius="6" Background="#10273B" Margin="0,7,0,0" Padding="15,8">
       <DockPanel>
-       <Button x:Name="ReportSky" DockPanel.Dock="Right" Content="Open GitHub form ↗" VerticalAlignment="Center" Margin="12,0,0,0" ToolTip="Opens a blank public issue form. You decide whether to submit it."/>
-       <StackPanel>
-        <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="#99DEFF" Text="Optional public eyewitness report"/>
-        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Describe only what you saw. Pip attaches nothing. If you submit, your answers and GitHub username will be public."/>
-       </StackPanel>
+       <Button DockPanel.Dock="Right" x:Name="Audition" Content="Hear Pip" MinWidth="120"/>
+       <TextBlock x:Name="PreviewLine" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#ACDBFF"/>
       </DockPanel>
      </Border>
+     <TextBlock Text="Pip changes his tone as he reacts. The preview won’t change his mood." Style="{StaticResource Hint}" Margin="0,5,0,0"/>
     </StackPanel>
-    <StackPanel x:Name="VoicePage" Visibility="Collapsed">
+    <StackPanel x:Name="MicPage" Visibility="Collapsed">
      <CheckBox x:Name="Mic" Content="Listen for commands starting with “Pip”" FontSize="16" FontWeight="SemiBold"/>
      <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,9" Text="After saving, Pip listens on your default microphone while open. English recognition runs on this PC. No recordings or transcripts are saved. Say the whole phrase together."/>
      <Border Background="#10273B" Padding="12,9" CornerRadius="5">
@@ -225,8 +218,8 @@
        <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,8,0" Text="Are we there yet  ·  Mission report&#10;Status report  ·  Fuel check  ·  Hello&#10;Good boy  ·  Have a snack"/>
       </StackPanel>
       <StackPanel>
-       <TextBlock Foreground="#91CAE8" Text="Observations and controls" FontWeight="SemiBold"/>
-       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0" Text="Local conditions  ·  Mark a storm  ·  Mark clear&#10;Mark rain  ·  Mark snow  ·  Mark fog&#10;Quiet mode  ·  Chatty mode  ·  Stop listening"/>
+       <TextBlock Foreground="#91CAE8" Text="Voice controls" FontWeight="SemiBold"/>
+       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0" Text="Quiet mode  ·  Keep it short&#10;Chatty mode  ·  Let’s talk&#10;Stop listening  ·  Microphone off"/>
       </StackPanel>
      </UniformGrid>
      <TextBlock Text="Custom phrases" Style="{StaticResource Heading}" Margin="0,13,0,3"/>
