@@ -57,19 +57,18 @@ internal partial class TradeDesk:Window {
     }
     public void Welcome(){
         Log.Children.Clear();OriginField.Clear();Prompt.Clear();PromptHint.Text="Where’s the closest place to sell RMC?";
-        Line("PIP","What are we hauling? Give me a material and I’ll check prices. Add the SCU count for a payout estimate.");
-        Line("TIP","No ship link? Set your starting point above or say “I’m at Lorville”. Try “I have 32 SCU of RMC and 8 of gold” or “watch RMC above 8000”.");
+        Line("PIP","What are we hauling?");
         ShowRows(Array.Empty<Offer>(),0);Chips(false);
     }
     public void Info(TradeBook book,Origin? from,string feed,string mic,bool following){
-        string origin=from is Origin pos?(book.Manual!=null?"Set   /   ":"Live   /   ")+pos.Label:"Enter city or station";
+        string origin=from is Origin pos?pos.Label+(book.Manual==null?" (live)":""):"Enter city or station";
         OriginHint.Text=origin;OriginHint.ToolTip=origin;
         Source.Text=feed;Microphone.Content=mic;
-        Guide.Text=following?"Listening for trade follow-ups   ·   Try “What about somewhere safer?” or “How much would I make?”":
-            "Start with “Pip” by mic   ·   Follow up for 35 seconds   ·   New trip clears this session and its price watch";
-        Manifest.Text=book.Load.Count==0?"Tell Pip what you’re hauling":book.Summary;
-        Manifest.ToolTip=Manifest.Text;Filter.Text=book.Constraints;Filter.ToolTip=Filter.Text;
-        WatchText.Text="Watching   /   "+book.WatchText+"   ·   30 min checks";
+        Microphone.ToolTip=following?"Listening for follow-ups":"Open microphone settings";
+        Manifest.Text=book.Load.Count==0?"No cargo":book.Summary;
+        Manifest.ToolTip=Manifest.Text;Filter.Text=book.Load.Count==0?"":book.Constraints;Filter.ToolTip=Filter.Text;
+        WatchText.Text="Watching "+book.WatchText;
+        WatchText.ToolTip="Checks every 30 minutes.";
         Watching.Visibility=book.Target==null?Visibility.Collapsed:Visibility.Visible;
     }
     void Chips(bool loaded){
@@ -84,21 +83,12 @@ internal partial class TradeDesk:Window {
     public void Answer(TradeReply reply,TradeBook book){
         Line("PIP",reply.Text);Chips(book.Load.Count>0);
         if(reply.List||book.Last.Length==0||book.Load.Count==0)ShowRows(reply.Rows,reply.Selected);
-        if(book.Load.Count>0)PromptHint.Text="Try “I paid 5,000 per SCU” or “Is it worth the trip?”";
+        if(book.Load.Count>0)PromptHint.Text="Ask a follow-up";
         else PromptHint.Text="Where’s the closest place to sell RMC?";
     }
     public void ShowRows(Offer[] rows,int active){
         Rankings.Children.Clear();
-        if(rows.Length==0){
-            Scope.Text="Community reports   /   Prices can change";
-            var intro=new StackPanel();
-            intro.Children.Add(Label("Compare up to three terminals","#C6E6F6",16,true));
-            var sub=Label("Price per SCU    /    Estimated demand    /    Orbital distance    /    Report age","#9CBBD0");
-            sub.Margin=new Thickness(0,7,0,0);intro.Children.Add(sub);
-            Rankings.Children.Add(new Border{Background=Ink("#102435"),Padding=new Thickness(18,20,12,20),CornerRadius=new CornerRadius(4),Child=intro});
-            Footnote.Text="Only public UEX tables are downloaded. Your location and cargo stay on this PC.";return;
-        }
-        Scope.Text=(rows[0].PerUnit?"Price per SCU":"Estimated gross for the whole load")+"   /   Select a row to ask about it";
+        Scope.Text=rows.Length==0||rows[0].PerUnit?"":"Estimated gross";
         for(int i=0;i<rows.Length;i++){
             var quote=rows[i];bool current=i==active;int n=i+1;
             var grid=new Grid{Margin=new Thickness(12,0,12,0)};
@@ -111,20 +101,18 @@ internal partial class TradeDesk:Window {
                 block.Children.Add(Label(subtitle,muted,12));
                 Grid.SetColumn(block,index);grid.Children.Add(block);
             }
-            Cell(1,quote.Port.Name,quote.Port.System+(quote.Risk!=""?"  ·  "+quote.Risk:""));
-            string line=quote.Margin is decimal delta?(delta>=0?"Profit ":"Loss ")+Money(Math.Abs(delta)):quote.Quotes.Length==1?Money(quote.Quotes[0].Price)+" / SCU":"Mixed cargo";
-            Cell(2,quote.Value,quote.PerUnit&&quote.Margin==null?"Per unit":line,"#8CE6FF");
-            Cell(3,quote.Range,quote.Time==""?(quote.GM==0?"Local leg unknown":"No time estimate"):quote.Time.Replace("about ","").Replace("minutes","min")+" est.");
+            Cell(1,quote.Port.Name,quote.Port.CityTrade?quote.Risk:quote.Port.System+(quote.Risk!=""?", "+quote.Risk:""));
+            string line=quote.Margin is decimal delta?(delta>=0?"Profit ":"Loss ")+Money(Math.Abs(delta)):quote.Quotes.Length==1?Money(quote.Quotes[0].Price)+" per SCU":"Mixed cargo";
+            Cell(2,Money(quote.Gross)+" aUEC",quote.PerUnit&&quote.Margin==null?"Per SCU":line,"#8CE6FF");
+            Cell(3,quote.Range,quote.Time==""?(quote.GM==0?"":"No time estimate"):quote.Time.Replace("about ","").Replace("minutes","min")+" est.");
             string demand=quote.Quotes.Length>1?quote.Demand:quote.Quotes[0].Demand>0?Money(quote.Quotes[0].Demand)+" SCU est.":"Unconfirmed";
-            Cell(4,demand,"Report   "+Age(quote.Age),quote.Full?"#92E7CA":"#FFCA88",quote.Old?"#FFCA88":"#A2BDD0");
+            Cell(4,demand,"Updated "+quote.AgeText,quote.Full?"#92E7CA":"#FFCA88",quote.Old?"#FFCA88":"#A2BDD0");
             var button=new Button{HorizontalContentAlignment=HorizontalAlignment.Stretch,Content=grid,
                 Background=Ink(current?"#173C54":"#102536"),Height=54,Padding=new Thickness(0),Margin=new Thickness(0,0,0,3),
-                ToolTip=quote.Details+"\n"+quote.Demand+"   ·   "+quote.AgeText+"   ·   "+quote.Range};
+                ToolTip=quote.Details+"\n"+quote.Demand+"\n"+quote.AgeText+", "+quote.Range+"\nTravel time excludes takeoff and landing."};
             button.SizeChanged+=(_,_)=>grid.Width=Math.Max(0,button.ActualWidth-28);
             button.Click+=(_,_)=>Send("Option "+n);
             Rankings.Children.Add(button);
         }
-        Footnote.Text="UEX demand is forecast. Flight estimates assume 0.15 GM/s + 4 min per crossing, excluding takeoff and landing.";
-        if(active<rows.Length)Footnote.ToolTip=rows[active].Details;
     }
 }

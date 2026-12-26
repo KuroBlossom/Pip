@@ -177,39 +177,37 @@
    <UniformGrid x:Name="Tabs" Rows="1" Margin="16,0,16,0"/>
   </Border>
   <ScrollViewer x:Name="Viewport" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-   <Grid Margin="30,14,30,12">
+   <Grid Margin="30,20,30,12">
     <StackPanel x:Name="Companion">
-     <Grid Margin="0,0,0,13">
+     <Grid Margin="0,0,0,19">
       <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition/></Grid.ColumnDefinitions>
-      <StackPanel Margin="0,0,12,0">
+      <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
        <TextBlock Style="{StaticResource Heading}" Margin="0,0,0,2">Pilot name<Run Text="   Optional" FontWeight="Normal" FontSize="13" Foreground="#A7BED4"/></TextBlock>
        <TextBlock x:Name="NameSample" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="#A7BED4"/>
       </StackPanel>
       <Grid Grid.Column="1" Height="38">
        <TextBox x:Name="CallMe" FontSize="15" Padding="10,0,8,0" VerticalContentAlignment="Center" Background="#08121D" Foreground="White" CaretBrush="White" BorderBrush="#365670"
                 AutomationProperties.Name="Pilot name or callsign, optional" ToolTip="Saved on this PC. Clear the field and save to stop using your name."/>
-       <TextBlock x:Name="NamePrompt" Margin="11,0,0,0" Foreground="#89A9C1" Text="Name or callsign" IsHitTestVisible="False" VerticalAlignment="Center"/>
+       <TextBlock x:Name="NamePrompt" Margin="11,0,0,0" Foreground="#89A9C1" Text="Pilot" IsHitTestVisible="False" VerticalAlignment="Center"/>
       </Grid>
      </Grid>
      <TextBlock Style="{StaticResource Heading}" Text="Speech" Margin="0,0,0,7"/>
      <UniformGrid x:Name="SpeechRow" Rows="1" Margin="0,0,-5,0"/>
-     <TextBlock x:Name="SpeechHint" Style="{StaticResource Hint}"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Personality" Margin="0,9,0,5"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Personality" Margin="0,19,0,7"/>
      <UniformGrid x:Name="Voices" Rows="1" Margin="0,0,-5,0"/>
-     <TextBlock x:Name="VoiceHint" Style="{StaticResource Hint}"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Random remarks" Margin="0,9,0,5"/>
+     <DockPanel Margin="0,19,0,7">
+      <TextBlock x:Name="RateHint" DockPanel.Dock="Right" Style="{StaticResource Hint}" Margin="0" VerticalAlignment="Center"/>
+      <TextBlock Style="{StaticResource Heading}" Text="Random remarks" Margin="0"/>
+     </DockPanel>
      <UniformGrid x:Name="RateRow" Rows="1" Margin="0,0,-5,0"/>
-     <TextBlock x:Name="RateHint" Style="{StaticResource Hint}"/>
-     <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,10,0,0" Padding="0,4,0,0">
+     <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,18,0,0" Padding="0,7,0,0">
       <CheckBox x:Name="Greet" Content="Greet me when Pip opens"/>
      </Border>
      <Expander x:Name="Sayings" Header="Custom sayings">
       <StackPanel>
-     <TextBlock Style="{StaticResource Hint}" Margin="0" Text="Pip mixes these in with his personality’s remarks during quiet moments. Add up to 500 lines, with up to 80 characters each."/>
+     <TextBlock Style="{StaticResource Hint}" Margin="0" Text="One saying per line, up to 80 characters. Use {name} for your callsign."/>
      <TextBox x:Name="Lines" Margin="0,16,0,0" Height="216" Padding="11,9" FontSize="15" AcceptsReturn="True" TextWrapping="NoWrap" MaxLength="82000" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#08121D" Foreground="White" BorderBrush="#365670" CaretBrush="White" AutomationProperties.Name="One saying per line"/>
      <TextBlock x:Name="Counter" Style="{StaticResource Hint}"/>
-     <TextBlock Style="{StaticResource Hint}" Text="Use {name} for your pilot name. If you leave it blank, Pip says “pilot”."/>
-     <TextBlock Style="{StaticResource Hint}" Text="One saying per line. These stay on this PC and can appear on screen. Leave out personal details and passphrases."/>
      <TextBlock x:Name="LineInfo" Style="{StaticResource Hint}" Foreground="#87D8FF"/>
     </StackPanel>
      </Expander>
@@ -217,11 +215,11 @@
     <StackPanel x:Name="Flight" Visibility="Collapsed">
      <TextBlock Style="{StaticResource Heading}" Text="Quantum HUD"/>
      <UniformGrid x:Name="TravelRow" Rows="1" Margin="0,0,-5,0"/>
-     <TextBlock x:Name="TravelHint" Style="{StaticResource Hint}" MinHeight="30"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Tracked mission" Margin="0,9,0,9"/>
+     <TextBlock x:Name="TravelHint" Style="{StaticResource Hint}"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Tracked mission" Margin="0,25,0,9"/>
      <UniformGrid x:Name="MissionRow" Rows="1" Margin="0,0,-5,0"/>
-     <TextBlock x:Name="MissionHint" Style="{StaticResource Hint}" MinHeight="28"/>
-     <TextBlock Style="{StaticResource Heading}" Text="Notifications" Margin="0,9,0,4"/>
+     <TextBlock x:Name="MissionHint" Style="{StaticResource Hint}"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Notifications" Margin="0,25,0,6"/>
      <Grid>
       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
       <StackPanel Margin="0,0,14,0">
@@ -234,43 +232,45 @@
        <CheckBox x:Name="Arrival" Content="Quantum arrival chirps"/>
       </StackPanel>
      </Grid>
-     <TextBlock Style="{StaticResource Hint}" Text="Pip filters power changes and jump transitions automatically."/>
     </StackPanel>
     <StackPanel x:Name="VoicePage" Visibility="Collapsed">
      <CheckBox x:Name="Spoken" Content="Let Pip speak" FontSize="16" FontWeight="SemiBold"/>
      <TextBlock x:Name="SpeakerStatus" Style="{StaticResource Hint}" Margin="0,0,0,8"/>
-     <DockPanel Margin="0,2,0,1">
+     <DockPanel Margin="0,13,0,4">
       <TextBlock x:Name="VolumeValue" DockPanel.Dock="Right" Foreground="#83DCFF" FontWeight="SemiBold" FontSize="16" Text="72%"/>
       <TextBlock Text="Voice volume" Style="{StaticResource Heading}" Margin="0"/>
      </DockPanel>
      <Slider x:Name="Volume" AutomationProperties.Name="Pip voice volume, percent" Minimum="0" Maximum="100" Value="72"
       IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" SmallChange="1" LargeChange="10" Height="29" Cursor="Hand"/>
-     <TextBlock Text="Preview Pip’s voice" Style="{StaticResource Heading}" Margin="0,5,0,5"/>
+     <TextBlock Text="Preview" Style="{StaticResource Heading}" Margin="0,17,0,8"/>
      <UniformGrid x:Name="Moods" Rows="1" Margin="0,0,-5,0"/>
-     <Border CornerRadius="6" Background="#10273B" Margin="0,5,0,0" Padding="15,8">
+     <Border CornerRadius="6" Background="#10273B" Margin="0,9,0,0" Padding="15,12">
       <DockPanel>
        <Button DockPanel.Dock="Right" x:Name="Audition" Content="Hear Pip" MinWidth="120"/>
        <TextBlock x:Name="PreviewLine" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="#ACDBFF"/>
       </DockPanel>
      </Border>
-     <Border BorderThickness="0,1,0,0" BorderBrush="#253F55" Margin="0,11,0,0" Padding="0,5,0,0">
+     <Border BorderThickness="0,1,0,0" BorderBrush="#253F55" Margin="0,21,0,0" Padding="0,9,0,0">
       <StackPanel>
        <CheckBox x:Name="Mic" Content="Microphone" FontSize="16" FontWeight="SemiBold"/>
-       <TextBlock x:Name="MicState" TextTrimming="CharacterEllipsis" Foreground="#80DEFF" FontWeight="SemiBold"/>
-       <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Try “Pip, where’s the closest place to sell RMC?” Follow up for 35 seconds without saying “Pip”. English recognition uses your default mic locally. No audio is saved."/>
+       <TextBlock x:Name="MicState" TextWrapping="Wrap" Margin="29,0,0,6" Foreground="#80DEFF" FontWeight="SemiBold"/>
       </StackPanel>
      </Border>
      <Expander x:Name="Commands" Header="Voice commands and custom phrases">
       <StackPanel>
-     <TextBlock Text="Try saying “Pip, mission report”" Style="{StaticResource Heading}" Margin="0,12,0,6"/>
-     <UniformGrid Columns="2" Rows="1">
+     <TextBlock Text="Start with “Pip”. You have 35 seconds to ask a trade follow-up without saying his name." Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+     <UniformGrid Columns="3" Rows="1">
       <StackPanel>
-       <TextBlock Foreground="#91CAE8" Text="Flight and care" FontWeight="SemiBold"/>
-       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,8,0" Text="Are we there yet  ·  Mission report&#10;Status report  ·  Fuel check  ·  Hello&#10;Good boy  ·  Have a snack"/>
+       <TextBlock Foreground="#91CAE8" Text="Flight" FontWeight="SemiBold"/>
+       <TextBlock LineHeight="20" Margin="0,3,0,0" Text="Are we there yet&#10;Mission report&#10;Status report&#10;Fuel check"/>
       </StackPanel>
       <StackPanel>
-       <TextBlock Foreground="#91CAE8" Text="Voice controls" FontWeight="SemiBold"/>
-       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0" Text="Quiet mode  ·  Keep it short&#10;Chatty mode  ·  Let’s talk&#10;Stop listening  ·  Microphone off"/>
+       <TextBlock Foreground="#91CAE8" Text="Care" FontWeight="SemiBold"/>
+       <TextBlock LineHeight="20" Margin="0,3,0,0" Text="Hello&#10;Good boy&#10;Have a snack"/>
+      </StackPanel>
+      <StackPanel>
+       <TextBlock Foreground="#91CAE8" Text="Voice" FontWeight="SemiBold"/>
+       <TextBlock LineHeight="20" Margin="0,3,0,0" Text="Quiet mode&#10;Chatty mode&#10;Stop listening"/>
       </StackPanel>
      </UniformGrid>
      <TextBlock Text="Custom phrases" Style="{StaticResource Heading}" Margin="0,13,0,3"/>
@@ -280,20 +280,38 @@
      </Expander>
     </StackPanel>
     <StackPanel x:Name="MemoryPage" Visibility="Collapsed">
-     <TextBlock Style="{StaticResource Heading}" Text="Your bond"/>
-     <TextBlock x:Name="BondNote" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
-     <Border Background="#10273B" CornerRadius="6" Padding="16,12">
-      <StackPanel>
-       <TextBlock x:Name="Journey" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
-       <TextBlock x:Name="Habits" Style="{StaticResource Hint}" Foreground="#C7DFF0"/>
-      </StackPanel>
+     <TextBlock Style="{StaticResource Heading}" Text="History"/>
+     <Border Background="#10273B" CornerRadius="6" Padding="4,6">
+      <UniformGrid Columns="3">
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Time together" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Together" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Jumps" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Jumps" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Objective updates" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Steps" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Pets" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Pets" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Snacks" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Snacks" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+       <StackPanel Margin="16,10,0,12">
+        <TextBlock Text="Usual activity" Foreground="#A7BED4" FontSize="13"/>
+        <TextBlock x:Name="Usual" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="19" Margin="0,3,0,0"/>
+       </StackPanel>
+      </UniformGrid>
      </Border>
-     <TextBlock Style="{StaticResource Heading}" Text="On Pip’s mind" Margin="0,20,0,0"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Current activity" Margin="0,22,0,0"/>
      <TextBlock x:Name="Moment" Style="{StaticResource Hint}" Foreground="#A6DEFF"/>
      <TextBlock x:Name="Briefing" Style="{StaticResource Hint}" Foreground="#E6F3FF"/>
-     <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,16,0,0">
-      <TextBlock Style="{StaticResource Hint}" Text="Pip remembers habits on this PC. Recent events fade in a few minutes. Mission details disappear when tracking or the connection ends."/>
-     </Border>
      <Button x:Name="Reset" HorizontalAlignment="Left" Margin="0,16,0,0" Content="Reset Pip…" Foreground="#FFBBAA" Background="#35252A"/>
     </StackPanel>
     <StackPanel x:Name="Display" Visibility="Collapsed">
@@ -306,12 +324,11 @@
      <DockPanel Margin="0,8,0,0"><TextBlock x:Name="PixelLabel" DockPanel.Dock="Right" Foreground="#86D2FF"/>
       <TextBlock Style="{StaticResource Heading}" Text="Size"/>
      </DockPanel>
-     <UniformGrid x:Name="Sizes" Rows="1" Margin="0,0,-5,0"/>
+     <UniformGrid x:Name="Sizes" Rows="1" ToolTip="Scroll over Pip to fine-tune his size." Margin="0,0,-5,0"/>
      <CheckBox x:Name="Always" Margin="0,5,0,0" Content="Stay on top"/>
-     <CheckBox x:Name="Through" Content="Let mouse clicks pass through"/>
+     <CheckBox x:Name="Through" Content="Let mouse clicks pass through" ToolTip="Click Pip’s tray icon to unlock the face."/>
      <CheckBox x:Name="CursorLook" Content="Follow the cursor"/>
      <CheckBox x:Name="Motion" Content="Lean with the ship and float in EVA"/>
-     <TextBlock Style="{StaticResource Hint}" Text="Click Pip’s tray icon to unlock the face. Scroll over Pip to fine-tune his size."/>
     </StackPanel>
    </Grid>
   </ScrollViewer>

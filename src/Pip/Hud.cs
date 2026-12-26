@@ -39,7 +39,7 @@ sealed class Balloon : FrameworkElement {
         if(limit>0){label.MaxTextWidth=Max(10,limit);label.MaxLineCount=1;label.Trimming=TextTrimming.CharacterEllipsis;}
         return label;
     }
-    public Balloon(string text,int priority,double font,double dpi,double maxWidth=265,Route? nav=null,string? info=null,MissionView? mission=null){
+    public Balloon(string text,int priority,double font,double dpi,double maxWidth=265,Route? nav=null,string? info=null,MissionView? mission=null,bool trade=false){
         this.mission=mission;
         this.font=font;this.dpi=dpi;this.priority=priority;this.nav=nav;
         double free=Max(88,Floor(maxWidth)-62);
@@ -55,7 +55,7 @@ sealed class Balloon : FrameworkElement {
             }
             if(!string.IsNullOrEmpty(info)){
                 reading=Type(info,Max(12.5,font*.8),priority>=3?Tint:sky,true,free);
-                if(info.StartsWith("UEX   ",StringComparison.Ordinal))reading.MaxLineCount=4;
+                if(trade)reading.MaxLineCount=4;
             }
             voiceHeight=Ceiling(Max(42,words.Height+(reading?.Height??0)+(reading==null?18:21)));
         }

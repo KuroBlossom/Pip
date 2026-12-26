@@ -22,7 +22,9 @@ sealed partial class Pet{
         await SayInDesk("Orison");
         if(cargo.Last[0].Port.City!="Orison"||w.Rankings.Children.Count!=3)throw new Exception("Origin");
         await SayInDesk("I've got 100 SCU");
-        if(cargo.Load[0].Units!=100||cargo.Last[0].Gross!=cargo.Last[0].Quotes[0].Price*100||detail?.Contains("UEX")!=true)throw new Exception("HUD or quantity");
+        if(cargo.Load[0].Units!=100||cargo.Last[0].Gross!=cargo.Last[0].Quotes[0].Price*100||!tradeMessage||detail?.StartsWith(cargo.Constraints+"\n")!=true||detail.Contains("UEX"))throw new Exception("HUD or quantity");
+        if(new[]{w.Title,w.Source.Text,w.OriginHint.Text,w.Scope.Text,w.Filter.Text,detail}.Any(t=>t.Contains("UEX")||t.Contains(" / ")||t.Contains('·')))
+            throw new Exception("Trade labels");
         await Click((Button)w.Rankings.Children[1]);
         if(cargo.Selected!=1)throw new Exception("Option selection");
         await SayInDesk("How far is that?");
@@ -37,7 +39,7 @@ sealed partial class Pet{
         if(cargo.Load.Single() is not {Quantity:24,Good.Code:"LARA"}||cargo.Mode!=SortTrade.Nearest)
             throw new Exception("Corrected material");
         await Click(w.NewTrip);
-        if(cargo.Load.Count!=0||cargo.Manual!=null||w.Log.Children.Count!=2)throw new Exception("Reset");
+        if(cargo.Load.Count!=0||cargo.Manual!=null||w.Log.Children.Count!=1||tradeMessage||w.Watching.IsVisible)throw new Exception("Reset");
         w.Close();
     }
 }

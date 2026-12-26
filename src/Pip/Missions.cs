@@ -25,7 +25,7 @@ readonly record struct Contract(string Key,int Done,int Total,long Ends,string T
 readonly record struct MissionView(Contract Job,bool Cargo,int? Seconds,int? AfterJump,FreightTask Freight=FreightTask.Unknown){
     public bool Urgent=>Seconds is >0 and <=60;
     public string Title=>Job.Title.Length>0?Job.Title:"Tracked mission";
-    public string Count=>Job.HasCount?$"{Job.Done} / {Job.Total} STEPS":Cargo?"CARGO":"MISSION";
+    public string Count=>Job.HasCount?$"{Job.Done} OF {Job.Total} STEPS":Cargo?"CARGO":"MISSION";
     public string Clock=>Seconds is int t?t>0?HudText.Time(t)+" LEFT":"TIME UP":"";
     public string Forecast=>AfterJump is int sec?sec<=0?"QT MAY EXCEED TIMER":"~"+HudText.Time(sec)+" AFTER QT":"";
 }
@@ -49,7 +49,7 @@ sealed class MissionTracker {
         if(s.Job is Contract job&&Current!=job){
             if(Current is Contract old&&job.SameJob(old)){
                 if(job.HasCount&&job.Done>old.Done){
-                    Info=$"OBJECTIVES   {job.Done} / {job.Total}";cue=Event.Objective;
+                    Info=$"OBJECTIVES   {job.Done} of {job.Total}";cue=Event.Objective;
                 }else if(job.Objective.Length>0&&job.Objective!=old.Objective)cue=Event.TaskChanged;
             }else{
                 remaining=null;five=one=cargo=false;

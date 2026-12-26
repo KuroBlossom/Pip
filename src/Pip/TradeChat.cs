@@ -75,13 +75,13 @@ sealed partial class TradeBook {
             qty=Capture(text,@"(?:^|(?:make (?:it|that)|actually|how about|its|i have|ive got|what about|what if i had|change it to|only|we have|i meant|i have got|for) )(\d+(?:\.\d+)?)(?:$| instead| total)");
         if(qty.HasValue&&Quantity(qty.Value)==0)return Reply("I need a whole number of SCU from 1 to 100,000.");
         if(items.Count==0&&Regex.IsMatch(text,@"\b(?:scu of|carrying|hauling) (?!it\b|that\b|this\b|what\b|[0-9])\w+"))
-            return Reply("I couldn’t match that cargo to a commodity. Try its UEX name or code.");
+            return Reply("What’s the material called? You can use its code, too.");
         if(Load.Count==0&&items.Count==0&&qty is decimal countOnly&&!paid){
             pendingSCU=Quantity(countOnly);return Reply($"Got it. {pendingSCU} SCU of what?");
         }
         if(items.Count==0&&has("sell|offload|hauling|carrying|unload")&&
             Regex.IsMatch(text,@"\b(?:sell|offload|hauling|carrying|unload) (?!it\b|this\b|that\b|all\b|my\b|the\b|in\b|at\b|near\b|everything\b|anything\b|there\b|here\b|now\b|for\b|[0-9])\w+"))
-            return Reply("Which commodity? I couldn’t match that name to a UEX listing.");
+            return Reply("I didn’t catch the material. Can you say it again?");
         if(items.Count>0){
             if(pendingSCU!=null&&items.Count==1&&items[0].Quantity==null&&qty==null)qty=pendingSCU;
             pendingSCU=null;

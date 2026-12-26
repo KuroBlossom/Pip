@@ -128,7 +128,7 @@ sealed partial class Reactions {
             Event.Flares=>"DECOYS   "+(s.Decoys?.ToString()??"N/A")+"      NOISE   "+(s.Noise?.ToString()??"N/A"),
             Event.Missile when s.Decoys.HasValue=>"DECOYS   "+s.Decoys,
             Event.Boost=>"BOOST   "+HudText.Percent(s.Boost),
-            Event.SystemFault=>systems.Warning+"   /   MAJOR WARNING",
+            Event.SystemFault=>systems.Warning+"   MAJOR WARNING",
             Event.Board=>s.Craft,
             Event.Pulse=>Round(s.Pulse??0)+" BPM",
             Event.Extreme or Event.Air when s.Temperature.HasValue=>"OUTSIDE   "+Round(s.Temperature.Value)+" °C",

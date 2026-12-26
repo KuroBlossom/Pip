@@ -28,7 +28,7 @@ sealed partial class Pet {
     bool installed,showResult;
     static bool OfferToPilot(Release? next,Profile profile,bool manual)=>
         next!=null&&(manual||next.Version.ToString()!=profile.SkippedUpdate);
-    string UpdateLabel=>installed?"Update ready • Restart Pip":updateRequest!=null?"Checking for updates…":
+    string UpdateLabel=>installed?"Restart Pip to update":updateRequest!=null?"Checking for updates…":
         offered!=null?"Update to "+offered.Version+"…":"Check for updates…";
     void StopUpdates(){
         updateRequest?.Cancel();updateWindow?.Close();updateWindow=null;
@@ -60,16 +60,16 @@ sealed partial class Pet {
         var header=new StackPanel{Orientation=Orientation.Horizontal};
         header.Children.Add(new Image{Source=Brand.Face,Width=68,Height=68,Margin=new Thickness(0,0,14,0)});
         var titles=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
-        titles.Children.Add(Label("PIP   /   WINDOWS    "+Updates.Current,12,"7FCBF2",true));
+        titles.Children.Add(Label("Pip "+Updates.Current,12,"7FCBF2",true));
         var heading=Label(installed?"Update installed":error?"Can’t check for updates":release==null?"You’re up to date":"Pip "+release.Version+" is ready",21,"F3FAFF",true);
         titles.Children.Add(heading);header.Children.Add(titles);layout.Children.Add(header);
         var body=Label(installed?"Quit Pip and reopen it when you’re ready.":error?
             "GitHub may be offline or the release could not be verified. Nothing changed. Try again later.":
-            release==null?"You have the latest stable version.":$"Download {release.Size/1048576d:0.#} MB from GitHub? I’ll verify the signature and update Pip.exe. The new version starts the next time you open Pip.",15,"D4ECFF",false);
-        body.Margin=new Thickness(0,12,0,8);layout.Children.Add(body);
+            release==null?"":$"Download {release.Size/1048576d:0.#} MB from GitHub? Restart Pip after installing.",15,"D4ECFF",false);
+        body.Margin=new Thickness(0,12,0,8);
+        if(body.Text.Length>0)layout.Children.Add(body);
         var bar=new ProgressBar{Height=5,Minimum=0,Maximum=100,Visibility=Visibility.Collapsed,Foreground=ColorOf("8BD9FF"),Background=ColorOf("25405A"),BorderThickness=new Thickness(0)};
         layout.Children.Add(bar);
-        layout.Children.Add(Label("Your memories, settings and game pairing stay on this PC. Update checks send no flight data.",13,"9BB9D2",false));
         var auto=new CheckBox{Content="Check GitHub when Pip opens",IsChecked=p.CheckUpdates,Foreground=Brushes.White,
             Margin=new Thickness(0,17,0,16),FontSize=14};
         auto.Click+=(_,_)=>{p.CheckUpdates=auto.IsChecked==true;Save();};
@@ -99,14 +99,14 @@ sealed partial class Pet {
                 busy=true;auto.IsEnabled=false;skip.Visibility=go.Visibility=Visibility.Collapsed;
                 later.Content="Cancel";bar.Visibility=Visibility.Visible;
                 heading.Text="Downloading Pip "+release.Version;
-                body.Text="You can keep flying. I’ll check the download before installing.";
+                body.Text="Restart Pip after installing.";
                 var progress=new Progress<int>(n=>{if(busy){bar.Value=n;if(n==100)heading.Text="Verifying update";}});
                 using var request=updateRequest=new CancellationTokenSource();
                 try{
                     await Task.Run(()=>Updates.Download(release,progress,request.Token));
                     installed=true;offered=null;
                     heading.Text="Update installed";
-                    body.Text="Quit Pip and reopen it when you’re ready. Your current flight won’t be interrupted.";
+                    body.Text="Quit Pip and reopen it when you’re ready.";
                 }catch(OperationCanceledException){
                     heading.Text=request.IsCancellationRequested?"Download canceled":"Download timed out";
                     body.Text="Open Settings → Check for updates to try again.";

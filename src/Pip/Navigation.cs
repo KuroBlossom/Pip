@@ -42,7 +42,7 @@ static class HudText {
 // No projected arrival on lost data. A partial jump can only report observed time.
 readonly record struct Route(string Target,string Detail,string Label,string Value,int Progress,bool Final=false,bool Aligning=false){
     public string TimeReport => Label+"   "+Value+
-        (!Aligning&&Detail.EndsWith(" left",StringComparison.Ordinal)?"   ·   "+Detail:"");
+        (!Aligning&&Detail.EndsWith(" left",StringComparison.Ordinal)?", "+Detail:"");
 }
 sealed class Navigator {
     double start,firstRange,readyAgain;
@@ -94,7 +94,7 @@ sealed class Navigator {
             if(ready&&!aligned&&now>=readyAgain){cue=Event.Aligned;readyAgain=now+16;}
             aligned=ready;
             int spool=(int)Floor(d.Spool*100),cal=(int)Floor(d.Calibration*100);
-            Panel=new Route(!string.IsNullOrEmpty(d.Name)?d.Name:"Quantum drive",ready?"Fully calibrated":"Spool "+spool+"%  ·  Cal "+cal+"%",
+            Panel=new Route(!string.IsNullOrEmpty(d.Name)?d.Name:"Quantum drive",ready?"Fully calibrated":"Spool "+spool+"%    Cal "+cal+"%",
                 "DRIVE",ready?"READY":Min(spool,cal)+"%",ready?100:Min(spool,cal),false,true);
         }else aligned=false;
         return cue;

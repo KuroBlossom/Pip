@@ -41,7 +41,7 @@ sealed partial class Pet {
     partial void StopLink(){StopRun();settings?.Close();}
     void SetState(Stage next,string text){
         phase=next;state=text;
-        status="Pip   •   "+(phase switch{
+        status="Pip    "+(phase switch{
             Stage.Online=>text,Stage.Waiting=>"Waiting for Star Citizen",Stage.Retry=>"Reconnecting",
             Stage.Connecting=>"Connecting…",Stage.Denied=>"Update passphrase",
             _=>saved?"Auto-connect paused":"Local"
@@ -152,7 +152,7 @@ sealed partial class Pet {
     internal void ShowLink(){
         if(settings!=null){settings.Activate();return;}
         var dialog=settings=new Window{
-            Icon=Brand.Face,Title="Pip    /    Star Citizen",Width=470,SizeToContent=SizeToContent.Height,MaxHeight=Math.Max(340,SystemParameters.WorkArea.Height-36),
+            Icon=Brand.Face,Title="Star Citizen connection",Width=470,SizeToContent=SizeToContent.Height,MaxHeight=Math.Max(340,SystemParameters.WorkArea.Height-36),
             WindowStartupLocation=WindowStartupLocation.CenterScreen,ResizeMode=ResizeMode.NoResize,
             Background=ColorOf("0B121A"),ShowInTaskbar=true,Topmost=true,FontFamily=new FontFamily("Segoe UI")
         };
@@ -163,7 +163,7 @@ sealed partial class Pet {
         heading.Children.Add(glyph);
         heading.Children.Add(new TextBlock{Text="Cockpit connection",FontSize=22,FontWeight=FontWeights.SemiBold,VerticalAlignment=VerticalAlignment.Center,Foreground=Brushes.White});
         stack.Children.Add(heading);
-        var pilot=Label("Local connection   /   Read only",13,"87D8FF",true);
+        var pilot=Label("Read-only telemetry",13,"87D8FF",true);
         pilot.Margin=new Thickness(0,8,0,0);stack.Children.Add(pilot);
         var help=Label("In Star Citizen, go to Options → Comms, FOIP, VR & Head Tracking. Enable Game Telemetry and copy the passphrase. Keep Local Services Access on Local Only. Game Telemetry Actions can stay off.",14,"C6D1DF");
         help.Margin=new Thickness(0,12,0,17);stack.Children.Add(help);
@@ -210,7 +210,7 @@ sealed partial class Pet {
             using var file=Assembly.GetExecutingAssembly().GetManifestResourceStream("RSI."+name)!;
             using var reader=new StreamReader(file);return reader.ReadToEnd();
         }
-        var w=new Window{Icon=Brand.Face,Title="Pip   /   Privacy and SDK notices",Owner=dialog,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=610,Height=560};
+        var w=new Window{Icon=Brand.Face,Title="Privacy and SDK notices",Owner=dialog,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=610,Height=560};
         w.Content=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(20),FontSize=14,
             Text="Pip is a free, independent, local companion. It is neither endorsed nor supported by RSI or Cloud Imperium Games. Pip uses the published v1 telemetry field numbers with its own reader. It includes no game artwork or viewer code. The upstream terms and notice follow unmodified.\n\nPip reacts to ship and weapon status, flight, quantum travel, vitals, environment, contract progress, location, CrimeStat and balance changes. Pip remembers your optional pilot name, local preferences, sayings, bond, time together, care and visit times, counts, activity patterns and flight habits. Mission text and recent events stay in memory during the connection. Hauling cues use English keywords. Pip does not read player handles. The name you enter in Companion stays on this PC and can appear in speech bubbles. Pip never sends game actions or uploads telemetry. Trading requests load public UEX tables over HTTPS. UEX receives your IP and Pip version. Your origin, cargo, questions and price watch stay in memory here. Clear them with New trip or quit Pip. A watch requests public data every 30 minutes while Pip runs. Orbital estimates and community prices can be out of date. Speech runs on this PC. Voice command recognition is off by default. When enabled, local Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts. Local builds skip automatic update checks. Published builds check GitHub at startup unless disabled in Updates. GitHub sees the network request, your IP address and Pip version. No game data is included. Updates are verified and installed only after you choose Install. Windows DPAPI protects your saved phrase on this Windows account. Use Forget passphrase to remove it or Pause auto-connect to stop automatic connections. A one-time connection does not store your phrase. Quit to end the connection. Settings → Memory → Reset Pip removes your local memories, preferences, pairing and previous Pip saves. For help or privacy questions, contact @KuroBlossom through https://github.com/KuroBlossom/Pip/issues. Issues are public. Keep personal information, telemetry, settings and passphrases out of your report.\n\n"+Read("NOTICE")+"\n\n"+Read("LICENSE")};
         w.ShowDialog();

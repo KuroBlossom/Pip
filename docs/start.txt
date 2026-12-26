@@ -38,7 +38,7 @@ Getting started
 • In Companion, add a pilot name or callsign if you like. Pip uses it when addressing you in speech and on screen, including warnings. It stays on this PC. Try the examples under Voice & Mic to hear it before saving. Clear the name and save to go back to “pilot”.
 • Choose a speaking style and remark frequency. Your choices leave his bond and expressiveness intact. Under Companion → Custom sayings, enter up to 500 short lines of your own. Use {name} to include your pilot name. It becomes “pilot” when the field is blank. Direct greetings such as “Hey, pilot!” also use the name. Pip shuffles these lines into the active personality’s rotation. Keep private details out of the lines you add. They may be visible to anyone looking at your screen.
 • Flight HUD controls mission updates, quantum timing, weapon and shield alerts, readings and chirps. Appearance controls face color, size, motion, click-through and window placement behavior. Choose Save settings to apply changes.
-• Open Memory to see your bond, activity, recent reactions and current mission. A new Pip starts shy. Time together, petting and feeding build trust. Petting and feeding always get a reaction when it’s safe. They count toward trust at most once every minute for pets and every three minutes for food.
+• Open Memory to see your flight and care stats, current activity and tracked mission. A new Pip starts shy. Time together, petting and feeding build trust. Petting and feeding always get a reaction when it’s safe. They count toward trust at most once every minute for pets and every three minutes for food.
 
 Missions and hauling
 --------------------

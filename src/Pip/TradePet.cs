@@ -33,7 +33,7 @@ sealed partial class Pet {
     void NewTrip(){
         tradeEpoch++;cargo=new();followUntil=0;waitingAlert=null;
         nextMarketCheck=double.PositiveInfinity;
-        if(detail?.StartsWith("UEX   ")==true)Dismiss(true);
+        if(tradeMessage)Dismiss(true);
         desk?.Welcome();TradeInfo();
     }
     void ShutdownTrade(){
@@ -41,8 +41,8 @@ sealed partial class Pet {
     }
     void TradeInfo(){
         if(desk==null)return;
-        string marketStatus=marketBusy?"Loading UEX…":market.Offline?market.Current==null?"UEX unavailable":"Offline   /   Saved quotes":
-            market.Current is Market data?"UEX   /   Checked "+data.Fetched.ToLocalTime().ToString("HH:mm"):"UEX   /   On demand";
+        string marketStatus=marketBusy?"Checking prices…":market.Offline?market.Current==null?"Prices unavailable":"Offline, saved prices":
+            market.Current is Market data?"Checked "+data.Fetched.ToLocalTime().ToString("HH:mm"):"";
         string mic=listener==null?"Mic off":listener.Active?followUntil>b.Now?"Listening":"Mic on":"Check mic";
         desk.Info(cargo,cargo.Manual??market.Current?.Locate(FreshFix),marketStatus,mic,listener?.Active==true&&followUntil>b.Now);
     }
@@ -56,15 +56,15 @@ sealed partial class Pet {
         if(text.Has("open trade desk|open trading|show trade desk")){ShowTrade();return;}
         if((!IsVisible||b.M.Speech==Talk.Off)&&desk==null)return;
         if(TradeMaterials.Confirmation(TradeLanguage.Normalize(text))&&!cargo.AwaitingMaterial(DateTimeOffset.UtcNow))return;
-        heard="Trade question";AskTrade(text,hearing);
+        AskTrade(text,hearing);
     }
     void SpeakTrade(TradeReply reply){
         if(!IsVisible||art.Moving||menu.Visible||b.M.Speech==Talk.Off||replacing||
             speech.Priority>=3&&b.Now<speech.Until||route?.Final==true)return;
         speaking=null;speech.Priority=1;speech.Until=b.Now+Math.Clamp(5+reply.Text.Length/17d,7,15);
         ScheduleAside();
-        string details=reply.Rows.Length>0?"UEX   /   "+cargo.Constraints+"\n"+reply.Panel:"UEX   /   TRADE DESK";
-        Say(reply.Text,details);
+        string? details=reply.Rows.Length>0?cargo.Constraints+"\n"+reply.Panel:null;
+        Say(reply.Text,details,trade:true);
         ReadLine(TradeLanguage.Spoken(reply.Text));
     }
     void AskTrade(string question)=>AskTrade(question,null);
@@ -86,7 +86,7 @@ sealed partial class Pet {
             if(marketClosed||tradeEpoch!=epoch)return;
             TradeReply answer;
             Watch? previous=cargo.Target;
-            if(db==null)answer=new("I can’t reach UEX. Try again in a minute.",Array.Empty<Offer>());
+            if(db==null)answer=new("I couldn’t get prices. Try again in a minute.",Array.Empty<Offer>());
             else{
                 answer=cargo.Ask(db,question,FreshFix,DateTimeOffset.UtcNow,hearing);
                 if(market.Offline&&answer.Rows.Length>0)answer=answer with{Text="Offline, using older prices. "+answer.Text};
@@ -110,7 +110,7 @@ sealed partial class Pet {
         if(tradingFix!=null&&now-lastRoute>=2.5)tradingFix=null;
         if(!marketBusy&&market.Current is Market data&&cargo.Rebase(data,FreshFix,DateTimeOffset.UtcNow)){
             desk?.ShowRows(cargo.Last,cargo.Selected);
-            if(detail?.StartsWith("UEX   ")==true&&detail.Contains('\n'))Dismiss(true);
+            if(tradeMessage&&detail!=null)Dismiss(true);
         }
         TradeInfo();
         if(!checkingTarget&&!marketBusy&&cargo.Target!=null&&now>=nextMarketCheck)PollPrice();

@@ -34,6 +34,7 @@ sealed partial class Pet {
         else b.Memory.Clear();
     }
     string? message,detail,sensor;
+    bool tradeMessage;
     Event? speaking;
     double lastRoute=-100;
     int drawnSize;
@@ -105,7 +106,7 @@ sealed partial class Pet {
     void Dismiss(bool clear=false){
         if(message!=null||clear||!IsVisible||art.Moving)talkback.Stop();
         if(bubble!=null&&bubble.IsVisible)bubble.Hide();
-        message=detail=null;speaking=null;shownRoute=null;shownMission=null;
+        message=detail=null;speaking=null;tradeMessage=false;shownRoute=null;shownMission=null;
         if(bubble!=null)bubble.Content=null;
         if(clear)speech.Clear();
     }
@@ -134,8 +135,8 @@ sealed partial class Pet {
         }
         else if(b.Now>=speech.Until&&e!=Event.Pat)Dismiss();
     }
-    void Say(string text,string? value){
-        message=text;detail=value;
+    void Say(string text,string? value,bool trade=false){
+        message=text;detail=value;tradeMessage=trade;
         RefreshHud(true);
     }
     void RefreshHud(bool changed=false){
@@ -149,7 +150,7 @@ sealed partial class Pet {
                 WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,
                 WindowStartupLocation=WindowStartupLocation.Manual,ShowActivated=false,ShowInTaskbar=false,
                 AllowsTransparency=true,Background=Brushes.Transparent,Topmost=Topmost,IsHitTestVisible=false,
-                Focusable=false,Title="Pip • Speech",Opacity=0
+                Focusable=false,Title="Pip speech",Opacity=0
             };
             win.SourceInitialized+=(_,_)=>{
                 IntPtr w=new WindowInteropHelper(win).Handle;
@@ -159,9 +160,9 @@ sealed partial class Pet {
         var area=Forms.Screen.FromHandle(hwnd).WorkingArea;
         var scale=VisualTreeHelper.GetDpi(this);
         double font=Clamp(15.6+(p.Size-112)/82.0,15.6,19);
-        double ideal=detail?.StartsWith("UEX   ")==true?400:job.HasValue?Clamp(p.Size+184,352,418):nav.HasValue?Clamp(p.Size+149,322,386):Clamp(p.Size+118,270,368);
+        double ideal=tradeMessage?400:job.HasValue?Clamp(p.Size+184,352,418):nav.HasValue?Clamp(p.Size+149,322,386):Clamp(p.Size+118,270,368);
         var drawing=new Balloon(message??"",message==null?0:speech.Priority,font,scale.PixelsPerDip,
-            Min(area.Width/scale.DpiScaleX-12,ideal),nav,detail,job);
+            Min(area.Width/scale.DpiScaleX-12,ideal),nav,detail,job,tradeMessage);
         bool visible=bubble.IsVisible;
         drawnSize=p.Size;shownRoute=nav;shownMission=job;
         bubble.Topmost=Topmost;
@@ -180,7 +181,7 @@ sealed partial class Pet {
         if((route!=null||mission!=null||senses!=null)&&b.Now-lastRoute>2.5)ClearTelemetry();
         if(!IsVisible||art.Moving||menu.Visible){Dismiss();return;}
         if(message!=null&&b.Now>=speech.Until){
-            message=detail=null;speaking=null;
+            message=detail=null;speaking=null;tradeMessage=false;
             if(ShowTimer||ShowMission)RefreshHud(true);
         }
         if(ShowTimer||ShowMission||message!=null||bubble?.IsVisible==true)RefreshHud();

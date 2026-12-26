@@ -13,9 +13,9 @@ sealed record Cargo(Good Good,int? Quantity,decimal? UnitCost=null){
 sealed record Watch(Good Good,decimal Target,string System,bool Cities,bool AvoidPyro,int? Quantity);
 sealed record Offer(Port Port,Quote[] Quotes,decimal Gross,decimal? Margin,bool PerUnit,bool Full,bool Short,TimeSpan Age,double? GM,bool Crossing){
     public bool Old=>Age.TotalHours>=24;
-    public string Value=>Money(Gross)+(PerUnit?" / SCU":" aUEC");
+    public string Value=>Money(Gross)+(PerUnit?" per SCU":" aUEC");
     public string Demand=>Short?"Partial load":Full?"Demand looks adequate":"Demand uncertain";
-    public string Details=>string.Join("   ·   ",Quotes.Select(q=>q.Good.Label+"  "+Money(q.Price)+"/SCU   "+(q.Demand>0?Money(q.Demand)+" est. demand":"no demand forecast")));
+    public string Details=>string.Join("\n",Quotes.Select(q=>q.Good.Label+"  "+Money(q.Price)+" per SCU, "+(q.Demand>0?Money(q.Demand)+" est. demand":"no demand forecast")));
     public string Range=>GM is double d?(d==0?"Same orbit":$"{d:0.##} GM")+(Crossing?" + gate":""):"Range unknown";
     // A planning estimate, not a drive readout. No estimate inside one orbital region.
     public double? Minutes=>GM is >0?GM.Value/.15/60+(Crossing?4:0):null;
@@ -26,7 +26,7 @@ sealed record Offer(Port Port,Quote[] Quotes,decimal Gross,decimal? Margin,bool 
 }
 sealed record TradeReply(string Text,Offer[] Rows,int Selected=0,bool List=true){
     public string Panel=>string.Join("\n",Rows.Take(3).Select((r,i)=>
-        $"{(i==Selected?"›":" ")} {i+1}   {(r.Port.Name.Length>21?r.Port.Name[..20]+"…":r.Port.Name)}   {r.Value}   ·   {TradeText.Age(r.Age)}{(r.Old||!r.Full?"  !":"")}"));
+        $"{(i==Selected?"›":" ")} {i+1}   {(r.Port.Name.Length>21?r.Port.Name[..20]+"…":r.Port.Name)}   {r.Value}    {TradeText.Age(r.Age)}{(r.Old||!r.Full?"  !":"")}"));
 }
 sealed partial class TradeBook {
     public readonly List<Cargo> Load=new();
@@ -41,10 +41,10 @@ sealed partial class TradeBook {
     public string Destination {get;private set;}="";
     public Offer[] Last {get;private set;}=Array.Empty<Offer>();
     public int Selected {get;private set;}
-    public string Summary=>string.Join("   +   ",Load.Select(c=>c.Summary));
-    public string Constraints=>string.Join("   ·   ",new[]{Mode switch{SortTrade.Nearest=>"Nearest",SortTrade.Highest=>"Top price",SortTrade.Freshest=>"Freshest",_=>"Best fit"},
+    public string Summary=>string.Join(", ",Load.Select(c=>c.Summary));
+    public string Constraints=>string.Join(", ",new[]{Mode switch{SortTrade.Nearest=>"Nearest",SortTrade.Highest=>"Top price",SortTrade.Freshest=>"Freshest",_=>"Best fit"},
         SystemFilter,Destination,Cities?"Stanton cities":"",AvoidPyro?"Avoid Pyro":"",Whole?"Full load":""}.Where(x=>x.Length>0));
-    public string WatchText=>Target is Watch w?$"{w.Good.Label} ≥ {Money(w.Target)} / SCU"+(w.Cities?" · City":w.System!=""?" · "+w.System:w.AvoidPyro?" · No Pyro":""):"";
+    public string WatchText=>Target is Watch w?$"{w.Good.Label} at {Money(w.Target)} per SCU or more"+(w.Cities?", City":w.System!=""?", "+w.System:w.AvoidPyro?", No Pyro":""):"";
     static bool Eligible(Port p,string system,bool city,bool avoid)=>
         (!city||p.CityTrade)&&(!avoid||p.System!="Pyro")&&(system==""||p.System==system);
     public TradeReply? CheckWatch(Market data,DateTimeOffset now){

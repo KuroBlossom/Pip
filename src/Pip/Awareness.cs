@@ -27,7 +27,7 @@ readonly record struct Impression(double Turn,double Rise,bool Weightless,bool S
         if(Fuel<.2||QuantumFuel<.2)return ("Can we stop for fuel soon?","H₂   "+HudText.Percent(Fuel)+"     QUANTUM   "+HudText.Percent(QuantumFuel));
         if(Thirst<.28||Hunger<.28)return ("I vote we take a snack break.","WATER   "+HudText.Percent(Thirst)+"     FOOD   "+HudText.Percent(Hunger));
         if(visit%2==1)return null;
-        if(Total>0&&Objectives<Total&&visit%4==0)return ("I’m keeping score for us.",$"OBJECTIVES   {Objectives} / {Total}");
+        if(Total>0&&Objectives<Total&&visit%4==0)return ("I’m keeping score for us.",$"OBJECTIVES   {Objectives} of {Total}");
         if(Weightless)return (voice==Voice.Deadpan?"I’m trying not to drift off.":"I could float here for hours.",null);
         if(Mode==7)return ("Do you think there’s anything good in there?",null);
         if(Decoupled&&Flying)return ("That drift takes a little getting used to.",null);

@@ -16,7 +16,7 @@ static class HudChecks {
         if(s.Sequence==7)CheckThat(r.Panel?.Value=="00:10"&&r.Panel?.Final==true,"countdown");
         if(s.Sequence==8)CheckThat(r.Panel==null&&r.Detail?.Contains("QUANTUM")==true,"early stop");
         if(s.Sequence==4)CheckThat(r.Mission?.AfterJump==912&&r.Mission?.Cargo==true,"mission ETA");
-        if(s.Sequence==12)CheckThat(r.Mission?.Job.Objective=="Deliver 3/5 boxes to Area18"&&r.Detail=="OBJECTIVES   2 / 4","objective counts");
+        if(s.Sequence==12)CheckThat(r.Mission?.Job.Objective=="Deliver 3/5 boxes to Area18"&&r.Detail=="OBJECTIVES   2 of 4","objective counts");
         if(s.Sequence==13)CheckThat(r.Detail=="CONTRACT   05:00 LEFT","retained deadline");
     }
     public static void Check(){
@@ -134,7 +134,7 @@ static class HudChecks {
             dc.DrawRectangle(new LinearGradientBrush(Colors.Gainsboro,Color.FromRgb(9,28,47),0),null,new Rect(0,0,1086,518));
             for(int i=0;i<9;i++){
                 Route? r=i switch{
-                    0=>new Route("MIC-L1 Shallow Frontier Station","Spool 100%  ·  Cal 99%","DRIVE","99%",99,false,true),
+                    0=>new Route("MIC-L1 Shallow Frontier Station","Spool 100%    Cal 99%","DRIVE","99%",99,false,true),
                     1=>new Route("Orison","Fully calibrated","DRIVE","READY",100,false,true),
                     2=>new Route("Wala",HudText.Range(3.72e9)+" left","ETA","03:21",65),
                     3=>new Route("Quantum travel","In quantum","TRACKED","00:39",-1),

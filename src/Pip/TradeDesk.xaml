@@ -2,7 +2,7 @@
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
- Title="Pip  /  Trade desk" Width="798" Height="720" MinWidth="704" MinHeight="645" Background="#091521"
+ Title="Pip Trade desk" Width="798" Height="720" MinWidth="704" MinHeight="645" Background="#091521"
  Foreground="#EBF6FF" WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="14"
  WindowStyle="None" ResizeMode="CanResize" UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal">
  <shell:WindowChrome.WindowChrome>
@@ -46,19 +46,18 @@
    <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#153B56"/><GradientStop Color="#0D1D2F" Offset="1"/></LinearGradientBrush></Border.Background>
    <DockPanel>
     <Image x:Name="Face" Width="44" Margin="0,0,13,0"/>
-    <TextBlock Text="Pip" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
-    <TextBlock Text="  /  TRADE DESK" Foreground="{StaticResource Sky}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <TextBlock Text="Trade desk" FontSize="23" FontWeight="SemiBold" VerticalAlignment="Center"/>
     <Button x:Name="CloseDesk" DockPanel.Dock="Right" Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets" Background="Transparent" ToolTip="Close" Height="38"/>
     <Button x:Name="MinDesk" DockPanel.Dock="Right" Content="&#xE921;" FontFamily="Segoe MDL2 Assets" Background="Transparent" ToolTip="Minimize" Height="38"/>
     <Button x:Name="NewTrip" DockPanel.Dock="Right" Content="New trip" ToolTip="Clear this conversation, cargo, filters, origin override and price watch" VerticalAlignment="Center" Background="#24425A" Margin="16,0,10,0"/>
-    <TextBlock x:Name="Source" Text="UEX   /   On demand" HorizontalAlignment="Right" Style="{StaticResource Small}"/>
+    <TextBlock x:Name="Source" HorizontalAlignment="Right" Style="{StaticResource Small}"/>
    </DockPanel>
   </Border>
   <StackPanel Grid.Row="1" Margin="24,15,24,0">
    <Grid>
     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="1.24*"/></Grid.ColumnDefinitions>
     <StackPanel Grid.Column="0">
-     <TextBlock Style="{StaticResource Small}" Text="STARTING POINT" Margin="0,0,0,5"/>
+     <TextBlock Style="{StaticResource Small}" Text="Starting point" Margin="0,0,0,5"/>
      <DockPanel Height="34">
       <Button DockPanel.Dock="Right" x:Name="Live" Content="Live" Padding="10,4" Margin="5,0,0,0" ToolTip="Use the latest local telemetry"/>
       <Button DockPanel.Dock="Right" x:Name="Set" Content="Set" Padding="10,4" Margin="5,0,0,0" ToolTip="Use this starting point instead of telemetry"/>
@@ -70,21 +69,20 @@
     </StackPanel>
     <StackPanel Grid.Column="2">
      <DockPanel Margin="0,0,0,5">
-      <TextBlock x:Name="Filter" DockPanel.Dock="Right" Text="Best fit" Style="{StaticResource Small}" Foreground="{StaticResource Sky}" MaxWidth="255"/>
-      <TextBlock Style="{StaticResource Small}" Text="CARGO"/>
+      <TextBlock x:Name="Filter" DockPanel.Dock="Right" Style="{StaticResource Small}" Foreground="{StaticResource Sky}" MaxWidth="255"/>
+      <TextBlock Style="{StaticResource Small}" Text="Cargo"/>
      </DockPanel>
      <Border Background="#102435" CornerRadius="3" Height="34" Padding="12,0">
-      <TextBlock x:Name="Manifest" Foreground="#DEEDF8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Tell Pip what you’re hauling"/>
+      <TextBlock x:Name="Manifest" Foreground="#DEEDF8" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="No cargo"/>
      </Border>
     </StackPanel>
    </Grid>
    <DockPanel Margin="0,17,0,9">
-    <Button DockPanel.Dock="Right" x:Name="RefreshFeed" Content="Refresh" Padding="11,4" ToolTip="Reload the public UEX tables. Reports may be older than the feed."/>
+    <Button DockPanel.Dock="Right" x:Name="RefreshFeed" Content="Refresh" Padding="11,4" ToolTip="Refresh market prices"/>
     <TextBlock Text="Buyers" VerticalAlignment="Center" FontSize="18" FontWeight="SemiBold"/>
-    <TextBlock x:Name="Scope" Style="{StaticResource Small}" Margin="12,3,8,0" Text="Ranked locally   /   Community reports"/>
+    <TextBlock x:Name="Scope" Style="{StaticResource Small}" Margin="12,3,8,0"/>
    </DockPanel>
    <StackPanel x:Name="Rankings"/>
-   <TextBlock x:Name="Footnote" Style="{StaticResource Small}" Margin="0,8,0,0" Text="Only public UEX tables are downloaded. Your location and cargo stay on this PC."/>
    <DockPanel x:Name="Watching" Visibility="Collapsed" Margin="0,8,0,0">
     <Button x:Name="StopWatch" Content="Cancel watch" DockPanel.Dock="Right" Padding="9,4"/>
     <TextBlock x:Name="WatchText" VerticalAlignment="Center" Foreground="#8DE4C6" FontWeight="SemiBold" FontSize="13"/>
@@ -107,7 +105,6 @@
      <TextBlock x:Name="PromptHint" FontSize="14" VerticalAlignment="Center" Margin="12,0" Foreground="#94AEC2" IsHitTestVisible="False" Text="Where’s the closest place to sell RMC?"/>
     </Grid>
    </DockPanel>
-   <TextBlock x:Name="Guide" Style="{StaticResource Small}" Margin="0,9,0,0" Text="Type a question or enable Mic and say “Pip, where can I sell RMC?”"/>
   </StackPanel>
  </Grid>
  </Border>

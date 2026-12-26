@@ -137,9 +137,9 @@ static class TradeChecks {
             win.Answer(reply,book);
             reply=Ask("I've got 100 SCU");win.Line("YOU","I've got 100 SCU.");win.Answer(reply,book);
             Ask("Watch RMC above 10000");
-            win.Info(book,book.From,"UEX   /   Checked 15:32","Mic on",true);
+            win.Info(book,book.From,"Checked 15:32","Mic on",true);
             Frames("desk.png");
-            var bal=new Balloon(reply.Text,1,16,1,400,null,"UEX   /   Nearest\n"+reply.Panel,null);
+            var bal=new Balloon(reply.Text,1,16,1,400,null,"Nearest\n"+reply.Panel,null,trade:true);
             bal.Measure(new System.Windows.Size(405,600));bal.Arrange(new System.Windows.Rect(bal.DesiredSize));
             Render(bal,"panel.png");
             win.Close();

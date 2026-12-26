@@ -179,7 +179,7 @@ sealed partial class Pet : Window {
     void SetPass(bool on){
         if(preferences!=null)preferences.Through.IsChecked=on;
         p.ClickThrough=pass=on;SetWindowLong(hwnd,-20,on?originalFlags|0x20:originalFlags);
-        tray.Text=pass?"Pip   •   Click to unlock":status;
+        tray.Text=pass?"Click to unlock Pip":status;
     }
     void Recall(){
         SetPass(false);
@@ -213,7 +213,7 @@ sealed partial class Pet : Window {
     void Schedule(){if(!dirty)saveDue=b.Now+1.3;dirty=true;}
     void Save(){
         dirty=false;
-        if(!test&&!replacing&&!p.Save())tray.Text="Pip   •   Settings could not be saved";
+        if(!test&&!replacing&&!p.Save())tray.Text="Pip couldn’t save settings";
     }
     Forms.ToolStripMenuItem Item(string label,Action? action=null,bool check=false,Forms.ToolStripMenuItem? parent=null,bool heading=false){
         var m=new Forms.ToolStripMenuItem(label){Font=font,ForeColor=Color.WhiteSmoke,Checked=check,Enabled=!heading,Padding=new Forms.Padding(3,4,6,4)};

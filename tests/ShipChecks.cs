@@ -50,7 +50,7 @@ static class ShipChecks {
         // Same warning can still fire with a new damage event and stable active guns.
         var broken=on with{Major=SystemGroup.Weapons,Ship=.85f};
         Begin();Step(5,broken);Step(6.3,broken,Event.SystemFault);
-        if(react.Detail!="WEAPONS   /   MAJOR WARNING")throw new Exception("Weapon label");
+        if(react.Detail!="WEAPONS   MAJOR WARNING")throw new Exception("Weapon label");
         Step(8,broken);Step(27,broken);
         Begin();Step(5,broken);Step(5.6,on with{Ship=.85f});Step(7,on with{Ship=.85f});
         // Guns can all fail at once with the weapon switch still on.
@@ -72,7 +72,7 @@ static class ShipChecks {
         Step(15,jumping with{Major=SystemGroup.Thrusters});Step(19,cool,Event.Drop);
         Step(24,cool);Step(27,on);Step(29,thr);Step(38,thr);Step(60,thr);
         Step(61,on);Step(63,thr);Step(65.1,thr,Event.SystemFault);
-        if(react.Detail!="THRUSTERS   /   MAJOR WARNING")throw new Exception("Thruster label");
+        if(react.Detail!="THRUSTERS   MAJOR WARNING")throw new Exception("Thruster label");
         Begin();Step(1,spool);Step(3,spool with{Missile=true},Event.Missile);
         Step(5,spool with{Hit=true},Event.Hit);
         // A switch stays quiet even when its major lamp lags the power toggle.

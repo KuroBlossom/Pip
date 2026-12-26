@@ -21,7 +21,7 @@ Pip keeps you company in the corner of your screen. Ask where to sell your cargo
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
-> **[New in 0.6.1](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.1)** · Try asking *“Pip, where can I sell 80 SCU of quant?”* He can ask whether you meant Quantainium or Quantum Fuel and keep the 80 SCU in mind while you answer.
+> **[New in 0.6.2](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.2)** Settings and the Trade desk have less text. The Memory tab shows your stats at a glance.
 
 ## Meet Pip
 

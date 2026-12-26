@@ -131,7 +131,7 @@ sealed class VoiceListener:IDisposable {
 #endif
             if(cancel.IsCancellationRequested)return;
             engine.RecognizeAsync(RecognizeMode.Multiple);
-            Status(tradeReady?"Listening   ·   "+language.Culture.Name+"   ·   Trade ready":"Listening   ·   Trading voice unavailable",true);
+            Status(tradeReady?"Listening":"Listening without trade commands",true);
             if(WaitHandle.WaitAny(new[]{cancel.WaitHandle,done.WaitHandle})==0){
                 engine.RecognizeAsyncCancel();done.Wait(900);
             }else Status("Listening stopped. Check the microphone and save again.");
@@ -147,11 +147,10 @@ sealed class VoiceListener:IDisposable {
 
 sealed partial class Pet {
     VoiceListener? listener;
-    string heard="";
     void ConfigureAudio(){
         if(!p.Spoken||p.VoiceVolumePercent==0||b.M.Speech==Talk.Off)talkback.Stop(true);
         followUntil=0;
-        listener?.Dispose();listener=null;heard="";
+        listener?.Dispose();listener=null;
         if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear){TradeReceived=HearTrade};
     }
     void StopListening(){
@@ -174,7 +173,6 @@ sealed partial class Pet {
         Respond(command);
     }
     void Respond(VoiceAction command){
-        heard="Pip, "+PhraseBook.BuiltIn.First(x=>x.Command==command).Lines[0];
         if(command==VoiceAction.Stop){StopListening();return;}
         if(command is VoiceAction.Quiet or VoiceAction.Resume){
             b.M.Speech=command==VoiceAction.Quiet?Talk.NonVerbose:Talk.Verbose;

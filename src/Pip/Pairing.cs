@@ -157,7 +157,7 @@ static class LinkPump {
                     lastJob=reactions.Mission?.Job;hasPanel=nextPanel;shown=now;
                     inGame=s.HasPilot;
                     last=Stage.Online;
-                    post(new(Stage.Online,s.HasPilot?"Connected   •   In game":"Connected   •   Waiting for pilot",e,s.HasPilot,reactions.Panel,reactions.Detail,reactions.Senses,reactions.Started,reactions.Mission,s.TradingFix));
+                    post(new(Stage.Online,s.HasPilot?"Connected":"Waiting for pilot",e,s.HasPilot,reactions.Panel,reactions.Detail,reactions.Senses,reactions.Started,reactions.Mission,s.TradingFix));
                 },stop
 #if TESTING
                  ,port

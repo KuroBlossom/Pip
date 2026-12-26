@@ -38,20 +38,22 @@ internal partial class Preferences : Window {
         };
         return (Mind.Address(line,name),mood);
     }
+    static void Notice(TextBlock field,string? text){
+        field.Text=text??"";
+        field.Visibility=string.IsNullOrEmpty(text)?Visibility.Collapsed:Visibility.Visible;
+    }
     void UpdateSpeaker(){
         string state=Speaker?.Status??"";
         Audition.Content=Speaker?.Previewing==true?"Stop preview":"Hear Pip";
         int level=(int)Volume.Value;
         VolumeValue.Text=level+"%";
         Audition.IsEnabled=level>0||Speaker?.Previewing==true;
-        SpeakerStatus.Text=state.Length>0?state:level==0?"Muted at 0%. Raise the slider to hear Pip.":TalkModes[Index(SpeechRow)]==Talk.Off?
-            "Face only mutes spoken lines. You can still hear Pip here.":
-            "Relay   /   Cockpit speaker   ·   Voice runs locally and needs no microphone.";
+        Notice(SpeakerStatus,state.Length>0?state:TalkModes[Index(SpeechRow)]==Talk.Off?"Face only mutes speech.":null);
     }
     void PreviewSpeaker(){
         if(Speaker==null)return;
         if(Speaker.Previewing){Speaker.Stop(true);UpdateSpeaker();return;}
-        if(Speaker.Active){SpeakerStatus.Text="Let Pip finish first.";return;}
+        if(Speaker.Active){Notice(SpeakerStatus,"Let Pip finish first.");return;}
         var (line,mood)=PreviewText();
         Speaker.Speak(line,mood,(int)Volume.Value,true);UpdateSpeaker();
     }
@@ -63,47 +65,36 @@ internal partial class Preferences : Window {
     bool ValidateShortcuts(){
         bool valid=PhraseBook.Build(ShortcutLines(),out _,out string message);
         ShortcutHint.Foreground=valid?Brushes.LightSteelBlue:Brushes.LightSalmon;
-        ShortcutHint.Text=valid?"Up to 32 phrases, one per line. Leave out “Pip”. Try    jump time = are we there yet":message;
+        ShortcutHint.Text=valid?"One per line without “Pip”. Try “jump time = are we there yet”":message;
         return valid;
     }
     void RefreshAudio(){
         if(VoicePage.Visibility==Visibility.Visible){
             UpdateSpeaker();
             PreviewLine.Text=PreviewText().Item1;
-            MicState.Text=Mic.IsChecked!=live.VoiceCommands?(Mic.IsChecked==true?"Save to start listening.":"Save to stop listening."):
-                ListenerText?.Invoke()??"Microphone off";
-            MicState.ToolTip=MicState.Text;
+            Notice(MicState,Mic.IsChecked!=live.VoiceCommands?(Mic.IsChecked==true?"Save to start listening.":"Save to stop listening."):
+                ListenerText?.Invoke());
         }
     }
     void RecallMemory(){
         RefreshAudio();
         UpdatesButton.Content=UpdateText?.Invoke()??"Check for updates…";
-        static string Count(int n,string noun)=>n+" "+noun+(n==1?"":"s");
-        PilotName.Text=pilot.Bond+"    /    "+Count(pilot.Jumps,"jump")+" together" + (pilot.Close?"    ♥":"");
-        if(!MemoryPage.IsVisible){Briefing.Text="";return;}
-        var m=pilot;
-        BondNote.Text=m.Shy?"Pip is still getting to know you. Pet him, offer him a snack or take him along for a flight.":m.Close?"Pip trusts you completely. He remembers your habits and looks forward to your return.":"Pip is getting comfortable. Shared flights, kind gestures and time together help him open up.";
-        int min=(int)(m.Together/60);
-        Journey.Text=$"{min/60}h {min%60:00}m together    /    {Count(m.Jumps,"jump")}    /    {Count(m.Steps,"objective update")}";
-        string favorite=m.Usual() switch{
-            Activity.Cargo=>"We spend a lot of time hauling.",Activity.Mining=>"We spend a lot of time mining.",
-            Activity.Flight=>"We spend a lot of time in the air.",Activity.Eva=>"We spend a lot of time in EVA.",
-            Activity.OnFoot=>"We spend a lot of time on foot.",Activity.Combat=>"We’ve seen a lot of action.",
-            Activity.Quantum=>"We’ve spent a lot of time in quantum.",_=>"I’m still learning your routine."
+        PilotName.Text=pilot.Bond;
+        if(!MemoryPage.IsVisible){Notice(Briefing,null);return;}
+        int min=(int)(pilot.Together/60);
+        Together.Text=$"{min/60}h {min%60:00}m";
+        Jumps.Text=pilot.Jumps.ToString("N0");
+        Steps.Text=pilot.Steps.ToString("N0");
+        Pets.Text=pilot.Pets.ToString("N0");
+        Snacks.Text=pilot.Meals.ToString("N0");
+        Usual.Text=pilot.Usual() switch{
+            Activity.Cargo=>"Hauling",Activity.Mining=>"Mining",Activity.Flight=>"Flying",
+            Activity.Eva=>"EVA",Activity.OnFoot=>"On foot",Activity.Combat=>"Combat",
+            Activity.Quantum=>"Quantum",_=>"None yet"
         };
-        Habits.Text=$"{Count(m.Pets,"pet")}   ·   {Count(m.Meals,"snack")}\n"+favorite;
-        string now=brain?.Memory.Context()??"Quiet";
-        if(brain!=null){
-            var memory=brain.Memory;
-            string thought=memory.Tense(brain.Now)?"Keeping watch":memory.Recent(Event.Snack,brain.Now)?"Thinking about that snack":
-                memory.Recent(Event.Pat,brain.Now)?"Feeling cared for":
-                memory.Recent(Event.Objective,brain.Now)?"Keeping track of our progress":memory.Recent(Event.Recovered,brain.Now)?"Catching my breath":"";
-            if(thought!="")now+="    /    "+thought;
-        }
-        Moment.Text=now;
-        Briefing.Text=getMission?.Invoke() is MissionView job?
-            job.Title+"\n"+job.Job.Objective+"\n"+job.Count+"     "+job.Clock+"     "+job.Forecast:
-            "No active mission data. Pip follows the contract you track in Star Citizen.";
+        Moment.Text=brain?.Memory.Context()??"Quiet";
+        Notice(Briefing,getMission?.Invoke() is MissionView job?
+            job.Title+"\n"+job.Job.Objective+"\n"+job.Count+"     "+job.Clock+"     "+job.Forecast:null);
     }
     static void Select(Panel row,int index)=>((RadioButton)row.Children[index]).IsChecked=true;
     internal void SelectAudio()=>Select(Tabs,1);
@@ -152,9 +143,12 @@ internal partial class Preferences : Window {
         Populate(RateRow,Enum.GetNames<Frequency>(),i=>Refresh());
         Populate(Voices,Enum.GetNames<Voice>(),i=>{
             portraitModel.Current.Voice=(Voice)i;
-            VoiceHint.Text=portraitModel.Current.Description;
             face.B.Act(Event.CheckIn);face.B.Step(.55);face.InvalidateVisual();
         });
+        for(int i=0;i<Voices.Children.Count;i++){
+            portraitModel.Current.Voice=(Voice)i;
+            ((RadioButton)Voices.Children[i]).ToolTip=portraitModel.Current.Description;
+        }
         Populate(MissionRow,new[]{"Automatic","Pinned","Off"},i=>Refresh());
         Populate(TravelRow,TravelLabels,i=>Refresh());
         Populate(StyleRow,new[]{"Floating face","Tinted backdrop","Solid light"},i=>{
@@ -182,37 +176,27 @@ internal partial class Preferences : Window {
     }
     void Refresh(){
         var mode=TalkModes[Index(SpeechRow)];
-        SpeechHint.Text=mode switch{
-            Talk.Verbose=>"Full sentences, personal reactions and occasional comments when things are quiet.",
-            Talk.NonVerbose=>"Short flight updates and warnings. No small talk or automatic greetings.",
-            Talk.Alerts=>"Warnings and the final quantum countdown. Routine messages stay hidden.",
-            _=>"Keep expressions and hide all messages and timers. Chirps are controlled separately."
-        };
         RateRow.IsEnabled=Greet.IsEnabled=mode==Talk.Verbose;
         var rate=(Frequency)Index(RateRow);
-        RateHint.Text=!RateRow.IsEnabled?"Choose Verbose to enable casual remarks.":rate switch{
-            Frequency.Off=>"Pip will only speak in response to events or interactions.",
-            Frequency.Rare=>"Roughly every 6–10 minutes of quiet time.",
-            Frequency.Regular=>"Roughly every 3–5 minutes of quiet time.",
-            _=>"Roughly every 1–2½ minutes of quiet time."
+        RateHint.Text=!RateRow.IsEnabled?"Requires Verbose":rate switch{
+            Frequency.Rare=>"Every 6 to 10 min",
+            Frequency.Regular=>"Every 3 to 5 min",
+            Frequency.Often=>"Every 1 to 2½ min",
+            _=>""
         };
-        LineInfo.Text=RateRow.IsEnabled&&rate!=Frequency.Off?"These lines join Pip’s usual remarks.":"To see these lines, select Verbose and enable random remarks.";
+        Notice(LineInfo,RateRow.IsEnabled&&rate!=Frequency.Off?null:"Enable Verbose and random remarks to use these.");
         Arrival.IsEnabled=Sounds.IsChecked==true&&Index(TravelRow)!=2;
         Arrival.Opacity=Arrival.IsEnabled?1:.5;
         Greet.Opacity=Greet.IsEnabled?1:.5;
-        MissionHint.Text=Index(MissionRow)==2?"Mission messages and timer reminders are off.":
-            mode==Talk.Off?"Face only hides the mission HUD.":mode==Talk.Alerts?"Only deadline warnings appear.":
-            Index(MissionRow)==1?"Keep the current objective and mission clock visible while tracking.":
-            "Show updates at objective changes, on approach and near deadlines.";
-        TravelHint.Text=mode==Talk.Off?"Face only hides the quantum HUD. Choose another speech mode to show it.":
-            Index(TravelRow)==2?"The timer and arrival calls are off.":mode==Talk.Alerts?"Alerts only shows the last 10 seconds of a jump.":
-            Index(TravelRow)==1?"See arrival cues and the final countdown without a constant timer.":
-            "Watch calibration, destination, time and remaining distance as the game reports them.";
+        Notice(MissionHint,Index(MissionRow)==2?null:mode==Talk.Off?"Hidden in Face only mode.":
+            mode==Talk.Alerts?"Deadline warnings only.":null);
+        Notice(TravelHint,Index(TravelRow)==2?null:mode==Talk.Off?"Hidden in Face only mode.":
+            mode==Talk.Alerts?"Final 10 seconds only.":null);
     }
     void PreviewName(){
         var name=Mind.CleanPilotName(CallMe.Text);
         NamePrompt.Visibility=CallMe.Text.Length==0?Visibility.Visible:Visibility.Collapsed;
-        NameSample.Text=name.Length==0?"Leave blank for “pilot” in speech and text. Saved on this PC.":$"“Hey, {name}. Where to?”";
+        Notice(NameSample,name.Length==0?null:$"“Hey, {name}. Where to?”");
     }
     void LoadChoices(Profile profile){
         var m=profile.Current;
@@ -267,7 +251,7 @@ sealed partial class Pet{
         var win=preferences=new Preferences(p,b,()=>mission);
         if(!test)win.Speaker=talkback;
         string previousName=b.M.PilotName;
-        win.ListenerText=()=>listener==null?"Microphone off":listener.State+(heard.Length>0?"    /    "+heard:"");
+        win.ListenerText=()=>listener?.State??"";
         win.ResetRequested+=ResetCompanion;
         win.Help.Click+=(_,_)=>Instructions();
         win.Privacy.Click+=(_,_)=>Notices(win);

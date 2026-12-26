@@ -112,6 +112,9 @@ internal partial class Preferences {
         Select(Voices,1);
         for(int i=0;i<pages.Length;i++){
             Select(Tabs,i);UpdateLayout();
+            if(i==1&&(MicState.IsVisible||SpeakerStatus.IsVisible))throw new Exception("Idle audio labels");
+            if(i==4&&(PilotName.Text!=pilot.Bond||Jumps.Text!=pilot.Jumps.ToString("N0")||Briefing.IsVisible))
+                throw new Exception("Memory summary");
             var view=(FrameworkElement)Content;
             var bitmap=new RenderTargetBitmap((int)view.ActualWidth,(int)view.ActualHeight,96,96,PixelFormats.Pbgra32);
             bitmap.Render(view);
@@ -141,6 +144,9 @@ internal partial class Preferences {
 
         if(Spoken.IsChecked!=true||Volume.Value!=72)throw new Exception("Voice defaults");
         SelectMic();UpdateLayout();
+        Mic.IsChecked=true;
+        if(!MicState.IsVisible||!MicState.Text.Contains("Save"))throw new Exception("Pending mic change");
+        Mic.IsChecked=false;
         Volume.Value=0;
         if(Index(Tabs)!=1||Audition.IsEnabled||VolumeValue.Text!="0%")throw new Exception("Zero volume");
         Volume.Value=57;
