@@ -3,7 +3,7 @@
 </p>
 
 <p align="center"><strong>A tiny desktop companion for Star Citizen</strong><br>
-Pip lives in the corner of your screen. He gets to know you one flight at a time.</p>
+Pip keeps you company in the corner of your screen. Ask where to sell your cargo, check your next delivery or find out how long you have left in quantum.</p>
 
 <p align="center">
   <a href="https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip"><img src="assets/download.svg" width="316" alt="Download Pip for Windows"></a><br>
@@ -14,11 +14,14 @@ Pip lives in the corner of your screen. He gets to know you one flight at a time
   <a href="#first-flight">First flight</a> &nbsp; · &nbsp;
   <a href="#trade-desk">Trade desk</a> &nbsp; · &nbsp;
   <a href="#in-the-cockpit">In the cockpit</a> &nbsp; · &nbsp;
+  <a href="#talk-to-pip">Voice commands</a> &nbsp; · &nbsp;
   <a href="https://github.com/KuroBlossom/Pip/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="SUPPORT.md">Help &amp; privacy</a> &nbsp; · &nbsp;
   <a href="#building-from-source">Build Pip</a> &nbsp; · &nbsp;
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
+
+> **[New in 0.6.1](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.1)** · Try asking *“Pip, where can I sell 80 SCU of quant?”* He can ask whether you meant Quantainium or Quantum Fuel and keep the 80 SCU in mind while you answer.
 
 ## Meet Pip
 
@@ -53,17 +56,32 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 
 *“Pip, where’s the closest place to sell RMC?”*
 
-Ask while you fly. Pip can answer aloud and show up to three buyers beside his face. Follow up with *“I’ve got a hundred SCU”*, *“What about somewhere safer?”* or *“How much would I make?”* For 35 seconds after each answer, you can leave out “Pip”.
+Turn on **Microphone** and ask while you fly. Pip can answer aloud and show up to three buyers beside his face. The desk can stay closed. For 35 seconds after each answer, you can leave out “Pip”.
 
-If Pip hears *“quant”*, he may ask whether you mean Quantainium or Quantum Fuel. Say the name, *“first”* or *“second”* to finish the question. If he quoted the wrong material for a single load, try *“No, I meant Taranite.”* He keeps the quantity and search filters.
+<p align="center"><img src="assets/trade-hud.png" width="358" alt="Pip’s compact HUD shows three RMC buyers with estimated payouts and report ages."></p>
 
-Right-click **Trade desk** to type instead. Try a mixed load, tell him what you paid or set a price watch. Without a game connection, enter a city like Lorville as your starting point.
+| Try saying | What Pip does |
+| :--- | :--- |
+| *“I’ve got a hundred SCU.”* | Calculates the estimated payout if the buyer takes the whole load. |
+| *“Anything closer?”* | Compares orbital distances from your current location or a starting point you provide. |
+| *“What about somewhere safer?”* | Narrows the search to Stanton city terminals. Pip can’t see local threats. |
+| *“I paid 5,000 per SCU.”* | Estimates your profit before fuel and fees. |
+| *“Let me know when RMC hits 8,000.”* | Starts a price watch that checks roughly every 30 minutes while Pip runs. |
+
+**If he mishears you**, answer his question with the material name, *“first”* or *“second”*. If he already quoted the wrong material for a single load, try *“No, I meant Taranite.”* He keeps your quantity and search filters.
+
+**Prefer typing?** Right-click Pip and open **Trade desk**. Enter a starting point like Orison to try it without the game. Tell him what’s aboard, compare up to eight materials at one stop and click a buyer to ask about that offer.
+
+<p align="center">
+  <a href="assets/trade-desk.png"><img src="assets/trade-desk.png" width="720" alt="Trade desk example comparing three buyers for 100 SCU of RMC near Orison, with estimated demand, report age and an active price watch."></a><br>
+  <sub>Example haul from Orison · Prices and demand change between reports.</sub>
+</p>
 
 Pip uses [UEX community market reports](https://uexcorp.space/api/documentation/). He compares buyers on your PC. Reports may be old, demand is an estimate and orbital distance leaves out the last leg. You supply your cargo. [How ranking, privacy and price watches work](SUPPORT.md#trade-desk).
 
 ## Hear Pip
 
-Pip speaks by default. His **Relay** voice comes through a simulated cockpit speaker. Listen for the difference between a shy hello and a warning on approach. Everything runs on your PC, even offline. No microphone or extra download is needed.
+Pip speaks by default. His **Relay** voice comes through a simulated cockpit speaker. Listen for the difference between a shy hello and a warning on approach. Speech runs on your PC, even offline. No microphone or extra download is needed to hear him.
 
 Open **Settings → Voice & Mic** to set the volume from 0 to 100%. Pick a mood and click **Hear Pip** to preview the level before saving. At 0%, voice is silent. Sound effects use separate controls. Right-click Pip and toggle **Spoken voice** to mute him while keeping speech bubbles. **Face only** silences speech and hides the bubbles.
 
