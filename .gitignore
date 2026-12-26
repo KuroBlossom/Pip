@@ -1,0 +1,52 @@
+# Build output and IDE state
+**/bin/
+**/obj/
+**/publish/
+**/artifacts/
+**/dist/
+**/TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+*.snupkg
+*.zip
+*.exe
+*.dll
+*.pdb
+# Local configuration and secrets (never commit credentials or signing keys)
+.env
+.env.*
+!.env.example
+*.local
+*.local.json
+appsettings.Local.json
+secrets.json
+**/secrets/
+**/private/
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.pvk
+# Pip private runtime data (including backups, telemetry and passphrases)
+**/PipFace/
+profile.json
+profile.json.*
+pairing.json
+pairing.json.*
+passphrase*
+telemetry*.json
+telemetry*.csv
+readings.csv
+observations.csv
+*.log
+# OS/editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
