@@ -1,0 +1,85 @@
+Pip {{VERSION}}  |  Windows x64
+=========================
+
+Pip is a free, unofficial desktop companion for Star Citizen. Pip is independent of Roberts Space Industries and Cloud Imperium Games. Neither company endorses or supports Pip.
+
+Before you run Pip
+------------------
+
+Pip draws an animated face and optional text over your desktop. He reacts to local interactions and can read the game’s telemetry on this PC. He sends no game commands, changes no game files and makes no changes to startup or system sound settings. You can use Pip without pairing.
+
+Timing, flight and damage callouts depend on the signals the game supplies. A missing, suppressed or delayed alert is possible. Check the game’s HUD to confirm. The reader targets the Star Citizen Alpha 5.0.0 v1 telemetry interface.
+
+This portable build includes the .NET 10 Windows desktop runtime. Extract the folder and run Pip.exe as a normal user on 64-bit Windows. There is no installer. The executable has no Windows publisher certificate. Get the ZIP only from https://github.com/KuroBlossom/Pip/releases/latest and compare its SHA-256 with the release page.
+
+Updates
+-------
+
+Pip checks the latest stable GitHub release at startup. GitHub receives your network request and Pip version, never your telemetry, profile or pairing. Right-click Pip or the tray icon and select Check for updates to check manually or switch off startup checks.
+
+Choose Install to download the verified ZIP and replace only Pip.exe. Keep flying until you want to quit and reopen Pip. The previous executable stays next to Pip.exe as a .previous file. Skip this version silences just that release. Remind me later waits for the next launch. A manual check also shows skipped versions. Avoid running Pip from inside the ZIP or from a folder requiring administrator privileges.
+
+Pip checks a public-key signature and SHA-256 before replacing the executable. These signatures are separate from Windows publisher signing. If the update fails, quit Pip and extract a fresh download to a writable folder. Do not reset Pip. The settings and game pairing are stored separately under your Windows account.
+
+Getting started
+---------------
+
+• Right-click the face or tray icon and choose Settings. Drag the face to move it, scroll to resize or click to pet Pip. Choose Feed Pip from the same menu to give him a snack. Click the tray icon to unlock a click-through face.
+• Choose Verbose for full reactions and idle remarks. Non-verbose keeps short callouts and skips casual chatter. Alerts only keeps warnings and the final countdown. Face only hides all automatic text. Sound is independent.
+• In Companion, add a pilot name or callsign if you like. It stays on this PC and can appear on screen. Clear the name and save to turn it off.
+• Choose a speaking style and remark frequency. Your choices leave his bond and expressiveness intact. On the Sayings tab, enter up to 500 short lines of your own. Use {name} to include your pilot name. It becomes “pilot” when the field is blank. Pip shuffles these lines into the active personality’s rotation. Keep private details out of the lines you add. They may be visible to anyone looking at your screen.
+• Flight HUD controls mission updates, quantum timing, weapon and shield alerts, readings and chirps. Appearance controls face color, size, motion, click-through and window placement behavior. Choose Save settings to apply changes.
+• Open Memory to see your bond, activity, recent reactions and current mission. A new Pip starts shy. Time together, petting and feeding build trust. Petting and feeding always get a reaction when it’s safe. They count toward trust at most once every minute for pets and every three minutes for food.
+
+Missions and hauling
+--------------------
+
+Track a contract in Star Citizen. Pip follows it automatically and shows the title, current objective, visible steps and deadline when available. Automatic shows the panel briefly on changes, on approach and near deadlines. Pinned keeps the panel visible. Off hides mission notices. Alerts only keeps deadline warnings. Face only hides the panel. Urgent flight warnings take priority.
+
+The mission text comes from the game. Pip recognizes common English freight, pickup and drop-off terms. Other languages still show the original objective. Quantities and destinations appear when the objective mentions them. Steps count visible objectives, not crates. The HUD shortens long lines. Open Memory to read the full briefing. Pip has no inventory, cargo grid, untracked mission list or confirmed payouts. Untracking simply clears the briefing.
+
+On timed jobs Pip can estimate time left after the current jump by subtracting its ETA from the contract clock. This excludes landing, unloading and any further travel. The destination of a jump may be unrelated to the job.
+
+Optional Star Citizen connection
+---------------------------------
+
+1. In the game open Options → Comms, FOIP, VR & Head Tracking. Set Local Services Access to Local Only and enable Game Telemetry. Leave Game Telemetry Actions and debug information off.
+2. Right-click Pip and choose Connect to Star Citizen. Enter only the Game Telemetry Passphrase directly in Pip. Never use your account password.
+3. Select Save & connect to remember it on this PC. Uncheck the box for a one-time connection. Pip reconnects automatically while running if you chose to save. Use Pause auto-connect or Disconnect to stop. Borderless or windowed mode may be needed to see Pip.
+4. For quantum travel, the HUD shows calibration, time and distance when available. It uses observed time if the ETA is missing. Longer jumps have reminders near 30 and 10 seconds. End-of-jump time does not establish arrival at the planned destination.
+
+Optional voice and Nyx I study
+------------------------------
+
+Settings → Voice turns on local English recognition using your default microphone. Save, then try “Pip, mission report”, “Pip, fuel check”, “Pip, are we there yet” or “Pip, stop listening”. Add up to 32 aliases like “jump time = are we there yet”. Pip answers with text and expressions and sends no game inputs.
+
+Settings → Weather lets you opt in to local recording. Every five seconds on Nyx I, Pip logs available conditions, named area, time, activity and flight instruments. Try to stay outside on foot for three minutes. Mark a storm when it starts and mark clear skies for comparison. Voice users can say “Pip, mark a storm” or “Pip, mark clear”. Leave ten minutes between marks in the same area and mode.
+
+After three usable storm and three clear examples per area and mode, Pip compares prior changes in temperature, pressure and, when available, density. Only guesses recorded 60 to 70 seconds before a new eligible mark are scored. No storm alerts. Cabin readings can differ from outside. No forecast accuracy has been established.
+
+Open log folder shows readings.csv and observations.csv under %LOCALAPPDATA%\PipFace\Nyx-I. Turning recording off stops collection. To delete these files without resetting Pip, quit Pip and remove just those two files. The limits are 128 MiB and 8 MiB respectively.
+
+Open GitHub form is separate and optional. It opens a blank eyewitness survey. Pip never fills it in. If you submit it, GitHub publishes your answers and username in KuroBlossom/Pip. Use only what you saw with your own eyes. Do not share game readings, files or personal information. Reports can be counted for community research. Edit your issue to withdraw the answers or ask the maintainer to remove it.
+
+Privacy and removal
+-------------------
+
+Pip uses the current pointer position for interaction and optional glances. It can read the current pilot’s vehicle, controls, flight path indicators, weapon and shield status, vitals, environment, location, tracked contract progress, balance changes and CrimeStat to choose reactions. Pip never sends game actions or uploads telemetry. If you enable Nyx I recording, Pip saves conditions, named areas, timestamps, flight measurements, observations and experimental comparisons locally. Turn recording off in Settings → Weather. Quit Pip and delete the CSV files in the log folder to erase the study. The optional eyewitness form opens in your browser with no game data. If you submit the form, your answers and GitHub username are public. You can edit your issue or request removal. Voice is off by default. When enabled, local Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts.
+
+There is one Pip per Windows account. A new companion receives a randomized temperament. Pip learns from recent events and flight habits, including patterns on freight jobs. A rolling summary of activity helps Pip recognize your routine. Pip uses those habits to choose expressions and dialogue on your PC.
+
+Your bond, settings, custom sayings, activity summaries, care and visit times, counters and learned reactions stay under %LOCALAPPDATA%\PipFace. Working memory holds up to 16 recent events for up to four minutes. The current briefing is kept in memory only while tracked and connected. A saved telemetry phrase is protected with Windows DPAPI. A one-time phrase stays in memory only.
+
+Upgrading keeps your existing Pip and pairing. If an earlier build had multiple companions, only the active companion is used and a local copy of the old save is kept for recovery.
+
+Use Forget passphrase to remove the current pairing. Settings → Reset Pip asks for confirmation, then clears memories, preferences, custom sayings, weather logs, saved pairings and prior Pip save backups on this Windows account. Pip starts fresh and needs pairing again. To remove all local data manually, quit Pip from the tray and delete %LOCALAPPDATA%\PipFace. To uninstall, delete the extracted app folder. The .NET runtime may cache extracted libraries under %TEMP%\.net\Pip.
+
+Support and privacy
+-------------------
+
+For help or privacy questions, contact @KuroBlossom through https://github.com/KuroBlossom/Pip/issues. Issues are public. Keep personal information, telemetry, settings and passphrases out of your report. Never send a passphrase or your profile folder when requesting help.
+
+Credits
+-------
+
+Pip uses the published Star Citizen telemetry v1 field definitions with an independent reader. The face, dialogue and Windows overlay are original. The RSI terms and notice are included unchanged. The notices folder also contains licenses and third-party notices for the bundled Microsoft runtime.

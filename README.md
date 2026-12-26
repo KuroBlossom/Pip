@@ -15,6 +15,7 @@ Pip lives in the corner of your screen. He gets to know you one flight at a time
   <a href="#in-the-cockpit">In the cockpit</a> &nbsp; · &nbsp;
   <a href="https://github.com/KuroBlossom/Pip/releases/latest">Release notes &amp; checksum</a> &nbsp; · &nbsp;
   <a href="SUPPORT.md">Help &amp; privacy</a> &nbsp; · &nbsp;
+  <a href="#building-from-source">Build Pip</a> &nbsp; · &nbsp;
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
@@ -95,41 +96,45 @@ There’s one Pip per Windows account. His bond, preferences and learned habits 
 
 ## Building from source
 
-**Preparation status:** this repository is being prepared for a full public-source release. The application source, reviewed build script, pinned toolchain/dependency manifests and third-party license notices must be imported before a build can succeed. Existing release downloads predate this process; they have not been rebuilt or signed through SignPath.
+Pip is a Windows x64 WPF app. The [application](src/Pip), [tests](tests) and [packaging script](scripts/build-release.ps1) are public. Windows downloads up to and including **v0.5.2** predate this build process. Those tags do not contain this source or have a matching CI checksum.
 
-The public [Windows build workflow](.github/workflows/build-windows.yml) runs on a Windows GitHub-hosted runner for a new `v*` tag (or a manually dispatched run on such a tag). It checks out that revision, invokes the repository's build script and uploads `Pip-win-x64.zip` and its SHA-256 checksum as an **unsigned release candidate**, without publishing the ZIP to Releases. The build script must be tracked in the tagged source and build the executable from source, not copy a previously compiled executable. It must include the applicable notices and the release's required files. The workflow fails visibly if this script or its output is missing.
-
-Once the source and its build prerequisites are published, the intended Windows PowerShell entry point, from the root of a checked-out release tag, is:
+Use Windows x64, Git, PowerShell 7.2 or newer and the **[.NET 10.0.405 SDK for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0)** specified in [global.json](global.json). In PowerShell 7, run the following to build the current source. No game, telemetry passphrase or signing key is needed. The first restore needs access to NuGet.org.
 
 ```powershell
 git clone https://github.com/KuroBlossom/Pip.git
-cd Pip
-# Replace vX.Y.Z with the tag of a source-backed release.
-git checkout vX.Y.Z
-$version = "X.Y.Z"
-$out = Join-Path $PWD "artifacts"
-New-Item -ItemType Directory -Path $out -Force | Out-Null
-./scripts/build-release.ps1 -OutputDirectory $out -Version $version
-Get-FileHash "$out/Pip-win-x64.zip" -Algorithm SHA256
+Set-Location Pip
+git rev-parse HEAD
+./scripts/build-release.ps1
+Get-FileHash ./artifacts/Pip-win-x64.zip -Algorithm SHA256
 ```
 
-This is the build interface for the source import, not a verified local build recipe yet. The exact SDK version, dependency restoration and packaging details will be documented alongside the source. Review the checked-in script and the corresponding [Actions run](https://github.com/KuroBlossom/Pip/actions) at the release commit before relying on a candidate. A locally compiled binary is not eligible for submission under the signing policy. ZIP hashes can differ after signing; compare against the checksum for the exact file you download. The updater's existing release-manifest signature and hash validation are separate from Windows publisher signing and must remain intact.
+To build a future tagged release, run `git switch --detach vX.Y.Z` after cloning and before building, replacing `vX.Y.Z` with the actual tag. Confirm the commit matches the [Actions run](https://github.com/KuroBlossom/Pip/actions/workflows/build-windows.yml). The script restores [locked packages](src/Pip/packages.lock.json), publishes a self-contained executable from [Pip.csproj](src/Pip/Pip.csproj) and assembles the ZIP with the icon embedded, instructions, licenses and notices.
+
+**Verify the download.** Download the `Pip-win-x64-unsigned` artifact from the successful run for that tag. Extract the outer Actions archive. In the extracted folder, run `Get-FileHash ./Pip-win-x64.zip -Algorithm SHA256` and compare it with the run summary and the enclosed `.sha256` file. The checksum covers the inner ZIP. Compare a published download with its own [release checksum](https://github.com/KuroBlossom/Pip/releases/latest). Signing changes the bytes, and different build environments can also produce different hashes.
+
+**Run the checks.** With Node.js 24 installed, run `./scripts/test.ps1` for synthetic loopback telemetry and Windows pairing tests. Add `-Desktop` on a Windows desktop with an English speech recognizer for UI, speech, weather and companion checks. Test entry points are excluded from the release executable.
 
 ## Code signing policy
 
-**Status: preparation only.** Pip has not been approved for SignPath Foundation signing. Current downloads have no Windows publisher certificate.
+**Preparation only.** Pip has no Windows publisher certificate. No SignPath signing is enabled.
 
-Only artifacts built automatically from the public [Pip repository](https://github.com/KuroBlossom/Pip) at a reviewed, versioned release tag using the checked-in build scripts and [GitHub Actions workflow](.github/workflows/build-windows.yml) may be submitted for code signing. Locally built binaries, binaries from private source, and substituted or manually repackaged executable files are ineligible. Only Pip's own binaries are submitted; third-party binaries retain their upstream signatures and notices. Each signing request requires manual approval by an authorized maintainer. Changes from contributors without commit access require maintainer review before release.
+Only the unmodified artifacts built by the [public Windows workflow](.github/workflows/build-windows.yml) from a reviewed, versioned release tag in [KuroBlossom/Pip](https://github.com/KuroBlossom/Pip) are eligible for submission. Locally built binaries, private or fork builds, branch or pull request builds, and manually substituted or repackaged files are ineligible. Only Pip’s own executable may be signed. Third-party components retain their upstream licenses and signatures.
 
-- Repository maintainer: [KuroBlossom](https://github.com/KuroBlossom). The formal signing approver, author and reviewer assignments, and their MFA enrollment must be confirmed by the project team before signing.
-- Privacy and data handling: [Support and privacy](SUPPORT.md#how-can-i-control-my-data). GitHub release/update requests and the optional public GitHub survey are described there and above.
-- Attribution placeholder (to be activated only after approval): **Free code signing provided by SignPath.io, certificate by SignPath Foundation.**
+A push of a `vX.Y.Z` tag or publication of its GitHub release starts the build. The tag must match the project version. A maintainer may also rerun the build on that tag. The read-only workflow checks the commit, runs tests and uploads an unsigned ZIP and checksum to Actions. Builds on `main` verify the same steps without uploading a candidate. The workflow has no signing credentials and cannot publish a release.
 
-Signing does not alter how the application verifies its own updates. The signing policy will be linked from future source-backed release notes; only the verified signed artifacts will be published as signed downloads.
+- [KuroBlossom](https://github.com/KuroBlossom) maintains the repository. Changes from contributors without commit access require maintainer review. Before enabling signing, the project will confirm its authors, reviewers and signing approvers and their multi-factor authentication. Each signing request will require manual approval by an authorized team member after checking the tag, source, CI run and artifact.
+- The [privacy policy](SUPPORT.md#how-can-i-control-my-data) covers local data, GitHub update checks and optional public survey submissions. GitHub handles requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- The updater verifies release metadata with a separate public key. A Windows signature does not replace that check.
+
+**Attribution placeholder, pending approval**
+
+> Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+[SignPath.io](https://about.signpath.io/) · [SignPath Foundation](https://signpath.org/)
 
 ## License
 
-Pip's original software and documentation are offered under the [MIT License](LICENSE). Third-party dependencies, SDKs and any separately licensed materials remain under their respective terms and notices; their redistribution rights must be confirmed as part of the source import. Star Citizen is a product of Cloud Imperium Games.
+Pip’s original software and documentation are available under the [MIT License](LICENSE). Pip uses its own reader for the published Star Citizen telemetry interface. The [RSI terms](third-party/StarCitizenSDK/LICENSE) and [notice](third-party/StarCitizenSDK/NOTICE) are preserved unchanged. They govern use of the game interface and any applicable RSI materials. Pip does not bundle the SDK viewer or game assets. The ZIP also includes the Microsoft runtime licenses and third-party notices.
 
 ---
 

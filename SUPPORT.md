@@ -51,6 +51,8 @@ Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP 
 
 ## How can I control my data?
 
+This is Pip’s privacy policy. [Update checks](#how-do-i-update) contact GitHub automatically unless you turn them off. The optional [eyewitness survey](#public-eyewitness-survey) opens in your browser. GitHub processes requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
 Pip uses your mouse position for optional glances and reads local game telemetry for reactions. He keeps the briefing in memory while tracked and connected. Settings, optional pilot name, voice shortcuts, custom lines, bond, counters, recent visit and care times, learned habits and optional weather files stay under `%LOCALAPPDATA%\PipFace`. There is one Pip per Windows account. The app sends no telemetry to the developer and saves no microphone recordings or transcripts.
 
 Windows protects a remembered telemetry phrase for the current Windows account. **Pause auto-connect** stops reconnection. **Forget passphrase** removes the current pairing. **Settings → Reset Pip** asks for confirmation before clearing memories, preferences, local weather files, sayings, saved pairings and old Pip backups. This cannot be undone.

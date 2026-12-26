@@ -1,0 +1,280 @@
+<Window x:Class="Pocket.Preferences" x:ClassModifier="internal"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Pip settings" WindowStartupLocation="CenterScreen" WindowStyle="None"
+ ResizeMode="NoResize" Topmost="True" Background="#0B1623" Foreground="#EFF7FF"
+ Width="774" Height="664" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
+ TextOptions.TextFormattingMode="Ideal" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock" x:Key="Heading">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/>
+   <Setter Property="Margin" Value="0,0,0,10"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Hint">
+   <Setter Property="Foreground" Value="#A7BED4"/><Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="FontSize" Value="13"/><Setter Property="LineHeight" Value="20"/>
+   <Setter Property="Margin" Value="0,7,0,0"/>
+  </Style>
+  <Style TargetType="RadioButton" x:Key="Choice">
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#C4D6E7"/>
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="MinHeight" Value="38"/>
+   <Setter Property="Margin" Value="0,0,5,0"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border x:Name="Cell" CornerRadius="5" Background="#122539" BorderThickness="1" BorderBrush="#254057">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" Margin="3,5"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cell" Property="Background" Value="#1C354C"/></Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter Property="Foreground" Value="#C6F2FF"/><Setter TargetName="Cell" Property="Background" Value="#154267"/>
+        <Setter TargetName="Cell" Property="BorderBrush" Value="#62C8FF"/>
+       </Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Cell" Property="BorderBrush" Value="White"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Cell" Property="Opacity" Value="0.43"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton" x:Key="Nav" BasedOn="{StaticResource Choice}">
+   <Setter Property="Margin" Value="0"/><Setter Property="Height" Value="48"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border x:Name="Line" BorderThickness="0,0,0,2" Background="Transparent" BorderBrush="Transparent">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Line" Property="Background" Value="#14283A"/></Trigger>
+       <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="#80D8FF"/>
+        <Setter TargetName="Line" Property="BorderBrush" Value="#56C5FF"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Line" Property="Background" Value="#193951"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+   <Setter Property="Foreground" Value="#DFEDFA"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="MinHeight" Value="38"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="CheckBox">
+      <Grid Background="Transparent">
+       <ContentPresenter VerticalAlignment="Center" Margin="0,0,52,0"/>
+       <Border Width="38" Height="21" CornerRadius="11" Background="#364B61" HorizontalAlignment="Right" x:Name="Track">
+        <Ellipse x:Name="Knob" Fill="#D0E1F0" Width="15" Height="15" HorizontalAlignment="Left" Margin="3,0"/>
+       </Border>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Track" Property="Background" Value="#6DCEFF"/>
+        <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+        <Setter TargetName="Knob" Property="Fill" Value="#09243B"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Knob" Property="Fill" Value="White"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="White"/><Setter TargetName="Track" Property="BorderThickness" Value="1"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Padding" Value="16,9"/><Setter Property="Foreground" Value="#CDDEED"/><Setter Property="Background" Value="#1D3246"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Shell" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="5" BorderThickness="1" BorderBrush="Transparent">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Shell" Property="BorderBrush" Value="#8EDBFF"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Shell" Property="Opacity" Value=".77"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Shell" Property="BorderBrush" Value="White"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+ <Border Background="#0B1623" BorderBrush="#36556F" BorderThickness="1">
+ <Grid>
+  <Grid.RowDefinitions>
+   <RowDefinition Height="87"/><RowDefinition Height="48"/><RowDefinition/><RowDefinition Height="78"/>
+  </Grid.RowDefinitions>
+  <Grid x:Name="Header">
+   <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#11304B" Offset="0"/><GradientStop Color="#0C1B2B" Offset=".87"/>
+   </LinearGradientBrush></Grid.Background>
+   <ContentControl x:Name="IconFace" Height="62" Width="90" HorizontalAlignment="Left" Margin="14,0,0,0"/>
+   <StackPanel VerticalAlignment="Center" Margin="111,0,58,0">
+    <TextBlock Text="Pip settings" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock x:Name="PilotName" TextTrimming="CharacterEllipsis" Foreground="#8FCCF5" FontSize="13" Margin="1,2,0,0"/>
+   </StackPanel>
+   <Button x:Name="CloseTop" Background="Transparent" Padding="12" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,18,0" ToolTip="Close without saving" AutomationProperties.Name="Close">
+    <Path Data="M1,1 L13,13 M1,13 L13,1" Stroke="#CEE3F7" StrokeThickness="1.6"/>
+   </Button>
+  </Grid>
+  <Border Grid.Row="1" Background="#0C1B2B" BorderThickness="0,0,0,1" BorderBrush="#233E57">
+   <UniformGrid x:Name="Tabs" Rows="1" Margin="16,0,16,0"/>
+  </Border>
+  <ScrollViewer x:Name="Viewport" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid Margin="30,21,30,14">
+    <StackPanel x:Name="Companion">
+     <Grid Margin="0,0,0,13">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,12,0">
+       <TextBlock Style="{StaticResource Heading}" Margin="0,0,0,2">Pilot name<Run Text="   Optional" FontWeight="Normal" FontSize="13" Foreground="#A7BED4"/></TextBlock>
+       <TextBlock x:Name="NameSample" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="#A7BED4"/>
+      </StackPanel>
+      <Grid Grid.Column="1" Height="38">
+       <TextBox x:Name="CallMe" FontSize="15" Padding="10,0,8,0" VerticalContentAlignment="Center" Background="#08121D" Foreground="White" CaretBrush="White" BorderBrush="#365670"
+                AutomationProperties.Name="Pilot name or callsign, optional" ToolTip="Saved on this PC. Clear the field and save to stop using your name."/>
+       <TextBlock x:Name="NamePrompt" Margin="11,0,0,0" Foreground="#89A9C1" Text="Name or callsign" IsHitTestVisible="False" VerticalAlignment="Center"/>
+      </Grid>
+     </Grid>
+     <TextBlock Style="{StaticResource Heading}" Text="Speech" Margin="0,0,0,7"/>
+     <UniformGrid x:Name="SpeechRow" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock x:Name="SpeechHint" Style="{StaticResource Hint}"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Speaking style" Margin="0,12,0,7"/>
+     <UniformGrid x:Name="Voices" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock x:Name="VoiceHint" Style="{StaticResource Hint}"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Random remarks" Margin="0,12,0,7"/>
+     <UniformGrid x:Name="RateRow" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock x:Name="RateHint" Style="{StaticResource Hint}"/>
+     <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,10,0,0" Padding="0,4,0,0">
+      <CheckBox x:Name="Greet" Content="Greet me when Pip opens"/>
+     </Border>
+    </StackPanel>
+    <StackPanel x:Name="Sayings" Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Heading}" Text="Your own lines"/>
+     <TextBlock Style="{StaticResource Hint}" Margin="0" Text="Pip mixes these in with his personality’s remarks during quiet moments. Add up to 500 lines, with up to 80 characters each."/>
+     <TextBox x:Name="Lines" Margin="0,16,0,0" Height="216" Padding="11,9" FontSize="15" AcceptsReturn="True" TextWrapping="NoWrap" MaxLength="82000" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#08121D" Foreground="White" BorderBrush="#365670" CaretBrush="White" AutomationProperties.Name="One saying per line"/>
+     <TextBlock x:Name="Counter" Style="{StaticResource Hint}"/>
+     <TextBlock Style="{StaticResource Hint}" Text="Use {name} for your pilot name. If you leave it blank, Pip says “pilot”."/>
+     <TextBlock Style="{StaticResource Hint}" Text="One saying per line. These stay on this PC and can appear on screen. Leave out personal details and passphrases."/>
+     <TextBlock x:Name="LineInfo" Style="{StaticResource Hint}" Foreground="#87D8FF"/>
+    </StackPanel>
+    <StackPanel x:Name="Flight" Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Heading}" Text="Quantum HUD"/>
+     <UniformGrid x:Name="TravelRow" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock x:Name="TravelHint" Style="{StaticResource Hint}" MinHeight="30"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Tracked mission" Margin="0,9,0,9"/>
+     <UniformGrid x:Name="MissionRow" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock x:Name="MissionHint" Style="{StaticResource Hint}" MinHeight="28"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Notifications" Margin="0,9,0,4"/>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,14,0">
+       <CheckBox x:Name="Weapons" Content="Weapon faults"/>
+       <CheckBox x:Name="Shields" Content="Shield warnings and recovery"/>
+       <CheckBox x:Name="Numbers" Content="Readings below messages"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Margin="14,0,0,0">
+       <CheckBox x:Name="Sounds" Content="Sound effects"/>
+       <CheckBox x:Name="Arrival" Content="Quantum arrival chirps"/>
+      </StackPanel>
+     </Grid>
+     <TextBlock Style="{StaticResource Hint}" Text="Pip filters power changes and jump transitions automatically."/>
+    </StackPanel>
+    <StackPanel x:Name="FieldPage" Visibility="Collapsed">
+     <CheckBox x:Name="TrackSky" Content="Record conditions automatically on Nyx I" FontSize="16" FontWeight="SemiBold"/>
+     <TextBlock Style="{StaticResource Hint}" Margin="0,1,0,8" Text="Samples every five seconds. Readings and one-minute predictions stay on this PC. No storm alerts."/>
+     <Border Background="#10273B" Padding="15,9" CornerRadius="6">
+      <StackPanel>
+       <DockPanel>
+        <TextBlock x:Name="SampleCount" DockPanel.Dock="Right" Foreground="#8CB8D8" FontSize="13" VerticalAlignment="Center"/>
+        <TextBlock x:Name="SkyStatus" Foreground="#80DEFF" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+       </DockPanel>
+       <TextBlock x:Name="SkyReading" TextTrimming="CharacterEllipsis" Margin="0,6,0,0"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="Mark local conditions" Style="{StaticResource Heading}" Margin="0,10,0,3"/>
+     <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,6" Text="Mark a storm at its onset. Mark clear skies for comparison. These buttons only save to this PC."/>
+     <UniformGrid x:Name="SkyButtons" Rows="1" Margin="0,0,-6,0"/>
+     <TextBlock x:Name="MarkResult" Margin="0,2,0,0" FontSize="13" Foreground="#8CDFFF" TextTrimming="CharacterEllipsis"/>
+     <DockPanel Margin="0,4,0,0">
+      <Button DockPanel.Dock="Right" Content="Open log folder" x:Name="OpenSky" VerticalAlignment="Center"/>
+      <TextBlock x:Name="StudyStatus" FontSize="14" TextWrapping="Wrap" LineHeight="22" Foreground="#CEEEFF"/>
+     </DockPanel>
+     <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0" Text="Stay on foot or landed for three minutes. Leave ten minutes between marks in the same area and mode."/>
+     <Border BorderBrush="#33516B" BorderThickness="0,1,0,0" Margin="0,9,0,0" Padding="0,8,0,0">
+      <DockPanel>
+       <Button x:Name="ReportSky" DockPanel.Dock="Right" Content="Open GitHub form ↗" VerticalAlignment="Center" Margin="12,0,0,0" ToolTip="Opens a blank public issue form. You decide whether to submit it."/>
+       <StackPanel>
+        <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="#99DEFF" Text="Optional public eyewitness report"/>
+        <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,0" Text="Describe only what you saw. Pip attaches nothing. If you submit, your answers and GitHub username will be public."/>
+       </StackPanel>
+      </DockPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel x:Name="VoicePage" Visibility="Collapsed">
+     <CheckBox x:Name="Mic" Content="Listen for commands starting with “Pip”" FontSize="16" FontWeight="SemiBold"/>
+     <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,9" Text="After saving, Pip listens on your default microphone while open. English recognition runs on this PC. No recordings or transcripts are saved. Say the whole phrase together."/>
+     <Border Background="#10273B" Padding="12,9" CornerRadius="5">
+      <TextBlock x:Name="MicState" TextTrimming="CharacterEllipsis" Foreground="#80DEFF" FontWeight="SemiBold"/>
+     </Border>
+     <TextBlock Text="Try saying “Pip, mission report”" Style="{StaticResource Heading}" Margin="0,12,0,6"/>
+     <UniformGrid Columns="2" Rows="1">
+      <StackPanel>
+       <TextBlock Foreground="#91CAE8" Text="Flight and care" FontWeight="SemiBold"/>
+       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,8,0" Text="Are we there yet  ·  Mission report&#10;Status report  ·  Fuel check  ·  Hello&#10;Good boy  ·  Have a snack"/>
+      </StackPanel>
+      <StackPanel>
+       <TextBlock Foreground="#91CAE8" Text="Observations and controls" FontWeight="SemiBold"/>
+       <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,3,0,0" Text="Local conditions  ·  Mark a storm  ·  Mark clear&#10;Mark rain  ·  Mark snow  ·  Mark fog&#10;Quiet mode  ·  Chatty mode  ·  Stop listening"/>
+      </StackPanel>
+     </UniformGrid>
+     <TextBlock Text="Custom phrases" Style="{StaticResource Heading}" Margin="0,13,0,3"/>
+     <TextBlock x:Name="ShortcutHint" Style="{StaticResource Hint}" Margin="0,0,0,6"/>
+     <TextBox x:Name="Shortcuts" Height="61" Padding="9,4" FontSize="14" AcceptsReturn="True" TextWrapping="NoWrap" MaxLength="3000" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#08121D" Foreground="White" BorderBrush="#365670" CaretBrush="White" AutomationProperties.Name="Voice shortcuts"/>
+    </StackPanel>
+    <StackPanel x:Name="MemoryPage" Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Heading}" Text="Your bond"/>
+     <TextBlock x:Name="BondNote" Style="{StaticResource Hint}" Margin="0,0,0,12"/>
+     <Border Background="#10273B" CornerRadius="6" Padding="16,12">
+      <StackPanel>
+       <TextBlock x:Name="Journey" Foreground="#91D9FF" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+       <TextBlock x:Name="Habits" Style="{StaticResource Hint}" Foreground="#C7DFF0"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Style="{StaticResource Heading}" Text="On Pip’s mind" Margin="0,20,0,0"/>
+     <TextBlock x:Name="Moment" Style="{StaticResource Hint}" Foreground="#A6DEFF"/>
+     <TextBlock x:Name="Briefing" Style="{StaticResource Hint}" Foreground="#E6F3FF"/>
+     <Border BorderThickness="0,1,0,0" BorderBrush="#23384C" Margin="0,16,0,0">
+      <TextBlock Style="{StaticResource Hint}" Text="Pip remembers habits on this PC. Recent events fade in a few minutes. Mission details disappear when tracking or the connection ends."/>
+     </Border>
+    </StackPanel>
+    <StackPanel x:Name="Display" Visibility="Collapsed">
+     <DockPanel><TextBlock x:Name="ColorLabel" DockPanel.Dock="Right" Foreground="#86D2FF" FontSize="13" Margin="0,4,0,0"/>
+      <TextBlock Style="{StaticResource Heading}" Text="Face color"/>
+     </DockPanel>
+     <UniformGrid x:Name="ColorsRow" Rows="1" Margin="0,0,-5,0"/>
+     <TextBlock Style="{StaticResource Heading}" Text="Face style" Margin="0,9,0,7"/>
+     <UniformGrid x:Name="StyleRow" Rows="1" Margin="0,0,-5,0"/>
+     <DockPanel Margin="0,8,0,0"><TextBlock x:Name="PixelLabel" DockPanel.Dock="Right" Foreground="#86D2FF"/>
+      <TextBlock Style="{StaticResource Heading}" Text="Size"/>
+     </DockPanel>
+     <UniformGrid x:Name="Sizes" Rows="1" Margin="0,0,-5,0"/>
+     <CheckBox x:Name="Always" Margin="0,5,0,0" Content="Stay on top"/>
+     <CheckBox x:Name="Through" Content="Let mouse clicks pass through"/>
+     <CheckBox x:Name="CursorLook" Content="Follow the cursor"/>
+     <CheckBox x:Name="Motion" Content="Lean with the ship and float in EVA"/>
+     <TextBlock Style="{StaticResource Hint}" Text="Click Pip’s tray icon to unlock the face. Scroll over Pip to fine-tune his size."/>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+  <Border Grid.Row="3" BorderBrush="#263F55" BorderThickness="0,1,0,0" Background="#0E1D2B" Padding="24,0">
+   <DockPanel LastChildFill="False" VerticalAlignment="Center">
+    <Button x:Name="Reset" Content="Reset Pip…" Background="Transparent" Padding="7,9" Foreground="#FFB19F"/>
+    <Button DockPanel.Dock="Right" x:Name="Apply" Content="Save settings" Padding="21,10" Background="#7DD6FF" Foreground="#042033"/>
+    <Button DockPanel.Dock="Right" x:Name="Cancel" Content="Cancel" Margin="0,0,10,0" Padding="18,10" IsCancel="True"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </Border>
+</Window>

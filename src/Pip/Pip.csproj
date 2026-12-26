@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF>
+  <UseWindowsForms>true</UseWindowsForms>
+  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  <Description>Independent read-only desktop companion for Star Citizen</Description>
+  <Authors>Pip</Authors>
+  <DebugSymbols>false</DebugSymbols>
+  <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+  <SelfContained>false</SelfContained>
+  <PublishSingleFile>true</PublishSingleFile>
+  <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+  <DebugType>none</DebugType>
+  <Nullable>enable</Nullable>
+  <AssemblyName>Pip</AssemblyName>
+  <Product>Pip</Product>
+  <Version>0.5.2</Version>
+  <InformationalVersion>$(Version)</InformationalVersion>
+  <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  <Deterministic>true</Deterministic>
+  <FileVersion>$(Version).0</FileVersion>
+  <ApplicationIcon>Pip.ico</ApplicationIcon>
+  <DefineConstants Condition="'$(PipTests)' == 'true'">$(DefineConstants);TESTING</DefineConstants>
+  <UseSharedCompilation>false</UseSharedCompilation>
+ </PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="System.Speech" Version="10.0.16" />
+  <EmbeddedResource Include="Pip.ico" LogicalName="Pip.Face" />
+  <EmbeddedResource Include="../../third-party/StarCitizenSDK/LICENSE" LogicalName="RSI.LICENSE" />
+  <EmbeddedResource Include="../../third-party/StarCitizenSDK/NOTICE" LogicalName="RSI.NOTICE" />
+  <Compile Include="../../tests/*.cs" Condition="'$(PipTests)' == 'true'" />
+ </ItemGroup>
+</Project>
