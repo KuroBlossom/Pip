@@ -46,7 +46,7 @@ sealed partial class Pet {
         string mic=listener==null?"Mic off":listener.Active?followUntil>b.Now?"Listening":"Mic on":"Check mic";
         desk.Info(cargo,cargo.Manual??market.Current?.Locate(FreshFix),marketStatus,mic,listener?.Active==true&&followUntil>b.Now);
     }
-    void HearTrade(string text,bool bare){
+    void HearTrade(string text,bool bare,TradeHearing hearing){
         if(!p.VoiceCommands||listener==null||replacing||talkback.IgnoreEcho||marketClosed)return;
         if(bare&&b.Now>=followUntil){
             // A complete trading question can also be addressed directly to an active desk.
@@ -55,7 +55,8 @@ sealed partial class Pet {
         if(!bare)text=Regex.Replace(text,@"^(?:(?:hey|okay) )?pip\s+","",RegexOptions.IgnoreCase);
         if(text.Has("open trade desk|open trading|show trade desk")){ShowTrade();return;}
         if((!IsVisible||b.M.Speech==Talk.Off)&&desk==null)return;
-        heard="Trade question";AskTrade(text);
+        if(TradeMaterials.Confirmation(TradeLanguage.Normalize(text))&&!cargo.AwaitingMaterial(DateTimeOffset.UtcNow))return;
+        heard="Trade question";AskTrade(text,hearing);
     }
     void SpeakTrade(TradeReply reply){
         if(!IsVisible||art.Moving||menu.Visible||b.M.Speech==Talk.Off||replacing||
@@ -66,7 +67,8 @@ sealed partial class Pet {
         Say(reply.Text,details);
         ReadLine(TradeLanguage.Spoken(reply.Text));
     }
-    async void AskTrade(string question){
+    void AskTrade(string question)=>AskTrade(question,null);
+    async void AskTrade(string question,TradeHearing? hearing){
         if(marketClosed||string.IsNullOrWhiteSpace(question)||tradeQueued>=4)return;
         var normalized=TradeLanguage.Normalize(question);
         if(normalized.Has("new trip|clear everything|reset trade|clear conversation|forget everything")){
@@ -86,7 +88,7 @@ sealed partial class Pet {
             Watch? previous=cargo.Target;
             if(db==null)answer=new("I can’t reach UEX. Try again in a minute.",Array.Empty<Offer>());
             else{
-                answer=cargo.Ask(db,question,FreshFix,DateTimeOffset.UtcNow);
+                answer=cargo.Ask(db,question,FreshFix,DateTimeOffset.UtcNow,hearing);
                 if(market.Offline&&answer.Rows.Length>0)answer=answer with{Text="Offline, using older prices. "+answer.Text};
                 if(previous!=cargo.Target)nextMarketCheck=cargo.Target==null?double.PositiveInfinity:b.Now+1800;
             }

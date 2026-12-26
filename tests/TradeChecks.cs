@@ -84,9 +84,11 @@ static class TradeChecks {
             Assert(!TradeLanguage.Spoken("700,000").Contains(","),"spoken money");
             Assert(TradeLanguage.Normalize("one hundred and thirty two SCU of R M C")=="132 scu of rmc","numbers");
             Print("Follow-ups, cargo changes, ranking, watch thresholds and telemetry to nearest buyer passed.");
+            MaterialChecks.Run(db,now,Print);
             Print("Loading speech grammar");
             var info=VoiceListener.English()??throw new Exception("English speech missing");
             using var speech=new SpeechRecognitionEngine(info);
+            speech.MaxAlternates=5;
             PhraseBook.Build(null,out var map,out _);
             speech.LoadGrammar(PhraseBook.GrammarFor(map,info.Culture));
             speech.LoadGrammar(TradeSpeech.Build(info.Culture,false));speech.LoadGrammar(TradeSpeech.Build(info.Culture,true));
@@ -95,11 +97,21 @@ static class TradeChecks {
                 var hit=speech.EmulateRecognize(phrase);
                 Print(phrase+" -> "+(hit?.Grammar.Name??"FAILED"));Assert(hit!=null,"grammar: "+phrase);
             }
+            foreach(var phrase in new[]{"Pip where can I sell lara night","Pip sell raw quantanium","no I meant Taranite","the second one","yes","neither","Pip who buys see mats","Pip who buys gold ore"}){
+                Assert(speech.EmulateRecognize(phrase)!=null,"material grammar: "+phrase);
+            }
             using var synth=new SpeechSynthesizer();
-            foreach(var phrase in new[]{"Pip, where's the closest place to sell R M C?","What about somewhere safer?","I've got one hundred S C U.","Pip mission report"}){
+            foreach(var phrase in new[]{"Pip, where's the closest place to sell R M C?","What about somewhere safer?","I've got one hundred S C U.","Pip mission report",
+                "Pip, where can I sell Lara night?","Pip, where can I sell Tara night?","Pip, who buys see mats?","Pip, where can I sell had a night?","Pip, who buys gold ore?","Pip, where can I sell Bex a light?"}){
                 using var wav=new MemoryStream();synth.SetOutputToWaveStream(wav);synth.Speak(phrase);synth.SetOutputToNull();wav.Position=0;
                 speech.SetInputToWaveStream(wav);var result=speech.Recognize(TimeSpan.FromSeconds(7));speech.SetInputToNull();
                 Print($"Audio {phrase} -> {result?.Text} {result?.Confidence} {result?.Grammar.Name}");
+                if(result!=null&&result.Grammar.Name=="Trade question"){
+                    var hearing=TradeHearing.Read(result);
+                    var sampleBook=new TradeBook();
+                    var response=sampleBook.Ask(db,result.Text,sample.TradingFix,now,hearing);
+                    Print($"Weak {string.Join("/",hearing.Uncertain)}, alternatives {string.Join(" | ",hearing.Alternatives)} => {response.Text} [{sampleBook.Summary}]");
+                }
             }
 
             var app=new System.Windows.Application{ShutdownMode=System.Windows.ShutdownMode.OnExplicitShutdown};

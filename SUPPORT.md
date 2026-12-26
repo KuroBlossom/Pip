@@ -26,6 +26,8 @@ Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen
 
 ## Trade desk
 
+**If Pip mishears a name.** Pip compares common pronunciations and spelling slips against the market list on your PC. A short name like “quant” can mean Quantainium or Quantum Fuel. If he asks which one, say the name, “first” or “second”. For one suggestion, answer “yes” or “no”. You have 35 seconds to answer. He keeps the rest of the question while you decide. If he already quoted the wrong single material, try “No, I meant Taranite”. For a mixed load, remove the incorrect item and add the right one.
+
 **First question.** Right-click **Trade desk** to type or enable **Microphone** and say “Pip, where’s the closest place to sell RMC?” Say R, M and C separately. Voice uses a local English grammar with supported phrasings. After a trading answer you have 35 seconds for follow-ups. When the desk has focus, a complete sale question can also work without “Pip”. Check the cargo and numbers in the desk if recognition sounds wrong.
 
 **Location.** Pip uses a recent game location when available. If he can’t place you, answer with a city or enter a location and click **Set**. The override lasts until **Live**, **New trip** or quit. The closest match uses reported orbital distances and prefers a matching city within the same orbit. Flight times assume 0.15 GM/s and four minutes per system crossing. Takeoff, local travel and landing are extra. A safer suggestion filters to UEE city terminals in Stanton. Pip cannot detect threats.

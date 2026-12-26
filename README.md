@@ -55,6 +55,8 @@ You’re halfway through a freight run. The contract clock is ticking, you’re 
 
 Ask while you fly. Pip can answer aloud and show up to three buyers beside his face. Follow up with *“I’ve got a hundred SCU”*, *“What about somewhere safer?”* or *“How much would I make?”* For 35 seconds after each answer, you can leave out “Pip”.
 
+If Pip hears *“quant”*, he may ask whether you mean Quantainium or Quantum Fuel. Say the name, *“first”* or *“second”* to finish the question. If he quoted the wrong material for a single load, try *“No, I meant Taranite.”* He keeps the quantity and search filters.
+
 Right-click **Trade desk** to type instead. Try a mixed load, tell him what you paid or set a price watch. Without a game connection, enter a city like Lorville as your starting point.
 
 Pip uses [UEX community market reports](https://uexcorp.space/api/documentation/). He compares buyers on your PC. Reports may be old, demand is an estimate and orbital distance leaves out the last leg. You supply your cargo. [How ranking, privacy and price watches work](SUPPORT.md#trade-desk).

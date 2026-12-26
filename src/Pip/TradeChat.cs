@@ -9,9 +9,7 @@ namespace Pocket;
 sealed partial class TradeBook {
     bool askingCost,askingOrigin;
     int? pendingSCU;
-    public TradeReply Ask(Market db,string question,LocalFix? live,DateTimeOffset now){
-        string text=Normalize(question.Length>360?question[..360]:question);
-        text=Regex.Replace(text,@"^(?:(?:hey |okay )?pip )?(?:please |so |okay )?","").Trim();
+    TradeReply AnswerTrade(Market db,string text,LocalFix? live,DateTimeOffset now){
         if(askingCost&&Regex.IsMatch(text,@"^\d+(?:\.\d+)?(?: credits)?(?: per (?:unit|scu)| total| each)?$"))text="i paid "+text;
         if(askingOrigin&&!text.Has("pyro gateway|stanton gateway")&&db.Find(Regex.Replace(text,@"^(?:at |near |from )","")) is Origin)
             text="im at "+Regex.Replace(text,@"^(?:at |near |from )","");
@@ -93,7 +91,7 @@ sealed partial class TradeBook {
                 var old=Load.Find(x=>x.Good.Id==pair.Good.Id);
                 int? count=pair.Quantity??(items.Count==1&&qty!=null?Quantity(qty.Value):null);
                 if(count==null&&old!=null)count=old.Quantity;
-                if(count==null&&items.Count==1&&!keep&&Load.Count==1&&has("what about|what if|instead|how about"))count=Load[0].Quantity;
+                if(count==null&&items.Count==1&&!keep&&Load.Count==1&&has("what about|what if|instead|how about|i meant|i said"))count=Load[0].Quantity;
                 var existing=draft.Find(x=>x.Good.Id==pair.Good.Id);
                 if(existing!=null&&add&&pair.Quantity!=null)count=(existing.Quantity??0)+pair.Quantity;
                 if(count>100000)return Reply("That’s over my limit of 100,000 SCU per commodity.");
@@ -102,7 +100,7 @@ sealed partial class TradeBook {
             }
             if(draft.Count>8)return Reply("I can compare eight materials at a time. Remove one first.");
             Load.Clear();Load.AddRange(draft);
-            if(!keep&&!paid&&!has("instead|what about|what if|how about")){
+            if(!keep&&!paid&&!has("instead|what about|what if|how about|i meant|i said")){
                 Destination="";
                 if(has("sell|unload|price|offload"))Mode=SortTrade.Best;
             }

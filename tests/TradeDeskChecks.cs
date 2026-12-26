@@ -31,6 +31,11 @@ sealed partial class Pet{
         if(cargo.Target==null||!w.Watching.IsVisible)throw new Exception("Watch");
         await Click(w.StopWatch);
         if(cargo.Target!=null)throw new Exception("Cancel");
+        await SayInDesk("Where's the closest place to sell 24 SCU of aranite?");
+        if(!cargo.AwaitingMaterial(DateTimeOffset.UtcNow)||cargo.Load[0].Units!=100)throw new Exception("Clarification");
+        await SayInDesk("I meant Laranite");
+        if(cargo.Load.Single() is not {Quantity:24,Good.Code:"LARA"}||cargo.Mode!=SortTrade.Nearest)
+            throw new Exception("Corrected material");
         await Click(w.NewTrip);
         if(cargo.Load.Count!=0||cargo.Manual!=null||w.Log.Children.Count!=2)throw new Exception("Reset");
         w.Close();

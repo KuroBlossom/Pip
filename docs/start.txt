@@ -50,6 +50,8 @@ The mission text comes from the game. Pip recognizes common English freight, pic
 On timed jobs Pip can estimate time left after the current jump by subtracting its ETA from the contract clock. This excludes landing, unloading and any further travel. The destination of a jump may be unrelated to the job.
 
 Trade desk
+If Pip asks which material, say the name or “first” or “second”. For one suggestion, say “yes” or “no”. If he already quoted the wrong single material, say “No, I meant Taranite” with the right name. You can also type these answers.
+
 ----------
 
 Right-click Pip → Trade desk to type, or enable Microphone and ask “Pip, where’s the closest place to sell RMC?” Say each letter separately. The desk can stay closed. After each answer you have 35 seconds for a follow-up without saying “Pip”. With the desk focused you can also ask a complete sale question directly. The recognizer accepts supported English phrases. Check numbers in the desk or type a correction.

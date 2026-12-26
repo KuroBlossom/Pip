@@ -61,7 +61,7 @@ static class PhraseBook {
 sealed class VoiceListener:IDisposable {
     readonly Dispatcher ui;
     readonly Action<VoiceAction> dispatch;
-    public Action<string,bool>? TradeReceived {get;init;}
+    public Action<string,bool,TradeHearing>? TradeReceived {get;init;}
     readonly CancellationTokenSource stop=new();
     readonly Task run;
     public string State {get;private set;}="Opening the Windows speech engine…";
@@ -98,6 +98,7 @@ sealed class VoiceListener:IDisposable {
             engine.LoadGrammar(PhraseBook.GrammarFor(map,language.Culture));
             bool tradeReady=false;
             try{
+                engine.MaxAlternates=5;
                 engine.LoadGrammar(TradeSpeech.Build(language.Culture,false));
                 engine.LoadGrammar(TradeSpeech.Build(language.Culture,true));
                 tradeReady=true;
@@ -114,9 +115,10 @@ sealed class VoiceListener:IDisposable {
                 long now=Environment.TickCount64;
                 if(now-Interlocked.Read(ref last)<1000)return;
                 Interlocked.Exchange(ref last,now);
+                var hearing=trade?TradeHearing.Read(e.Result):null;
                 Post(()=>{
                     if(Environment.TickCount64-now>=2000)return;
-                    if(trade)TradeReceived?.Invoke(phrase,bare);
+                    if(hearing!=null)TradeReceived?.Invoke(phrase,bare,hearing);
                     else if(matched is VoiceAction cmd)dispatch(cmd);
                 });
             };

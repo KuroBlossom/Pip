@@ -37,7 +37,9 @@ static class TradeSpeech {
         var number=Either(hundred,Chain(hundred,"thousand|million",Maybe(Chain(Maybe(Chain("and")),hundred))));
         var units=Chain("S C U|S C U's|units");
         var qty=Chain(number,Maybe(units));
-        var load=Chain(Maybe(Chain(qty,Maybe(Chain("of")))),Maybe(Chain("some|my|this|all this|our")),Materials);
+        // Keep alternative pronunciations inside material slots. They are not voice commands.
+        var material=Chain(Materials+"|"+TradeMaterials.SpeechNames);
+        var load=Chain(Maybe(Chain(qty,Maybe(Chain("of")))),Maybe(Chain("some|my|this|all this|our")),material);
         var where=Chain("where's the|where is the|what's the|what is the|find me the|which is the|tell me the|what would be the|the",
             "best|nearest|closest|safest|highest paying|best paying","place to sell|location to sell|place to unload|buyer for|place I can sell|place we can sell|spot to sell|station to sell|place to offload|place to trade");
         var lead=Either(Chain(AskSell),where);
@@ -50,8 +52,10 @@ static class TradeSpeech {
             Chain("I have|I've got|I've got about|actually|make that|make it|it's|we have|what about|how about|what if I have|I meant",qty,Maybe(Chain("instead|total"))),
             Chain("I'm at|I'm in|I'm near|I am at|I'm currently at|we're at|starting from|start at|we're near|what about|how about|only in|just in|what if I sell at|what if I sell in",Locations,Maybe(Chain("instead|only"))),
             Chain("I paid|we paid|it cost me|I bought it for|I paid about",number,Maybe(Chain("credits")),Maybe(Chain("per S C U|a unit|per unit|in total|total|each|for the lot|for everything|for it|for the whole load"))),
-            Chain("watch|alert me when|let me know when|notify me when|tell me if|tell me when|ping me when",Either(Chain(Materials),Chain("it|the price")),"reaches|hits|goes above|is above|above|at|gets to|goes over",number,Maybe(Chain("credits|per S C U|per unit"))),
-            Chain(Materials,Maybe(Chain("instead"))));
+            Chain("watch|alert me when|let me know when|notify me when|tell me if|tell me when|ping me when",Either(material,Chain("it|the price")),"reaches|hits|goes above|is above|above|at|gets to|goes over",number,Maybe(Chain("credits|per S C U|per unit"))),
+            Chain("no I meant|I meant|no I said|I said|actually I meant|no",material),
+            Chain("yes|yeah|yep|that's right|correct|no|nope|neither|never mind|cancel|first|second|third"),
+            Chain(material,Maybe(Chain("instead"))));
         var full=Chain(Maybe(Chain("can you tell me|could you tell me|please|okay|so|can you|could you")),ask);
         doc.Root=bare?full:Chain("Pip|hey Pip|okay Pip",full);
         return new Grammar(doc){Name=bare?"Trade follow up":"Trade question"};
