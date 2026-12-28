@@ -65,9 +65,11 @@ sealed partial class Pet : Window {
     double saveDue,lastGaze=-99,lastHover=-99,lastMenuPoll;
     int originalFlags;
     string status="Pip";
+    Installation? installation;
     public Pet(EventWaitHandle? signal,bool testing=false){
         recall=signal;test=testing;
         p=test?new Profile():Profile.Read();
+        installation=test?new Installation(Guid.NewGuid()):Installation.Open(Profile.FileName);
         community=CommunityClient.Open(test);
         b=new Brain(p);
         art=new Portrait(b);

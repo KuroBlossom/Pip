@@ -89,6 +89,10 @@ sealed partial class Pet {
         }
         var uri=new Uri("http://127.0.0.1:"+port+"/");
         await community.DisposeAsync();community=new CommunityClient(uri);
+        var identity=InstallationChecks.Run(dir);
+        Check((await community.Register(identity)).Contains("local database"),"First registration");
+        Check((await community.Register(identity)).Contains("local database"),"Repeat registration");
+        Check(!community.Enabled&&community.Board==null,"Registration must not enable or populate visits");
         Check(!community.Enabled&&!await community.Sync(post.Place),"Off by default");
         ShowCommunity();
         var w=communityWindow!;

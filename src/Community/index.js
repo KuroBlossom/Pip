@@ -10,6 +10,7 @@ const places = new Set(catalog.map(row => row[0]));
 if (catalog.length !== places.size || catalog.some(r => r.length !== 5 || !/^[sco]\d+$/.test(r[0]))) throw Error('Invalid catalog');
 const digest = text => createHash('sha256').update(text).digest();
 const utc = () => Math.floor(Date.now() / 1000);
+const validId = id => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id);
 
 function store(filename, clock = utc) {
   const db = new DatabaseSync(filename);
@@ -20,6 +21,8 @@ function store(filename, clock = utc) {
     'CREATE TABLE IF NOT EXISTS recent(place TEXT REFERENCES places(id),at INTEGER,visits INTEGER NOT NULL, PRIMARY KEY(at,place)) WITHOUT ROWID',
     'CREATE TABLE IF NOT EXISTS retries(hash BLOB PRIMARY KEY,expiry INTEGER NOT NULL) WITHOUT ROWID',
     'CREATE INDEX IF NOT EXISTS expiry_index ON retries(expiry)',
+    'CREATE TABLE IF NOT EXISTS pip_installations(pip_id TEXT PRIMARY KEY,registered_day TEXT NOT NULL,first_version TEXT NOT NULL) WITHOUT ROWID',
+    'CREATE VIEW IF NOT EXISTS activation_report AS SELECT registered_day,first_version,count(*) AS installations FROM pip_installations GROUP BY registered_day,first_version',
     "CREATE VIEW IF NOT EXISTS visit_report AS SELECT datetime(h.hour,'unixepoch') AS hour_utc,p.name AS location,p.system,p.planet,p.moon,h.visits FROM hourly h JOIN places p ON p.id=h.place"
   ].join(';\n'));
   const addPlace = db.prepare('INSERT INTO places VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,system=excluded.system,planet=excluded.planet,moon=excluded.moon');
@@ -36,6 +39,21 @@ function store(filename, clock = utc) {
   const rows = db.prepare('SELECT place,sum(visits) visits,sum((at>?) * visits) last5,sum((at>?) * visits) last15,max(at)/60*60 latest FROM recent GROUP BY place');
   const history = db.prepare('SELECT place,sum((hour>=?)*visits) day,sum((hour>=?)*visits) week,sum((hour>=?)*visits) month,sum(visits) total FROM hourly GROUP BY place');
   const days = db.prepare("SELECT date(hour,'unixepoch') date,sum(visits) visits FROM hourly WHERE hour>=? GROUP BY date ORDER BY date");
+  // A registration is never joined to a visit. A retry cannot overwrite an existing record.
+  const insertId = db.prepare("INSERT INTO pip_installations(pip_id,registered_day,first_version) VALUES(?,date(?,'unixepoch'),?) ON CONFLICT(pip_id) DO NOTHING");
+  function register(input) {
+    if (!input || typeof input !== 'object' || Object.keys(input).sort().join(',') !== 'id,version' ||
+        !validId(input.id) || typeof input.version !== 'string' || !/^\d{1,5}\.\d{1,5}\.\d{1,5}(?:-local)?$/.test(input.version))
+      throw new TypeError('Invalid registration');
+    insertId.run(input.id,clock(),input.version);
+  }
+  function registrations() {
+    return db.prepare('SELECT * FROM activation_report ORDER BY registered_day DESC,first_version').all();
+  }
+  function lookup(id) {
+    if (!validId(id)) throw new TypeError('Use the full Pip ID.');
+    return db.prepare('SELECT registered_day,first_version FROM pip_installations WHERE pip_id=?').get(id);
+  }
   function activity(input) {
     const now = clock(), today = now - now % 86400, month = today - 29 * 86400;
     let duplicate = false;
@@ -68,7 +86,7 @@ function store(filename, clock = utc) {
       }
     } finally { fs.closeSync(output); }
   }
-  return { activity, purge, exportHours, close: () => db.close() };
+  return { activity, purge, exportHours, register, registrations, lookup, close: () => db.close() };
 }
 
 function serve(data, code = '') {
@@ -81,7 +99,8 @@ function serve(data, code = '') {
     if (req.headers.origin || req.headers['sec-fetch-site']) return send(403);
     if (code && !timingSafeEqual(digest(req.headers.authorization || ''),digest('Bearer ' + code))) return send(401);
     const read = req.method === 'GET' && req.url === '/v1/activity';
-    if (!read && !(req.method === 'POST' && req.url === '/v1/checkin')) return send(404);
+    const registration = req.method === 'POST' && req.url === '/v1/activations';
+    if (!read && !registration && !(req.method === 'POST' && req.url === '/v1/checkin')) return send(404);
     const now = utc();
     if (now > tick) {
       budget = Math.min(90, budget + (now-tick)*10);
@@ -105,7 +124,13 @@ function serve(data, code = '') {
         visit = JSON.parse(body);
       } catch { return send(400); }
     }
-    try { send(200, data.activity(visit)); }
+    try {
+      if (registration) {
+        data.register(visit);
+        // Identical response for new and existing IDs. No remote lookup endpoint.
+        res.writeHead(204,{'Cache-Control':'no-store'}); res.end();
+      } else send(200, data.activity(visit));
+    }
     catch (err) { send(err instanceof TypeError ? 400 : 503); }
   });
   server.maxConnections = 100;
@@ -121,7 +146,16 @@ if (require.main === module) {
   const dir = process.env.PIP_DATA_DIR || path.join(__dirname, 'data');
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const data = store(path.join(dir, 'visits.sqlite'));
-  if (process.argv.includes('--report') || process.argv.includes('--init') || process.argv.includes('--export')) {
+  if (['--report','--init','--export','--activations','--lookup'].includes(process.argv[2])) {
+    if (process.argv[2] === '--activations') {
+      const counts=data.registrations();
+      console.log('Registered Pip IDs',counts.reduce((sum,row)=>sum+row.installations,0));
+      console.table(counts);
+    }
+    if (process.argv[2] === '--lookup') {
+      if (!validId(process.argv[3])) { console.error('Expected a full Pip ID.'); process.exitCode=1; }
+      else console.log(data.lookup(process.argv[3]) || 'No registration for this ID.');
+    }
     if (process.argv.includes('--export')) data.exportHours(path.join(dir, 'visits-hourly.csv'));
     if (process.argv.includes('--report')) console.table(data.activity().history.sort((a,b)=>b.total-a.total)
       .map(row=>({...row, place:catalog.find(p=>p[0]===row.place)[1]})));

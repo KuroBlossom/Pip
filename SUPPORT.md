@@ -62,6 +62,12 @@ Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP 
 
 ## How can I control my data?
 
+**Pip ID.** The first launch of an ID-enabled build creates a random UUID on this PC for your Windows account. It stays in `%LOCALAPPDATA%\PipFace\installation.bin`, protected with Windows DPAPI, separately from the companion save. Updates and Reset Pip preserve it. Removing that file with Pip closed gives this installation a fresh ID on next launch. Repair only replaces a damaged or unreadable ID after confirmation. A recovery copy may remain alongside it.
+
+**Settings → Memory** displays the ID. **Copy for support** puts only the ID and app version on your clipboard. Share it privately. Anyone who sees the same ID in two reports can associate them. Leave it out of public GitHub issues.
+
+**Register** asks before sending the ID and version once to the displayed Community server. The server retains the ID, first registered version and UTC registration day until its operator deletes them. The host can see the connection IP and shared access code. Registration is optional, independent of check-ins, and never starts automatic reporting. The ID is absent from visit records and requests for updates, trading or telemetry. Deleting the local file does not erase a registration. Contact the server operator privately for removal.
+
 **Private Community preview.** When enabled, Pip requests a complete board about every 45 seconds. A confirmed visit sends a catalog ID and random retry token. A remote host sees the network address and shared access code. The server clears recent entries after 30 minutes while running and keeps hourly counts. View the [Community setup and privacy notes](src/Community/README.md) before connecting. This preview skips GitHub updates.
 
 This is Pip’s privacy policy. [Update checks](#how-do-i-update) contact GitHub automatically unless you turn them off. The optional [eyewitness survey](#public-eyewitness-survey) opens in your browser. GitHub processes requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).

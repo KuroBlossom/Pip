@@ -38,6 +38,22 @@ Only voluntary check-ins count. These numbers cannot measure unique users, onlin
 
 The server removes visits from recent answers at 30 minutes. It clears expired per-second counts and separate retry hashes on reads, submissions, startup and about every 15 seconds while running. A stopped server can retain expired rows until it starts. Hourly place totals persist. Sparse counts can reveal a visit to someone who already knows the pilot's plans. Turning off Community stops polling and clears the local board. Resetting Pip does not remove server totals or the separately managed connection file.
 
+## Pip ID
+
+Pip creates a random UUID on first launch even when offline. Copy ID and Copy for support are in Settings → Memory. The second option includes the current version. Neither contacts the server. Activation is measured at first confirmed registration, which can be later than the download or first launch.
+
+Registration is a one-time action with its own confirmation. For a local test, start the included Community server, then select Register in Memory. To use a private deployment, first configure the HTTPS origin and shared code as above and restart Pip. Registration works independently of the Community switch. No background requests carry the ID.
+
+The server adds the pip_installations table and activation_report view on startup without clearing existing history. Back up data before upgrading. For an existing private server, update index.js and places.txt together, preserve the data directory and existing access code, then restart. POST /v1/activations accepts just a random UUIDv4 and a Pip version. First registration wins. It records the UTC registration date, not a history of launches. There is no HTTP lookup or list of IDs. The ID is never attached to a visit.
+
+Use these commands in the server folder with access to the private database.
+
+- `node index.js --activations` shows registered IDs counted by day and first version. This count excludes unregistered copies. It does not measure active users or downloads.
+- `node index.js --lookup <pip-id>` shows the first registered version and day for a support case. Replace the placeholder with the full lowercase ID. Keep IDs out of shared consoles, chat logs and public issues.
+- For a removal request, handle it privately. The operator can remove that ID's entry from pip_installations using a database editor. Local reset, uninstall and turning off Community do not erase it. Consider backup retention separately.
+
+Use IDs only to correlate reports. A copied ID proves no ownership and must never grant account access, items or privileges.
+
 ## Keep the data
 
 The server creates data/visits.sqlite beside index.js. Keep this folder across upgrades and never replace it with test data. Use one running instance per file. Before moving it, stop the service cleanly and back up the whole data folder privately. Only add locations with fresh catalog IDs. IDs must keep the same meaning across versions.

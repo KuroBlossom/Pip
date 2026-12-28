@@ -12,9 +12,10 @@ using PipCommunity;
 
 namespace Pocket;
 
-// The network boundary knows only an opaque check-in token and a catalog ID.
-// A local game location is used only by the read-only view in CommunityPet.
-internal sealed class CommunityClient : IAsyncDisposable {
+// Check-ins use only a retry token and catalog ID. Registration has its own
+// request body and explicit action in Installation.cs.
+internal sealed partial class CommunityClient : IAsyncDisposable {
+    static readonly Uri DefaultServer=new("http://127.0.0.1:38471/");
     static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){
         DefaultIgnoreCondition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull};
     readonly HttpClient http=new(new HttpClientHandler{
@@ -67,6 +68,7 @@ internal sealed class CommunityClient : IAsyncDisposable {
     }
     internal CommunityClient(Uri? server=null,string? file=null){
         configured=server;this.file=file;
+        http.BaseAddress=server??DefaultServer;
         if(file==null||!File.Exists(file))return;
         try{
             var pref=JsonSerializer.Deserialize<OptIn>(ProtectedData.Unprotect(File.ReadAllBytes(file),null,DataProtectionScope.CurrentUser));
@@ -103,7 +105,6 @@ internal sealed class CommunityClient : IAsyncDisposable {
         if(choice!=null&&!Place.All.ContainsKey(choice.Id))return false;
         Busy=true;
         try{
-            http.BaseAddress??=configured??new Uri("http://127.0.0.1:38471/");
             Prune();
             if(choice!=null&&!Recent(choice.Id))
                 submitted[choice.Id]=(Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(32)),Environment.TickCount64);

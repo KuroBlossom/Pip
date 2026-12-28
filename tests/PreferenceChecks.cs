@@ -80,6 +80,8 @@ sealed partial class Pet {
         phase=oldStage;b.InFlight=oldFlight;b.M.Speech=oldTalk;
         ShowPreferences();
         var ui=preferences!;
+        if(installation==null||ui.IdentityText.Text!=installation.Id||!ui.CopyId.IsEnabled||!ui.CopySupport.IsEnabled)
+            throw new Exception("Missing Pip ID controls");
         if(menu.Items.Cast<System.Windows.Forms.ToolStripItem>().Any(i=>i.Text is "Play" or "Pilot" or "Take a nap" or "How are you?"))throw new Exception("Simulation visible");
         Populate();
         var labels=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Select(x=>x.Text).Skip(1);

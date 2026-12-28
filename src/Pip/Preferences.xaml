@@ -312,6 +312,16 @@
      <TextBlock Style="{StaticResource Heading}" Text="Current activity" Margin="0,22,0,0"/>
      <TextBlock x:Name="Moment" Style="{StaticResource Hint}" Foreground="#A6DEFF"/>
      <TextBlock x:Name="Briefing" Style="{StaticResource Hint}" Foreground="#E6F3FF"/>
+     <TextBlock Text="Pip ID" Style="{StaticResource Heading}" Margin="0,18,0,7"/>
+     <Border Background="#10273B" CornerRadius="6" Padding="14,9">
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="RegisterId" Padding="12,7" Content="Register…" Foreground="#AADFFF"/>
+       <Button DockPanel.Dock="Right" x:Name="CopySupport" Padding="12,7" Content="Copy for support" Margin="0,0,7,0" ToolTip="Copy only Pip’s ID and app version"/>
+       <Button DockPanel.Dock="Right" x:Name="CopyId" Padding="12,7" Content="Copy ID" Margin="0,0,7,0"/>
+       <TextBlock x:Name="IdentityText" VerticalAlignment="Center" FontFamily="Consolas" FontSize="15" Foreground="#91D9FF"/>
+      </DockPanel>
+     </Border>
+     <TextBlock x:Name="IdentityState" Style="{StaticResource Hint}" Text="Share privately for support. Registration is optional."/>
      <Button x:Name="Reset" HorizontalAlignment="Left" Margin="0,16,0,0" Content="Reset Pip…" Foreground="#FFBBAA" Background="#35252A"/>
     </StackPanel>
     <StackPanel x:Name="Display" Visibility="Collapsed">

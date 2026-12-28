@@ -7,6 +7,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const { DatabaseSync } = require('node:sqlite');
 const { store, serve } = require('../src/Community/index.js');
+const { randomUUID } = require('node:crypto');
 const visit = place => ({place,token:randomBytes(32).toString('hex')});
 test('No extension on retry, no checkout, exact expiry, calendar totals and restart', t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(),'pip-test-'));
@@ -56,12 +57,56 @@ test('No extension on retry, no checkout, exact expiry, calendar totals and rest
   assert.equal(data.activity().history[0].total,1);
   assert.equal(data.activity(one).duplicate,false);
 });
+test('Registration upgrades an existing visit database, survives restart and counts each ID once',t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pip-test-'));
+  const file=path.join(dir,'board.sqlite');
+  let time=Date.parse('2026-12-27T23:59:45Z')/1000;
+  let db=store(file,()=>time);
+  t.after(()=>{db.close();fs.rmSync(dir,{recursive:true,force:true});});
+  db.activity(visit('s11'));db.close();
+  const old=new DatabaseSync(file);
+  old.exec('DROP VIEW activation_report; DROP TABLE pip_installations');old.close();
+  db=store(file,()=>time);
+  const id=randomUUID(),version='0.6.5-local';
+  db.register({id,version});db.register({id,version});
+  db.register({id:randomUUID(),version});
+  assert.equal(db.registrations()[0].installations,2);
+  time+=86400;db.close();db=store(file,()=>time);
+  db.register({id,version:'0.6.6'});
+  assert.equal(db.registrations().length,1);
+  assert.equal(db.registrations()[0].installations,2);
+  assert.equal(db.lookup(id).registered_day,'2026-12-27');
+  assert.equal(db.lookup(id).first_version,version);
+  assert.equal(db.lookup(randomUUID()),undefined);
+  assert.equal(db.activity().history[0].total,1);
+  assert.ok(!JSON.stringify(db.activity()).includes(id));
+  const view=new DatabaseSync(file,{readOnly:true});
+  assert.deepEqual(view.prepare('PRAGMA table_info(pip_installations)').all().map(r=>r.name),['pip_id','registered_day','first_version']);
+  for(const table of ['recent','hourly','retries','visit_report','activation_report']){
+    assert.ok(!view.prepare('PRAGMA table_info('+table+')').all().some(r=>r.name==='pip_id'));
+  }
+  view.close();
+});
 test('HTTP authentication, allowlist, malformed bodies, retries, dashboard privacy', async t=>{
   const db=store(':memory:'), code=randomBytes(25).toString('hex'), web=serve(db,code);
   t.after(()=>{web.close();db.close();});
   await new Promise(ok=>web.listen(0,'127.0.0.1',ok));
   const base='http://127.0.0.1:'+web.address().port+'/v1/';
   const headers={authorization:'Bearer '+code,'content-type':'application/json'};
+  const id=randomUUID(),version='0.6.5-local';
+  const register=(input,h=headers)=>fetch(base+'activations',{method:'POST',headers:h,body:JSON.stringify(input)});
+  assert.equal((await register({id,version},{})).status,401);
+  assert.equal((await fetch(base+'activations',{headers})).status,404);
+  assert.equal((await fetch(base+'activations/'+id,{headers})).status,404);
+  for(const bad of [{id:'pilot',version},{id,version:'unknown'},{id,version,place:'s11'},{id,version,name:'pilot'},null])
+    assert.equal((await register(bad)).status,400);
+  assert.equal(db.registrations().length,0);
+  for(let i=0;i<2;i++){
+    const res=await register({id,version});
+    assert.equal(res.status,204);assert.equal(await res.text(),'');
+  }
+  assert.equal(db.registrations()[0].installations,1);
+  assert.equal(db.activity().history.length,0);
   const send = (body,h=headers)=>fetch(base+'checkin',{method:'POST',headers:h,body:JSON.stringify(body)});
   assert.equal((await fetch(base+'activity')).status,401);
   assert.equal((await send(visit('s10'),{})).status,401);
@@ -71,6 +116,7 @@ test('HTTP authentication, allowlist, malformed bodies, retries, dashboard priva
     assert.equal((await send(bad)).status,400);
   assert.equal((await send({place:'x'.repeat(300)})).status,413);
   const input=visit('s11');
+  assert.equal((await send({...input,id})).status,400);
   const answers=await Promise.all([send(input),send(input)].map(async r=>(await (await r).json()).duplicate));
   assert.deepEqual(answers.sort(),[false,true]);
   const out=await (await fetch(base+'activity',{headers})).json();
@@ -79,6 +125,7 @@ test('HTTP authentication, allowlist, malformed bodies, retries, dashboard priva
   assert.equal(out.history[0].total,1);
   assert.ok(!JSON.stringify(out).includes(input.token));
   assert.ok(!JSON.stringify(out).includes(code));
+  assert.ok(!JSON.stringify(out).includes(id));
 });
 test('Private setup accepts canonical HTTPS only and preserves existing credentials',t=>{
   const {prepare}=require('../src/Community/configure.cjs');
@@ -106,4 +153,5 @@ if(process.argv.includes('--desktop'))test('Windows preview recognizes speech an
   if(result!==0&&fs.existsSync(path.join(dest,'result.txt'))) console.error(fs.readFileSync(path.join(dest,'result.txt'),'utf8'));
   assert.equal(result,0);
   assert.equal(db.activity().history.reduce((n,r)=>n+r.total,0),4);
+  assert.equal(db.registrations()[0].installations,1);
 });

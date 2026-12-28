@@ -253,6 +253,7 @@ sealed partial class Pet{
     void ShowPreferences(){
         if(preferences!=null){preferences.Activate();return;}
         var win=preferences=new Preferences(p,b,()=>mission);
+        win.SetUpIdentity(installation,community,()=>test?installation:installation=Installation.Open(Profile.FileName,true));
         if(!test)win.Speaker=talkback;
         string previousName=b.M.PilotName;
         win.ListenerText=()=>listener?.State??"";

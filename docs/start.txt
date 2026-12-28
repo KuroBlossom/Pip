@@ -12,6 +12,15 @@ Timing, flight and damage callouts depend on the signals the game supplies. A mi
 
 This unsigned private preview includes the .NET 10 Windows desktop runtime. It shares your usual Pip profile and pairing. Automatic updates are disabled in this build.
 
+Pip ID
+------
+
+Open Pip.exe. The first launch creates one random ID for this Windows account on this PC. It is protected locally in %LOCALAPPDATA%\PipFace\installation.bin. Updates and Reset Pip keep the ID. No account or internet connection is needed.
+
+Settings → Memory shows your ID. Copy for support copies only your ID and current version. Share it privately if needed. Anyone with the same ID can link reports, so leave it out of public issues.
+
+Register is optional. It asks before sending just your ID and app version to the selected Community server. The server records the ID, first registered version and UTC registration day. A remote host sees your network address. Community check-ins are separate. To remove a registration, contact your server operator privately. If the ID is unreadable, Repair will retry and ask before replacing a damaged ID.
+
 Accessories
 -----------
 

@@ -13,7 +13,7 @@ sealed partial class Pet {
     void ResetCompanion(){
         var window=preferences;
         if(window==null)return;
-        const string question="Start over with a new Pip?\n\nThis permanently erases your pilot name, Pip’s memories, settings, voice shortcuts, custom sayings and saved telemetry pairing on this Windows account, including any older Pip saves. You’ll need to pair again. Your game is unaffected.";
+        const string question="Start over with a new Pip?\n\nThis permanently erases your pilot name, Pip’s memories, earned accessories, settings, voice shortcuts, custom sayings and saved telemetry pairing on this Windows account, including any older Pip saves. You’ll need to pair again. Your Pip ID and any database registration stay unchanged.";
         if(MessageBox.Show(window,question,"Reset Pip",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
         if(test)return;
         StopLink();
