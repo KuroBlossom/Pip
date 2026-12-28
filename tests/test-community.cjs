@@ -148,10 +148,24 @@ if(process.argv.includes('--desktop'))test('Windows preview recognizes speech an
   const dest=path.resolve('artifacts/community-check');
   fs.mkdirSync(dest,{recursive:true});
   const binary=path.resolve('artifacts/testing/Pip.exe');
-  const child=require('node:child_process').spawn(binary,['--community-check',dest,String(web.address().port)],{windowsHide:true,stdio:'inherit',timeout:60000});
+  const {createServer,openCounter}=require('../src/Usage');
+  const usage=openCounter(':memory:'),counter=createServer(usage);
+  t.after(()=>{counter.close();usage.close();});
+  let reports=0;
+  const handler=counter.listeners('request')[0];
+  counter.removeListener('request',handler);
+  counter.on('request',(req,res)=>{
+    if(++reports===1){req.resume();res.writeHead(503);res.end();return;}
+    handler(req,res);
+  });
+  await new Promise(ok=>counter.listen(0,'127.0.0.1',ok));
+  const env={...process.env,PIP_TEST_USAGE_PORT:String(counter.address().port)};
+  const child=require('node:child_process').spawn(binary,['--community-check',dest,String(web.address().port)],{windowsHide:true,stdio:'inherit',timeout:60000,env});
   const result=await new Promise((ok,bad)=>{child.once('exit',ok);child.once('error',bad);});
   if(result!==0&&fs.existsSync(path.join(dest,'result.txt'))) console.error(fs.readFileSync(path.join(dest,'result.txt'),'utf8'));
   assert.equal(result,0);
   assert.equal(db.activity().history.reduce((n,r)=>n+r.total,0),4);
-  assert.equal(db.registrations()[0].installations,1);
+  assert.equal(db.registrations().length,0);
+  assert.equal(usage.summary().installs,1);
+  assert.equal(reports,3);
 });

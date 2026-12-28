@@ -1,5 +1,3 @@
-> **Private Pip ID preview**. Each Windows user gets a random, local Pip ID on first launch. Use **Settings → Memory → Copy for support** for the ID and app version. [Database registration](src/Community/README.md#pip-id) is optional. Open Pip.exe and go to **Settings → Appearance → Try on**. Eight animated accessories unlock through time, trust and care. Unlocks and selections stay on this PC. The separate [Community preview](src/Community/README.md) is optional. This build skips updates. The public release details below describe the stable version. To build locally, use the pinned .NET SDK and Node.js 24, then run `./scripts/test.ps1 -Desktop` and `./scripts/build-release.ps1 -Version 0.6.5`.
-
 <p align="center">
   <a href="assets/pip.png"><img src="assets/banner.png" width="100%" alt="Pip. A little company for long flights."></a>
 </p>
@@ -23,7 +21,7 @@ Pip keeps you company in the corner of your screen. Ask where to sell your cargo
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
-> **[New in 0.6.2](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.2)** Settings and the Trade desk have less text. The Memory tab shows your stats at a glance.
+> **[New in 0.6.6](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.6)** Try on eight accessories in **Settings → Appearance**. Time together, trust and care unlock them. Pats count once a minute. See your cooldown and control usage sharing in **Settings → Memory**.
 
 ## Meet Pip
 
@@ -119,6 +117,10 @@ From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and ve
 
 ## What stays on your PC
 
+**Share usage counts** is on by default. About 30 seconds after launch, Pip sends a random installation ID and app version over HTTPS to count first launches and active installs. He repeats this once per active UTC day, retrying failed requests. Turn it off immediately in **Settings → Memory**. Your choice and ID survive updates and Reset Pip. [How counting works](SUPPORT.md#how-can-i-control-my-data).
+
+The optional [Community board](src/Community/README.md) lets you check in at a place you choose and ask where other pilots have checked in recently. It needs a separate server and starts off. No ID goes with a visit.
+
 Pip uses read-only local telemetry. He sends no game commands, changes no game files and uploads no flight data. Pip chooses expressions and dialogue on your PC, even when you’re offline. Update checks tell GitHub your IP address and Pip version. When you use trading, UEX receives requests for the same public tables regardless of your location. Your game data and memories stay on your PC.
 
 There’s one Pip per Windows account. His bond, preferences and learned habits persist between sessions. Recent events fade after a few minutes. The current briefing clears when tracking or the connection ends. Windows protects a saved pairing. **Settings → Memory → Reset Pip** clears his memory, preferences and pairing after confirmation. It cannot remove a public GitHub issue.
@@ -145,7 +147,7 @@ To build a tagged release starting with v0.5.3, run `git switch --detach vX.Y.Z`
 
 **Verify the download.** Download the `Pip-win-x64-unsigned` artifact from the successful run for that tag. Extract the outer Actions archive. In the extracted folder, run `Get-FileHash ./Pip-win-x64.zip -Algorithm SHA256` and compare it with the run summary and the enclosed `.sha256` file. The checksum covers the inner ZIP. Compare a published download with its own [release checksum](https://github.com/KuroBlossom/Pip/releases/latest). Signing changes the bytes, and different build environments can also produce different hashes.
 
-**Run the checks.** With Node.js 24 installed, run `./scripts/test.ps1` for synthetic loopback telemetry and Windows pairing tests. Add `-Desktop` on a Windows desktop with an English speech recognizer for UI, speech and companion checks. Test entry points are excluded from the release executable.
+**Run the checks.** With Node.js 24 installed, run `./scripts/test.ps1` for synthetic loopback telemetry, Windows pairing, usage counts and Community tests. Add `-Desktop` on a Windows desktop with an English speech recognizer for UI, speech and companion checks. Test entry points are excluded from the release executable.
 
 ## Code signing policy
 
@@ -156,7 +158,7 @@ Only the unmodified artifacts built by the [public Windows workflow](.github/wor
 A push of a `vX.Y.Z` tag or publication of its GitHub release starts the build. The tag must match the project version. A maintainer may also rerun the build on that tag. The read-only workflow checks the commit, runs tests and uploads an unsigned ZIP and checksum to Actions. Builds on `main` verify the same steps without uploading a candidate. The workflow has no signing credentials and cannot publish a release.
 
 - [KuroBlossom](https://github.com/KuroBlossom) maintains the repository. Changes from contributors without commit access require maintainer review. Before enabling signing, the project will confirm its authors, reviewers and signing approvers and their multi-factor authentication. Each signing request will require manual approval by an authorized team member after checking the tag, source, CI run and artifact.
-- The [privacy policy](SUPPORT.md#how-can-i-control-my-data) covers local data, GitHub update checks and optional public survey submissions. GitHub handles requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- The [privacy policy](SUPPORT.md#how-can-i-control-my-data) covers usage counts, optional check-ins, local data, GitHub update checks and optional public survey submissions. GitHub handles requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - The updater verifies release metadata with a separate public key. A Windows signature does not replace that check.
 
 **Attribution placeholder, pending approval**

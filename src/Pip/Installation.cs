@@ -1,10 +1,6 @@
 using System;
 using System.IO;
-using System.Net;
-using System.Net.Http;
-using System.Net.Http.Json;
 using System.Security.Cryptography;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace Pocket;
@@ -58,32 +54,23 @@ internal sealed record Installation(Guid Value) {
     }
 }
 
-internal sealed partial class CommunityClient {
-    // One explicit request. Never put a persistent ID in default headers, activity or visit requests.
-    internal async Task<string> Register(Installation installation){
-        if(BadConfig)return "Check CommunityServer.txt and restart Pip.";
-        try{
-            var origin=configured??DefaultServer;
-            using var reply=await http.PostAsJsonAsync(new Uri(origin,"v1/activations"),
-                new {id=installation.Id,version=Updates.Current},Json);
-            if(reply.StatusCode==HttpStatusCode.Unauthorized)return "Check the Community access code.";
-            if(reply.StatusCode==HttpStatusCode.NotFound)return "This server needs the Pip ID update.";
-            if(reply.StatusCode==HttpStatusCode.NoContent)return Local?"Registered in the local database.":"Registered with "+Host;
-        }catch(Exception ex)when(ex is HttpRequestException or OperationCanceledException or ObjectDisposedException){}
-        return Local?"Start the local Community server and try again.":"Couldn’t confirm registration. Your ID is unchanged.";
-    }
-}
-
 internal partial class Preferences {
-    internal void SetUpIdentity(Installation? identity,CommunityClient server,Func<Installation?> repair){
+    internal void SetUpIdentity(Installation? identity,Usage? usage,Func<Installation?> repair){
         void RefreshID(){
             IdentityText.Text=identity?.Id??"Pip couldn’t read its local ID.";
             CopyId.IsEnabled=CopySupport.IsEnabled=identity!=null;
-            RegisterId.Content=identity==null?"Repair…":"Register…";
-            RegisterId.IsEnabled=identity==null||!server.BadConfig;
-            RegisterId.ToolTip=identity==null?"Recover an unreadable ID":server.BadConfig?
-                "Check CommunityServer.txt and restart Pip.":"Optional registration with "+server.Host;
+            RepairId.Visibility=identity==null?Visibility.Visible:Visibility.Collapsed;
+            CountUsage.IsEnabled=usage!=null&&identity!=null;
+            CountUsage.IsChecked=usage?.Enabled==true;
+            CountUsage.ToolTip=usage==null?"No usage service configured.":$"Applies immediately. Send only Pip ID and version to {usage.Host} once per active day. No game data.";
+            IdentityState.Text=usage==null?"Counts are offline in this build.":usage.Enabled?"Random ID and version once per active day.":"Usage sharing is off.";
         }
+        CountUsage.Click+=(_,_)=>{
+            if(usage==null)return;
+            bool saved=usage.SetEnabled(CountUsage.IsChecked==true);
+            RefreshID();
+            if(!saved)IdentityState.Text="Couldn’t save. This change lasts until exit.";
+        };
         void Copy(string? text){
             if(text==null)return;
             try{
@@ -95,24 +82,13 @@ internal partial class Preferences {
         }
         CopyId.Click+=(_,_)=>Copy(identity?.Id);
         CopySupport.Click+=(_,_)=>Copy(identity?.SupportText);
-        RegisterId.Click+=async (_,_)=>{
+        RepairId.Click+= (_,_)=>{
             if(identity==null){
                 if(MessageBox.Show(this,"Retry reading Pip’s ID? If the saved ID is damaged or belongs to another PC, Pip will keep a backup and create a new ID. Your memories won’t change.",
                     "Repair Pip ID",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
-                identity=repair();RefreshID();
+                identity=repair();if(identity!=null)usage?.Repaired();RefreshID();
                 IdentityState.Text=identity==null?"Check write access to the PipFace folder.":"Pip ID is ready.";
-                return;
             }
-            string where=server.Local?"the local Community database on this PC":server.Host;
-            string consent="Register this Pip ID and app version with "+where+"?\n\n"+
-                "This saves the ID, version and registration day for support and installation counts. It sends no check-ins, pilot name or game data."+
-                (server.Local?"":" The host can see your network address.")+
-                "\n\nRegistration is optional. Reset Pip won’t remove the database entry.";
-            if(MessageBox.Show(this,consent,"Register Pip ID",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
-            RegisterId.IsEnabled=false;
-            IdentityState.Text="Registering…";
-            try{IdentityState.Text=await server.Register(identity);}
-            finally{RegisterId.IsEnabled=true;}
         };
         RefreshID();
     }

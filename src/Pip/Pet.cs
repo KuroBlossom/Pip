@@ -66,10 +66,12 @@ sealed partial class Pet : Window {
     int originalFlags;
     string status="Pip";
     Installation? installation;
+    readonly Usage? usage;
     public Pet(EventWaitHandle? signal,bool testing=false){
         recall=signal;test=testing;
         p=test?new Profile():Profile.Read();
         installation=test?new Installation(Guid.NewGuid()):Installation.Open(Profile.FileName);
+        usage=test?null:Usage.Open(Profile.FileName);
         community=CommunityClient.Open(test);
         b=new Brain(p);
         art=new Portrait(b);
@@ -96,6 +98,10 @@ sealed partial class Pet : Window {
         };
         Loaded+=(_,_)=>{
             if(!test)tray.Visible=true;
+            if(usage?.NeedsNotice==true&&installation!=null){
+                tray.ShowBalloonTip(8000,"Pip usage counts","Pip shares a random ID and version once per active day. Turn this off in Settings under Memory.",Forms.ToolTipIcon.Info);
+                usage.SetEnabled(true);
+            }
             if(p.X!=int.MinValue && p.Y!=int.MinValue) Place(p.X,p.Y); else Corner(3);
             b.Step(watch.Elapsed.TotalSeconds);
             StartLink();
@@ -108,7 +114,7 @@ sealed partial class Pet : Window {
         b.OnCue=Cue;
         b.OnChange=Schedule;
         Closed+=(_,_)=>{
-            ShutdownCommunity();ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
+            usage?.Dispose();ShutdownCommunity();ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
             StopUpdates();clock.Stop();bubble?.Close();bubble=null;preferences?.Close();StopLink();if(!replacing)Save();
             tray.Visible=false;tray.Dispose();menu.Dispose();font.Dispose();icon.Dispose();
         };
@@ -152,6 +158,7 @@ sealed partial class Pet : Window {
         double now=watch.Elapsed.TotalSeconds;
         if(now-lastMenuPoll>.35){
             lastMenuPoll=now;
+            if(usage!=null)_=usage.Poll(installation,now);
             if(recall?.WaitOne(0)==true)Recall();
             if(dirty&&now>saveDue)Save();
         }

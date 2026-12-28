@@ -92,3 +92,5 @@ access-code.txt
 src/Community/data/
 **/Private upload/
 visits-hourly.csv
+src/Usage/data/
+usage.json

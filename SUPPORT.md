@@ -38,7 +38,7 @@ Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen
 
 ## Accessories
 
-Use **Settings → Appearance → Try on**. Select an item to see a preview and any remaining requirements. Choose an earned accessory and save. Remove it from the same page. Time together includes existing game time plus new visible, awake desktop time. The two clocks never double count. You can earn everything without connecting to the game. The existing bond stages and care cooldowns apply.
+Use **Settings → Appearance → Try on**. Select an item to see a preview and any remaining requirements. Choose an earned accessory and save. Remove it from the same page. Time together includes existing game time plus new visible, awake desktop time. The two clocks never double count. You can earn everything without connecting to the game. Pats have a 60-second cooldown across clicks and voice commands. Look under Memory for the countdown. Snacks earn credit every three minutes.
 
 Pip stores your earned items, selection and extra desktop time with your profile. They stay local, independent of Community. Resetting Pip clears them along with the rest of his memories. Earlier builds may discard these new fields when saving.
 
@@ -66,9 +66,13 @@ Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP 
 
 **Settings → Memory** displays the ID. **Copy for support** puts only the ID and app version on your clipboard. Share it privately. Anyone who sees the same ID in two reports can associate them. Leave it out of public GitHub issues.
 
-**Register** asks before sending the ID and version once to the displayed Community server. The server retains the ID, first registered version and UTC registration day until its operator deletes them. The host can see the connection IP and shared access code. Registration is optional, independent of check-ins, and never starts automatic reporting. The ID is absent from visit records and requests for updates, trading or telemetry. Deleting the local file does not erase a registration. Contact the server operator privately for removal.
+**Share usage counts** is on by default in Settings → Memory. A tray notice appears on first use. The switch takes effect immediately, including if you close settings with Cancel. Its value and the last successful day live in `%LOCALAPPDATA%\PipFace\usage.json`. Reset Pip preserves that choice. Pip works offline and queues no history of missed days.
 
-**Private Community preview.** When enabled, Pip requests a complete board about every 45 seconds. A confirmed visit sends a catalog ID and random retry token. A remote host sees the network address and shared access code. The server clears recent entries after 30 minutes while running and keeps hourly counts. View the [Community setup and privacy notes](src/Community/README.md) before connecting. This preview skips GitHub updates.
+About 30 seconds after opening, Pip automatically sends only the random ID and current version to `https://15bfqxei6q.apps.bot-hosting.cloud` over HTTPS. While running, it reports once per UTC day and retries failures with increasing delays. Bot-Hosting can see connection details including your IP. The [counter](src/Usage/README.md) keeps one record per ID with its first version, first registration day and most recent active day until the operator removes it. It receives no pilot name, hardware identifiers, voice, check-ins or game data. Pip never adds the ID to GitHub, UEX or game requests.
+
+Turning sharing off prevents future reports. Removing the local ID or uninstalling leaves the server record in place. For removal, ask @KuroBlossom for a private contact channel and share the ID there. Never post it in a public issue.
+
+**Private Community preview.** When enabled, Pip requests a complete board about every 45 seconds. A confirmed visit sends a catalog ID and random retry token. A remote host sees the network address and shared access code. The server clears recent entries after 30 minutes while running and keeps hourly counts. View the [Community setup and privacy notes](src/Community/README.md) before connecting. The optional setup helpers are in the full Windows ZIP. The in-app updater replaces only Pip.exe.
 
 This is Pip’s privacy policy. [Update checks](#how-do-i-update) contact GitHub automatically unless you turn them off. The optional [eyewitness survey](#public-eyewitness-survey) opens in your browser. GitHub processes requests under its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

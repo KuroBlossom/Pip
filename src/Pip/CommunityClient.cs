@@ -12,8 +12,7 @@ using PipCommunity;
 
 namespace Pocket;
 
-// Check-ins use only a retry token and catalog ID. Registration has its own
-// request body and explicit action in Installation.cs.
+// Check-ins use only a retry token and catalog ID. Usage.cs has a separate client and host.
 internal sealed partial class CommunityClient : IAsyncDisposable {
     static readonly Uri DefaultServer=new("http://127.0.0.1:38471/");
     static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web){

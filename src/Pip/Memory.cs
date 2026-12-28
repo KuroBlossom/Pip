@@ -68,9 +68,12 @@ sealed partial class Mind {
         int i=cargo?2:0;
         return (Landing*2+Touchdowns[i])/(2+Touchdowns[i]+Touchdowns[i+1]);
     }
+    public const int PatCooldown=60,SnackCooldown=180;
+    public int PatWait(long now)=>LastPet<=0||now-LastPet>=PatCooldown?0:
+        (int)Math.Clamp(PatCooldown-(now-LastPet),1,PatCooldown);
     public bool Care(bool food,long stamp){
         long last=food?LastMeal:LastPet;
-        if(stamp>=last&&last>0&&stamp-last<(food?180:60))return false;
+        if(stamp<=0||last>0&&stamp-last<(food?SnackCooldown:PatCooldown))return false;
         if(food){LastMeal=stamp;Meals=Min(9999999,Meals+1);Energy=Min(1,Energy+.42);}
         else{LastPet=stamp;Pets=Min(9999999,Pets+1);}
         BondBy(food?.029:.017);return true;

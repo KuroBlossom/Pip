@@ -64,7 +64,10 @@ static class UpdateChecks {
         Reject(()=>Profile.Load(broken));Guard(File.ReadAllText(broken)=="{","Corrupt save protection");
         Reject(()=>Profile.Parse("{\"Format\":99}"));
         string secret="telemetry-sample.bin";File.WriteAllBytes(secret,RandomNumberGenerator.GetBytes(42));
-        string before=Hash(exe),save=Hash(path),pair=Hash(secret);
+        string identity=Installation.FileFor(path),usageFile=Path.Combine(Path.GetDirectoryName(path)!,"usage.json");
+        File.WriteAllBytes(identity,RandomNumberGenerator.GetBytes(42));
+        File.WriteAllText(usageFile,"{\"Enabled\":false}");
+        string before=Hash(exe),save=Hash(path),pair=Hash(secret),idHash=Hash(identity),settingsHash=Hash(usageFile);
         using(var tampered=new MemoryStream(File.ReadAllBytes(file))){
             tampered.WriteByte(0);
             Reject(()=>Updates.Install(tampered,release,exe,old,Updates.Key,CancellationToken.None));
@@ -77,6 +80,7 @@ static class UpdateChecks {
         Guard(Hash(exe)==before&&!Directory.EnumerateFiles(".","*.partial").Any(),"Locked update protection");
         Updates.Install(zip,release,exe,old,Updates.Key,CancellationToken.None);
         Guard(Hash(exe+".previous")==before&&Hash(exe)!=before&&Hash(path)==save&&Hash(secret)==pair,"Real swap + privacy");
+        Guard(Hash(identity)==idHash&&Hash(usageFile)==settingsHash,"Preserve installation and usage choice");
         File.WriteAllText("passed.txt","Valid signature, tamper rejection, version checks, skip, canceled and locked installs, actual running EXE replacement, rollback copy and save preservation passed.");
     }
     public static async Task VerifyLive(string output){

@@ -62,6 +62,12 @@ sealed class Brain {
         OnChange?.Invoke();
     }
     public void Act(Event e){
+        // Mouse and voice both enter here. A repeated pat must not interrupt an
+        // alert, queue dialogue, refresh a memory or change the mood.
+        if(e==Event.Pat){
+            CareLanded=M.Care(false,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            if(!CareLanded)return;
+        }
         WasAnnoyed=M.Annoyed;
         LastContact=Now;
         bool flight=(int)e<reward.Length;
@@ -83,7 +89,7 @@ sealed class Brain {
             if(e==Event.Lost||e==Event.Down)M.Nerve*=.77;
             if(e==Event.Missile||e==Event.Shields)M.Nerve*=.97;
         }else if(e==Event.Pat||e==Event.Snack){
-            CareLanded=M.Care(e==Event.Snack,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            if(e==Event.Snack)CareLanded=M.Care(true,DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             if(CareLanded)M.Settle(e==Event.Snack);
             if(CareLanded&&Comforted)M.Nerve+=.035*(1-M.Nerve);
             affect=Unit(affect+.5+M.Trust*.35);

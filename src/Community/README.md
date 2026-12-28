@@ -2,7 +2,7 @@
 
 ## Try it on one PC
 
-1. Quit any running Pip from the tray. This preview shares the existing Pip profile and pairing. It skips public updates.
+1. Quit any running Pip from the tray. This preview shares the existing Pip profile and pairing. Setup helpers ship in the full Windows ZIP.
 2. Extract the Windows bundle to a writable folder. The local server and the optional setup helper need [Node.js 24](https://nodejs.org/). There are no npm dependencies.
 3. Double-click **Start Community.cmd**, then choose **Turn on Community**. A small server runs on this PC at 127.0.0.1 port 38471. Keep its minimized console open. Close that console to stop the server. Other pilots cannot see these visits.
 4. Type a name, select the suggestion, then click **Check in**. Pip also accepts voice commands with the microphone enabled. No game connection is needed to check in or browse totals. If the panel is closed, right-click Pip and choose **Community**.
@@ -12,10 +12,10 @@
 Use a separate [Application running Node.js 24](https://bot-hosting.net/docs/deployments/types-and-runtimes). Leave any existing bot's files, entry point and port alone. Check the plan's costs, uptime and storage terms before creating it. Do not enable a public file browser or use a static site.
 
 1. In your application open [Domains](https://bot-hosting.net/docs/guides/link-a-domain) and click **Activate domains**. Copy the canonical HTTPS address ending in .apps.bot-hosting.cloud. Check that it belongs to your deployment.
-2. In the Windows preview folder, with Pip closed, double-click **Set up Bot-Hosting.cmd** and paste that address. The helper runs locally. It creates **CommunityServer.txt** next to Pip.exe and a **Private upload** folder. The new private code is stored in both locations. Keep these files out of Git, screenshots and shared ZIPs.
+2. In the Windows ZIP folder, with Pip closed, double-click **Set up Bot-Hosting.cmd** and paste that address. The helper runs locally. It creates **CommunityServer.txt** next to Pip.exe and a **Private upload** folder. The new private code is stored in both locations. Keep these files out of Git, screenshots and shared ZIPs.
 3. Upload **the three files inside Private upload** to the deployment root. Check that index.js, places.txt and access-code.txt are side by side. Use index.js as the startup file. Start the app. It uses the assigned SERVER_PORT and listens on 0.0.0.0. You should see a listening message. A node:sqlite experimental warning on Node 24 is expected.
 4. Open Pip.exe and choose **Community** from the tray. Check the server address before turning it on. Once you have configured a server, Start Community.cmd also opens this panel without starting a local server. Refresh to verify it connects. The shared database starts empty. Local trial visits stay on your PC.
-5. To invite a trusted tester, give them the clean preview ZIP and send CommunityServer.txt privately. They place it next to Pip.exe before launching. All holders can read counts and submit visits. There are no individual accounts. To withdraw access, change the shared code on the host and in the clients, then restart both. A shared code and basic request limits are for private testing only.
+5. To invite a trusted tester, give them the clean Windows ZIP and send CommunityServer.txt privately. They place it next to Pip.exe before launching. All holders can read counts and submit visits. There are no individual accounts. To withdraw access, change the shared code on the host and in the clients, then restart both. A shared code and basic request limits are for private testing only.
 
 **Manual setup with the server ZIP**. Extract index.js and places.txt directly into the Node app root. Generate a random 64-character hex code with a password manager. Put the code on a single line in access-code.txt there or set PIP_ACCESS_CODE on the host. The environment variable takes priority. On the PC, create CommunityServer.txt beside Pip.exe. Its first line is the HTTPS origin only, its second line is the same private code. Use this for a custom HTTPS domain too. No URL paths, queries, redirects or plain HTTP hosts.
 
@@ -40,19 +40,9 @@ The server removes visits from recent answers at 30 minutes. It clears expired p
 
 ## Pip ID
 
-Pip creates a random UUID on first launch even when offline. Copy ID and Copy for support are in Settings → Memory. The second option includes the current version. Neither contacts the server. Activation is measured at first confirmed registration, which can be later than the download or first launch.
+Pip sends usage reports to the [separate usage service](../Usage/README.md). Changing CommunityServer.txt does not redirect them. A visit never carries a Pip ID. Turn usage reporting off in Settings → Memory.
 
-Registration is a one-time action with its own confirmation. For a local test, start the included Community server, then select Register in Memory. To use a private deployment, first configure the HTTPS origin and shared code as above and restart Pip. Registration works independently of the Community switch. No background requests carry the ID.
-
-The server adds the pip_installations table and activation_report view on startup without clearing existing history. Back up data before upgrading. For an existing private server, update index.js and places.txt together, preserve the data directory and existing access code, then restart. POST /v1/activations accepts just a random UUIDv4 and a Pip version. First registration wins. It records the UTC registration date, not a history of launches. There is no HTTP lookup or list of IDs. The ID is never attached to a visit.
-
-Use these commands in the server folder with access to the private database.
-
-- `node index.js --activations` shows registered IDs counted by day and first version. This count excludes unregistered copies. It does not measure active users or downloads.
-- `node index.js --lookup <pip-id>` shows the first registered version and day for a support case. Replace the placeholder with the full lowercase ID. Keep IDs out of shared consoles, chat logs and public issues.
-- For a removal request, handle it privately. The operator can remove that ID's entry from pip_installations using a database editor. Local reset, uninstall and turning off Community do not erase it. Consider backup retention separately.
-
-Use IDs only to correlate reports. A copied ID proves no ownership and must never grant account access, items or privileges.
+For older private previews, this server still accepts explicit registrations. The `--activations` and `--lookup` commands read only this server’s legacy records. The current Pip client never sends its automatic counts here.
 
 ## Keep the data
 

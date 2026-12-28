@@ -13,6 +13,13 @@ static class MemoryChecks {
         brain.Act(Event.Pat);var trust=m.Trust;
         for(int i=0;i<100;i++)brain.Act(Event.Pat);
         Assert(m.Trust==trust&&m.Pets==1,"care rate");
+        long pat=m.LastPet;int cues=0;brain.OnCue=_=>cues++;
+        brain.Expression=Face.Alarm;brain.Act(Event.Pat);
+        Assert(!brain.CareLanded&&brain.Expression==Face.Alarm&&cues==0&&m.LastPet==pat,"blocked pat leaves alerts alone");
+        brain.OnCue=null;
+        var restored=Profile.Parse(JsonSerializer.Serialize(brain.P)).Current;
+        Assert(!restored.Care(false,pat-1)&&!restored.Care(false,pat+59)&&restored.PatWait(pat+59)==1,"pat cooldown after restart");
+        Assert(restored.PatWait(pat+60)==0&&restored.Care(false,pat+60)&&restored.Pets==2,"pat ready at 60 seconds");
         brain.Act(Event.Snack);Assert(m.Trust>trust&&m.Meals==1,"feeding");
         Assert(Dialogue.Line(Event.Snack,brain,0).Contains("pat"),"remembers petting");
         brain.Step(4);Assert(brain.Expression==Face.Shy,"after snack");
@@ -30,6 +37,7 @@ static class MemoryChecks {
         tracker.Read(s);Assert(tracker.View?.AfterJump==null,"missing ETA");
         brain.Memory.Observe(null,tracker.View,null,4);
         Assert(brain.Memory.Cargo&&brain.Memory.Activity==Activity.Cargo,"hauling");
+        m.LastPet-=Mind.PatCooldown;
         brain.Act(Event.Bump);brain.Act(Event.Pat);
         Assert(brain.Comforted&&Dialogue.Line(Event.Pat,brain,0).Contains("needed"),"comfort");
         for(int i=0;i<22;i++)brain.Act(Event.Hit);

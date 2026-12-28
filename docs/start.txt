@@ -10,7 +10,7 @@ Pip draws an animated face and optional text over your desktop. He reacts to loc
 
 Timing, flight and damage callouts depend on the signals the game supplies. A missing, suppressed or delayed alert is possible. Check the game’s HUD to confirm. The reader targets the Star Citizen Alpha 5.0.0 v1 telemetry interface.
 
-This unsigned private preview includes the .NET 10 Windows desktop runtime. It shares your usual Pip profile and pairing. Automatic updates are disabled in this build.
+The Windows ZIP includes the .NET 10 desktop runtime. Open Settings → Check for updates for a manual check or to disable startup checks. Updates keep your existing Pip profile and pairing.
 
 Pip ID
 ------
@@ -19,21 +19,21 @@ Open Pip.exe. The first launch creates one random ID for this Windows account on
 
 Settings → Memory shows your ID. Copy for support copies only your ID and current version. Share it privately if needed. Anyone with the same ID can link reports, so leave it out of public issues.
 
-Register is optional. It asks before sending just your ID and app version to the selected Community server. The server records the ID, first registered version and UTC registration day. A remote host sees your network address. Community check-ins are separate. To remove a registration, contact your server operator privately. If the ID is unreadable, Repair will retry and ask before replacing a damaged ID.
+Share usage counts is on by default. Switch it off immediately in Settings → Memory. About 30 seconds after launch, Pip sends the random ID and version to Pip’s usage service on Bot-Hosting over HTTPS. He reports once per active UTC day and retries failed requests. The host sees your network address. The database keeps the ID, first version, first day and latest active day. It gets no game data, name, audio or check-ins. Reset Pip preserves your choice. For removal, contact the maintainer privately. See https://github.com/KuroBlossom/Pip/blob/main/SUPPORT.md
 
 Accessories
 -----------
 
 Quit any running Pip from the tray, extract this folder and open Pip.exe. Right-click Pip, open Settings and go to Appearance → Try on. Select any piece to preview it, including locked items. Choose one you own, then Save settings. Remove accessory brings back the original face. Cancel leaves Pip as he was.
 
-Your past flight time, trust, pats and snacks count. Pip now also counts awake time when he’s visible on the desktop. Time away from the app does not count. The first cap takes ten minutes together. Each locked item shows what it still needs. Petting and feeding help Pip open up. Repeated pats within a minute or snacks within three minutes count once.
+Your past flight time, trust, pats and snacks count. Pip now also counts awake time when he’s visible on the desktop. Time away from the app does not count. The first cap takes ten minutes together. Each locked item shows what it still needs. Petting and feeding help Pip open up. Pats have a 60-second cooldown. Check Memory for the countdown. Snacks count every three minutes.
 
 Unlocks stay in your local Pip save, even when he is in a bad mood. Reset Pip will clear them. Older versions can discard new save fields when they write the profile. No account, server, microphone, game connection or separate install is needed for accessories.
 
 Optional Community preview
 --------------------------
 
-Quit any running Pip from the tray. Extract the whole folder. On a PC with Node.js 24, run Start Community.cmd to open a local board. Right-click Pip and choose Community to reopen the panel. Turn on Community, type a place, select a suggestion and choose Check in. No game connection is required.
+The optional setup tools are in the full Windows ZIP. Quit any running Pip from the tray. Extract the whole folder. On a PC with Node.js 24, run Start Community.cmd to open a local board. Right-click Pip and choose Community to reopen the panel. Turn on Community, type a place, select a suggestion and choose Check in. No game connection is required.
 
 Voice examples include “Pip, check in at Grim HEX”, “Pip, what's the busiest station right now?” and “Pip, what's the busiest city today?” Confirm the name or say cancel. Only places you specifically choose count. Recent check-ins expire in 30 minutes. Hourly totals remain. Check-ins cannot tell you how many people are currently there.
 

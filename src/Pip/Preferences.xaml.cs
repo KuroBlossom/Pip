@@ -86,7 +86,9 @@ internal partial class Preferences : Window {
         Together.Text=$"{min/60}h {min%60:00}m";
         Jumps.Text=pilot.Jumps.ToString("N0");
         Steps.Text=pilot.Steps.ToString("N0");
+        int remaining=pilot.PatWait(DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         Pets.Text=pilot.Pets.ToString("N0");
+        NextPat.Text=remaining==0?"":"Next pat in "+remaining+"s";
         Snacks.Text=pilot.Meals.ToString("N0");
         Usual.Text=pilot.Usual() switch{
             Activity.Cargo=>"Hauling",Activity.Mining=>"Mining",Activity.Flight=>"Flying",
@@ -253,7 +255,7 @@ sealed partial class Pet{
     void ShowPreferences(){
         if(preferences!=null){preferences.Activate();return;}
         var win=preferences=new Preferences(p,b,()=>mission);
-        win.SetUpIdentity(installation,community,()=>test?installation:installation=Installation.Open(Profile.FileName,true));
+        win.SetUpIdentity(installation,usage,()=>test?installation:installation=Installation.Open(Profile.FileName,true));
         if(!test)win.Speaker=talkback;
         string previousName=b.M.PilotName;
         win.ListenerText=()=>listener?.State??"";

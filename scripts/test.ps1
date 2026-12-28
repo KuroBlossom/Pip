@@ -13,6 +13,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Synthetic telemetry checks failed.' }
     node ./tests/test-auto.cjs
     if ($LASTEXITCODE -ne 0) { throw 'Pairing checks failed.' }
+    node ./tests/test-usage.cjs
+    if ($LASTEXITCODE -ne 0) { throw 'Usage checks failed.' }
     if ($Desktop) { node ./tests/test-community.cjs --desktop }
     else { node ./tests/test-community.cjs }
     if ($LASTEXITCODE -ne 0) { throw 'Community checks failed.' }

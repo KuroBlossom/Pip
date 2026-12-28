@@ -90,8 +90,28 @@ sealed partial class Pet {
         var uri=new Uri("http://127.0.0.1:"+port+"/");
         await community.DisposeAsync();community=new CommunityClient(uri);
         var identity=InstallationChecks.Run(dir);
-        Check((await community.Register(identity)).Contains("local database"),"First registration");
-        Check((await community.Register(identity)).Contains("local database"),"Repeat registration");
+        var counterUri=new Uri("http://127.0.0.1:"+int.Parse(Environment.GetEnvironmentVariable("PIP_TEST_USAGE_PORT")!)+"/");
+        string scratch=Path.Combine(dir,Guid.NewGuid().ToString("N"),"profile.json");
+        var today=new DateTime(2026,12,28,23,59,0,DateTimeKind.Utc);
+        using(var first=new Usage(scratch,counterUri)){
+            Check(first.NeedsNotice&&first.SetEnabled(true),"First launch notice");
+            await first.Poll(identity,1,today);
+            await Task.WhenAll(first.Poll(identity,30,today),first.Poll(identity,31,today));
+            await first.Poll(identity,89,today);
+            Check(!File.ReadAllText(Path.Combine(Path.GetDirectoryName(scratch)!,"usage.json")).Contains("2026-12-28"),"Offline retry delay");
+            await first.Poll(identity,90,today);
+            Check(File.ReadAllText(Path.Combine(Path.GetDirectoryName(scratch)!,"usage.json")).Contains("2026-12-28"),"First activation");
+        }
+        using(var again=new Usage(scratch,counterUri)){
+            Check(!again.NeedsNotice&&again.Enabled,"Notice once");
+            await again.Poll(identity,31,today);
+            await again.Poll(identity,100,today.AddDays(1));
+            Check(again.SetEnabled(false),"Disable reporting");
+        }
+        using(var off=new Usage(scratch,counterUri)){
+            Check(!off.Enabled,"Respect saved opt out");
+            await off.Poll(identity,50,today.AddDays(2));
+        }
         Check(!community.Enabled&&community.Board==null,"Registration must not enable or populate visits");
         Check(!community.Enabled&&!await community.Sync(post.Place),"Off by default");
         ShowCommunity();
