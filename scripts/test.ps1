@@ -13,6 +13,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Synthetic telemetry checks failed.' }
     node ./tests/test-auto.cjs
     if ($LASTEXITCODE -ne 0) { throw 'Pairing checks failed.' }
+    if ($Desktop) { node ./tests/test-community.cjs --desktop }
+    else { node ./tests/test-community.cjs }
+    if ($LASTEXITCODE -ne 0) { throw 'Community checks failed.' }
     if ($Desktop) {
         New-Item -ItemType Directory -Force -Path artifacts/hud-review | Out-Null
         Set-Location artifacts/testing

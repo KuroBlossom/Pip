@@ -48,6 +48,8 @@ sealed partial class Pet {
     }
     void HearTrade(string text,bool bare,TradeHearing hearing){
         if(!p.VoiceCommands||listener==null||replacing||talkback.IgnoreEcho||marketClosed)return;
+        if(bare&&visits.Pending){HearCommunity(text,true,hearing);return;}
+        if(!bare)visits.Clear();
         if(bare&&b.Now>=followUntil){
             // A complete trading question can also be addressed directly to an active desk.
             if(desk?.IsActive!=true||!TradeText.Key(text).Has("sell|buyer|whos buying|offload"))return;

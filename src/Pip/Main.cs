@@ -7,6 +7,17 @@ static class Program {
     [STAThread]
     public static int Main(string[] args){
 #if TESTING
+        if(args.Length==3&&args[0]=="--community-check"){
+            var runner=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
+            var pilot=new Pet(null,true);runner.MainWindow=pilot;
+            pilot.Loaded+=async (_,_)=>{
+                var result=Path.Combine(args[1],"result.txt");
+                try{await pilot.CheckCommunity(args[1],int.Parse(args[2]));File.WriteAllText(result,"Passed");}
+                catch(Exception ex){File.WriteAllText(result,ex.ToString());Environment.ExitCode=1;}
+                finally{pilot.Close();}
+            };
+            runner.Run(pilot);return Environment.ExitCode;
+        }
         if(args.Length==2&&args[0]=="--trade-desk-check"){
             var runner=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
             var pilot=new Pet(null,true);runner.MainWindow=pilot;
@@ -109,6 +120,10 @@ static class Program {
         try{
             var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
             var pet=new Pet(signal,test);app.MainWindow=pet;
+            if(!test&&args.Length==1&&args[0]=="--community"){
+                void OpenCommunity(object? sender,EventArgs e){pet.ContentRendered-=OpenCommunity;pet.ShowCommunity();}
+                pet.ContentRendered+=OpenCommunity;
+            }
             if(!test&&args.Length==1&&args[0]=="--trade"){
                 void OpenDesk(object? sender,EventArgs e){pet.ContentRendered-=OpenDesk;pet.ShowTrade();}
                 pet.ContentRendered+=OpenDesk;

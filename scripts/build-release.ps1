@@ -28,7 +28,7 @@ try {
 
     $exe = Get-Item -LiteralPath (Join-Path $publish 'Pip.exe')
     $info = $exe.VersionInfo
-    if ($info.ProductName -cne 'Pip' -or $info.ProductVersion -cne $expectedVersion -or
+    if ($info.ProductName -cne 'Pip' -or $info.ProductVersion -cne "$expectedVersion-community-local" -or
         $info.FileVersion -cne "$expectedVersion.0" -or $exe.Length -gt 192MB) {
         throw 'Unexpected executable metadata or size.'
     }
@@ -58,6 +58,12 @@ try {
     [IO.File]::WriteAllText($guidePath, $guide)
     $files = [ordered]@{
         'Pip.exe' = $exe.FullName
+        'Start Community.cmd' = 'src/Community/Start Community.cmd'
+        'Set up Bot-Hosting.cmd' = 'src/Community/Set up Bot-Hosting.cmd'
+        'CommunityServer/index.js' = 'src/Community/index.js'
+        'CommunityServer/configure.cjs' = 'src/Community/configure.cjs'
+        'CommunityServer/places.txt' = 'src/Community/places.txt'
+        'CommunityServer/README.md' = 'src/Community/README.md'
         'Read me first.txt' = $guidePath
         'LICENSE' = 'LICENSE'
         'Notices/StarCitizenSDK/LICENSE' = 'third-party/StarCitizenSDK/LICENSE'
@@ -97,6 +103,8 @@ try {
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
     $output = Join-Path $destination 'Pip-win-x64.zip'
     Copy-Item -LiteralPath $candidate -Destination $output -Force
+    $serverZip = Join-Path $destination 'Pip-Community-BotHosting.zip'
+    Compress-Archive -LiteralPath @('src/Community/index.js','src/Community/places.txt','src/Community/README.md','LICENSE') -DestinationPath $serverZip -Force
     "$hash  Pip-win-x64.zip" | Set-Content -LiteralPath "$output.sha256" -Encoding ascii
     Write-Host "Pip $expectedVersion Windows x64 (unsigned) SHA-256 $hash"
 } finally {

@@ -1,0 +1,130 @@
+s1|ARC-L1 Wide Forest Station|Stanton|ArcCorp|
+s2|ARC-L2 Lively Pathway Station|Stanton|ArcCorp|
+s3|ARC-L3 Modern Express Station|Stanton|ArcCorp|
+s4|ARC-L4 Faint Glen Station|Stanton|ArcCorp|
+s5|ARC-L5 Yellow Core Station|Stanton|ArcCorp|
+s6|Baijini Point|Stanton|ArcCorp|
+s31|Checkmate Station|Pyro|Monox|
+s7|CRU-L1 Ambitious Dream Station|Stanton|Crusader|
+s8|CRU-L4 Shallow Fields Station|Stanton|Crusader|
+s9|CRU-L5 Beautiful Glen Station|Stanton|Crusader|
+s42|Dudley & Daughters|Pyro|Terminus|
+s41|Endgame|Pyro|Pyro IV|
+s10|Everus Harbor|Stanton|Hurston|
+s46|Gaslight|Pyro|Pyro V|
+s11|Grim HEX|Stanton|Crusader|Yela
+s12|HUR-L1 Green Glade Station|Stanton|Hurston|
+s13|HUR-L2 Faithful Dream Station|Stanton|Hurston|
+s14|HUR-L3 Thundering Express Station|Stanton|Hurston|
+s15|HUR-L4 Melodic Fields Station|Stanton|Hurston|
+s16|HUR-L5 High Course Station|Stanton|Hurston|
+s43|Megumi Refueling|Pyro|Terminus|
+s17|MIC-L1 Shallow Frontier Station|Stanton|MicroTech|
+s18|MIC-L2 Long Forest Station|Stanton|MicroTech|
+s19|MIC-L3 Endless Odyssey Station|Stanton|MicroTech|
+s20|MIC-L4 Red Crossroads Station|Stanton|MicroTech|
+s21|MIC-L5 Modern Icarus Station|Stanton|MicroTech|
+s55|Nyx Gateway (Pyro)|Pyro||
+s25|Nyx Gateway (Stanton)|Stanton||
+s32|Orbituary|Pyro|Bloom|
+s34|Patch City|Pyro|Bloom|
+s59|People's Service Station Alpha|Nyx||
+s58|People's Service Station Delta|Nyx||
+s61|People's Service Station Lambda|Nyx||
+s60|People's Service Station Theta|Nyx||
+s23|Port Tressler|Stanton|MicroTech|
+s57|Pyro Gateway (Nyx)|Nyx||
+s24|Pyro Gateway (Stanton)|Stanton||
+s39|Rat's Nest|Pyro|Pyro V|
+s38|Rod's Fuel 'N Supplies|Pyro|Pyro V|
+s45|Ruin Station|Pyro|Terminus|
+s27|Seraphim Station|Stanton|Crusader|
+s56|Stanton Gateway (Nyx)|Nyx||
+s50|Stanton Gateway (Pyro)|Pyro||
+s33|Starlight Service Station|Pyro|Bloom|
+s26|Terra Gateway (Stanton)|Stanton||
+s52|Wikelo Emporium Dasi Station|Stanton||
+s51|Wikelo Emporium Kinga Station|Stanton||
+s53|Wikelo Emporium Selo Station|Stanton||
+c1|Area 18|Stanton|ArcCorp|
+c2|Levski|Nyx||
+c3|Lorville|Stanton|Hurston|
+c4|New Babbage|Stanton|MicroTech|
+c5|Orison|Stanton|Crusader|
+o1|ArcCorp Mining Area 045|Stanton|ArcCorp|Wala
+o2|ArcCorp Mining Area 048|Stanton|ArcCorp|Wala
+o3|ArcCorp Mining Area 056|Stanton|ArcCorp|Wala
+o4|ArcCorp Mining Area 061|Stanton|ArcCorp|Wala
+o5|ArcCorp Mining Area 141|Stanton|Crusader|Daymar
+o6|ArcCorp Mining Area 157|Stanton|Crusader|Yela
+o90|Arid Reach|Pyro|Monox|
+o98|Ashland|Pyro|Pyro V|Ignis
+o60|Astor's Clearing|Stanton|MicroTech|
+o104|Blackrock Exchange|Pyro|Terminus|
+o9|Brio's Breaker Yard|Stanton|Crusader|Daymar
+o73|Bueno Ravine|Pyro|Bloom|
+o105|Bullock's Reach|Pyro|Terminus|
+o106|Canard View|Pyro|Terminus|
+o93|Carver's Ridge|Pyro|Bloom|
+o99|Chawla's Beach|Pyro|Pyro V|
+o11|Deakins Research|Stanton|Crusader|Yela
+o12|Devlin Scrap & Salvage|Stanton|MicroTech|Euterpe
+o62|Dunboro|Stanton|MicroTech|
+o100|Fallow Field|Pyro|Pyro IV|
+o94|Frigid Knot|Pyro|Bloom|
+o83|Frostbite|Stanton|MicroTech|
+o101|Goner's Deal|Pyro|Pyro IV|
+o14|HDMS-Anderson|Stanton|Hurston|Aberdeen
+o15|HDMS-Bezdek|Stanton|Hurston|Arial
+o16|HDMS-Edmond|Stanton|Hurston|
+o17|HDMS-Hadley|Stanton|Hurston|
+o18|HDMS-Hahn|Stanton|Hurston|Magda
+o19|HDMS-Lathan|Stanton|Hurston|Arial
+o20|HDMS-Norgaard|Stanton|Hurston|Aberdeen
+o21|HDMS-Oparei|Stanton|Hurston|
+o22|HDMS-Perlman|Stanton|Hurston|Magda
+o23|HDMS-Pinewood|Stanton|Hurston|
+o24|HDMS-Ryder|Stanton|Hurston|Ita
+o25|HDMS-Stanhope|Stanton|Hurston|
+o26|HDMS-Thedus|Stanton|Hurston|
+o27|HDMS-Woodruff|Stanton|Hurston|Ita
+o28|Hickes Research|Stanton|Crusader|Cellin
+o69|Jackson's Swap|Pyro|Monox|
+o103|Kabir's Post|Pyro|Pyro V|Ignis
+o107|Kinder Plots|Pyro|Terminus|
+o108|Last Landings|Pyro|Terminus|
+o95|Narena's Rest|Pyro|Bloom|
+o92|Ostler's Claim|Pyro|Monox|
+o66|Picker's Field|Stanton|Hurston|
+o112|Prophet's Peak|Pyro|Pyro V|Adir
+o65|Rappel|Stanton|Hurston|
+o39|Rayari Anvik Research Outpost|Stanton|MicroTech|Calliope
+o40|Rayari Cantwell Research Outpost|Stanton|MicroTech|Clio
+o41|Rayari Deltana Research Outpost|Stanton|MicroTech|
+o42|Rayari Kaltag Research Outpost|Stanton|MicroTech|Calliope
+o43|Rayari McGrath Research Outpost|Stanton|MicroTech|Clio
+o44|Reclamation & Disposal Orinth|Stanton|Hurston|
+o109|Rough Landing|Pyro|Terminus|
+o68|Rustville|Pyro|Pyro I|
+o102|Sacren's Plot|Pyro|Pyro IV|
+o45|Samson & Son's Salvage Center|Stanton|ArcCorp|Wala
+o110|Scarper's Turn|Pyro|Terminus|
+o113|Seer's Canyon|Pyro|Pyro V|Vatra
+o75|Shepherd's Rest|Pyro|Bloom|
+o46|Shubin Mining Facility SAL-2|Stanton|ArcCorp|Lyria
+o47|Shubin Mining Facility SAL-5|Stanton|ArcCorp|Lyria
+o48|Shubin Mining Facility SCD-1|Stanton|Crusader|Daymar
+o49|Shubin Mining Facility SM0-10|Stanton|MicroTech|
+o50|Shubin Mining Facility SM0-13|Stanton|MicroTech|
+o51|Shubin Mining Facility SM0-18|Stanton|MicroTech|
+o52|Shubin Mining Facility SM0-22|Stanton|MicroTech|
+o53|Shubin Mining Facility SMCa-6|Stanton|MicroTech|Calliope
+o54|Shubin Mining Facility SMCa-8|Stanton|MicroTech|Calliope
+o89|Stag's Rut|Pyro|Pyro I|
+o71|Sunset Mesa|Pyro|Monox|
+o55|Terra Mills HydroFarm|Stanton|Crusader|Cellin
+o76|The Golden Riviera|Pyro|Bloom|
+o77|The Yard|Pyro|Bloom|
+o96|Windfall|Pyro|Bloom|
+o72|Yang's Place|Pyro|Monox|
+o78|Zephyr|Stanton|Hurston|

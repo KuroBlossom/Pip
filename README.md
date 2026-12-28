@@ -1,3 +1,5 @@
+> **Private Community preview** · [Setup, voice commands and privacy](src/Community/README.md). This local build adds opt-in check-ins, a recent board and historical counts. It skips GitHub updates. The public release details below describe the stable version. Build on Windows with the pinned .NET SDK and Node.js 24. Run `./scripts/test.ps1 -Desktop` then `./scripts/build-release.ps1 -Version 0.6.3`.
+
 <p align="center">
   <a href="assets/pip.png"><img src="assets/banner.png" width="100%" alt="Pip. A little company for long flights."></a>
 </p>

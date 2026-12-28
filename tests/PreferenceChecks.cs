@@ -83,9 +83,9 @@ sealed partial class Pet {
         if(menu.Items.Cast<System.Windows.Forms.ToolStripItem>().Any(i=>i.Text is "Play" or "Pilot" or "Take a nap" or "How are you?"))throw new Exception("Simulation visible");
         Populate();
         var labels=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Select(x=>x.Text).Skip(1);
-        if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
+        if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Community…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
         var link=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Single(m=>m.Text=="Star Citizen");
-        if(link.DropDownItems.Count==0||ui.UpdatesButton.Visibility!=Visibility.Visible||ui.VersionText.Text!="Pip "+Updates.Current)throw new Exception("Settings shortcuts");
+        if(link.DropDownItems.Count==0||ui.UpdatesButton.Visibility!=(Updates.LocalBuild?Visibility.Collapsed:Visibility.Visible)||ui.VersionText.Text!="Pip "+Updates.Current)throw new Exception("Settings shortcuts");
         VoiceSettings();if(!ui.VoicePage.IsVisible)throw new Exception("Audio tab shortcut");
         ui.RunReview();
         if(p.Current.PilotName!="Nova"||message!=null)throw new Exception("Save name in quiet mode");

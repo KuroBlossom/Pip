@@ -10,16 +10,18 @@ Pip draws an animated face and optional text over your desktop. He reacts to loc
 
 Timing, flight and damage callouts depend on the signals the game supplies. A missing, suppressed or delayed alert is possible. Check the game’s HUD to confirm. The reader targets the Star Citizen Alpha 5.0.0 v1 telemetry interface.
 
-This portable build includes the .NET 10 Windows desktop runtime. Extract the folder and run Pip.exe as a normal user on 64-bit Windows. There is no installer. The executable has no Windows publisher certificate. Get the ZIP only from https://github.com/KuroBlossom/Pip/releases/latest and compare its SHA-256 with the release page.
+This unsigned private preview includes the .NET 10 Windows desktop runtime. It shares your usual Pip profile and pairing. Automatic updates are disabled in this build.
 
-Updates
--------
+Community preview
+-----------------
 
-Pip checks the latest stable GitHub release at startup. GitHub receives your network request and Pip version, never your telemetry, profile or pairing. Right-click Pip or the tray icon and select Settings → Check for updates in the footer to check manually or switch off startup checks.
+Quit any running Pip from the tray. Extract the whole folder. On a PC with Node.js 24, run Start Community.cmd to open a local board. Right-click Pip and choose Community to reopen the panel. Turn on Community, type a place, select a suggestion and choose Check in. No game connection is required.
 
-Choose Install to download the verified ZIP and replace only Pip.exe. Keep flying until you want to quit and reopen Pip. The previous executable stays next to Pip.exe as a .previous file. Skip this version silences just that release. Remind me later waits for the next launch. A manual check also shows skipped versions. Avoid running Pip from inside the ZIP or from a folder requiring administrator privileges.
+Voice examples include “Pip, check in at Grim HEX”, “Pip, what's the busiest station right now?” and “Pip, what's the busiest city today?” Confirm the name or say cancel. Only places you specifically choose count. Recent check-ins expire in 30 minutes. Hourly totals remain. Check-ins cannot tell you how many people are currently there.
 
-Pip checks a public-key signature and SHA-256 before replacing the executable. These signatures are separate from Windows publisher signing. If the update fails, quit Pip and extract a fresh download to a writable folder. Do not reset Pip. The settings and game pairing are stored separately under your Windows account.
+Turn off Community to stop polling. A confirmed visit shares a catalog ID and a random retry code. With a remote server, the host sees the shared access code and network address. All clients receive the same board. No microphone content, pilot name or game telemetry is sent. Local location readings can help answer nearby questions on your PC. The private database and connection file are separate from Pip's profile and survive Reset Pip.
+
+For shared setup, open CommunityServer/README.md. Keep CommunityServer.txt, the Private upload folder and the server database private. Do not publish them.
 
 Meet Pip’s voice
 -----------------

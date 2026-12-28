@@ -17,8 +17,8 @@
   <Nullable>enable</Nullable>
   <AssemblyName>Pip</AssemblyName>
   <Product>Pip</Product>
-  <Version>0.6.2</Version>
-  <InformationalVersion>$(Version)</InformationalVersion>
+  <Version>0.6.3</Version>
+  <InformationalVersion>$(Version)-community-local</InformationalVersion>
   <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   <Deterministic>true</Deterministic>
@@ -28,6 +28,8 @@
   <UseSharedCompilation>false</UseSharedCompilation>
  </PropertyGroup>
  <ItemGroup>
+  <Compile Include="../Community/*.cs" />
+  <EmbeddedResource Include="../Community/places.txt" LogicalName="Community.Places" />
   <PackageReference Include="System.Speech" Version="10.0.16" />
   <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
   <EmbeddedResource Include="../../third-party/Kitten/kitten_tts_2_nano_en.onnx" LogicalName="Talk.Model" />

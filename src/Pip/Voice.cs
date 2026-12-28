@@ -62,6 +62,7 @@ sealed class VoiceListener:IDisposable {
     readonly Dispatcher ui;
     readonly Action<VoiceAction> dispatch;
     public Action<string,bool,TradeHearing>? TradeReceived {get;init;}
+    public Action<string,bool,TradeHearing>? CommunityReceived {get;init;}
     readonly CancellationTokenSource stop=new();
     readonly Task run;
     public string State {get;private set;}="Opening the Windows speech engine…";
@@ -103,22 +104,31 @@ sealed class VoiceListener:IDisposable {
                 engine.LoadGrammar(TradeSpeech.Build(language.Culture,true));
                 tradeReady=true;
             }catch(Exception){ /* Keep the standard commands if the optional vocabulary is unavailable. */ }
+            bool communityReady=false;
+            try{
+                engine.LoadGrammar(CommunitySpeech.Build(language.Culture,false));
+                engine.LoadGrammar(CommunitySpeech.Build(language.Culture,true));
+                communityReady=true;
+            }catch(Exception){ /* Keep all other commands available. */ }
             engine.BabbleTimeout=TimeSpan.FromSeconds(2);
             engine.EndSilenceTimeout=TimeSpan.FromMilliseconds(360);
             long last=-10000;
             engine.SpeechRecognized+=(_,e)=>{
-                bool bare=e.Result.Grammar.Name=="Trade follow up";
-                bool trade=bare||e.Result.Grammar.Name=="Trade question";
+                bool bare=e.Result.Grammar.Name is "Trade follow up" or "Visit reply";
+                bool trade=e.Result.Grammar.Name is "Trade follow up" or "Trade question";
+                bool visit=e.Result.Grammar.Name is "Visit reply" or "Community question";
                 string phrase=e.Result.Text;
                 var matched=PhraseBook.Match(map,phrase,e.Result.Confidence);
-                if(trade?(!float.IsFinite(e.Result.Confidence)||e.Result.Confidence<(bare?.76f:.67f)):matched==null)return;
+                float needed=phrase.Contains("confirm",StringComparison.OrdinalIgnoreCase)?.80f:bare?.76f:visit?.72f:.67f;
+                if(trade||visit?(!float.IsFinite(e.Result.Confidence)||e.Result.Confidence<needed):matched==null)return;
                 long now=Environment.TickCount64;
                 if(now-Interlocked.Read(ref last)<1000)return;
                 Interlocked.Exchange(ref last,now);
-                var hearing=trade?TradeHearing.Read(e.Result):null;
+                var hearing=trade||visit?TradeHearing.Read(e.Result):null;
                 Post(()=>{
                     if(Environment.TickCount64-now>=2000)return;
-                    if(hearing!=null)TradeReceived?.Invoke(phrase,bare,hearing);
+                    if(visit&&hearing!=null)CommunityReceived?.Invoke(phrase,bare,hearing);
+                    else if(hearing!=null)TradeReceived?.Invoke(phrase,bare,hearing);
                     else if(matched is VoiceAction cmd)dispatch(cmd);
                 });
             };
@@ -131,7 +141,7 @@ sealed class VoiceListener:IDisposable {
 #endif
             if(cancel.IsCancellationRequested)return;
             engine.RecognizeAsync(RecognizeMode.Multiple);
-            Status(tradeReady?"Listening":"Listening without trade commands",true);
+            Status(!tradeReady?"Listening without trade commands":!communityReady?"Listening without Community commands":"Listening",true);
             if(WaitHandle.WaitAny(new[]{cancel.WaitHandle,done.WaitHandle})==0){
                 engine.RecognizeAsyncCancel();done.Wait(900);
             }else Status("Listening stopped. Check the microphone and save again.");
@@ -149,12 +159,12 @@ sealed partial class Pet {
     VoiceListener? listener;
     void ConfigureAudio(){
         if(!p.Spoken||p.VoiceVolumePercent==0||b.M.Speech==Talk.Off)talkback.Stop(true);
-        followUntil=0;
+        followUntil=0;visits.Clear();
         listener?.Dispose();listener=null;
-        if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear){TradeReceived=HearTrade};
+        if(!test&&p.VoiceCommands)listener=new VoiceListener(Dispatcher,p.VoiceShortcuts,Hear){TradeReceived=HearTrade,CommunityReceived=HearCommunity};
     }
     void StopListening(){
-        p.VoiceCommands=false;followUntil=0;listener?.Dispose();listener=null;
+        p.VoiceCommands=false;followUntil=0;visits.Clear();listener?.Dispose();listener=null;
         if(preferences!=null)preferences.Mic.IsChecked=false;
         Save();
     }

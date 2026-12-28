@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.ico binary
+*.cmd text eol=crlf
 *.png binary
 *.webp binary
 third-party/** -text

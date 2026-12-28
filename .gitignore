@@ -86,3 +86,9 @@ NuGet.Config
 nuget.config
 NuGet.config
 !/NuGet.Config
+CommunityServer.txt
+access-code.txt
+*.sqlite*
+src/Community/data/
+**/Private upload/
+visits-hourly.csv

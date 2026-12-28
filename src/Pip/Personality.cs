@@ -186,7 +186,7 @@ sealed class Profile {
             if(Path.GetFileName(path)!="profile.json")return false;
             if(Directory.Exists(folder)){
                 foreach(var file in Directory.GetFiles(folder)){
-                    if(Regex.IsMatch(Path.GetFileName(file),@"\A(?:profile\.json\.(?:new|previous|(?:legacy|recovery)-[0-9]+)|telemetry-[0-9A-F]{8}\.bin(?:\.new)?)\z"))
+                    if(Regex.IsMatch(Path.GetFileName(file),@"\A(?:profile\.json\.(?:new|previous|(?:legacy|recovery)-[0-9]+)|community\.bin(?:\.new)?|telemetry-[0-9A-F]{8}\.bin(?:\.new)?)\z"))
                         File.Delete(file);
                 }
             }

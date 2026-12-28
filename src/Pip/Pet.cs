@@ -68,6 +68,7 @@ sealed partial class Pet : Window {
     public Pet(EventWaitHandle? signal,bool testing=false){
         recall=signal;test=testing;
         p=test?new Profile():Profile.Read();
+        community=CommunityClient.Open(test);
         b=new Brain(p);
         art=new Portrait(b);
         Title="Pip";ShowInTaskbar=false;ShowActivated=false;
@@ -105,7 +106,7 @@ sealed partial class Pet : Window {
         b.OnCue=Cue;
         b.OnChange=Schedule;
         Closed+=(_,_)=>{
-            ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
+            ShutdownCommunity();ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
             StopUpdates();clock.Stop();bubble?.Close();bubble=null;preferences?.Close();StopLink();if(!replacing)Save();
             tray.Visible=false;tray.Dispose();menu.Dispose();font.Dispose();icon.Dispose();
         };
@@ -152,7 +153,7 @@ sealed partial class Pet : Window {
             if(recall?.WaitOne(0)==true)Recall();
             if(dirty&&now>saveDue)Save();
         }
-        b.Step(now);TickSpeech();TickTrade(now);
+        b.Step(now);TickSpeech();TickTrade(now);TickCommunity(now);
         if(!IsVisible)return;
         if(!art.Moving && !pass && b.Expression==Face.Sleep && now-lastHover<.24)b.Act(Event.Wake);
         double x=0,y=0;
@@ -232,6 +233,7 @@ sealed partial class Pet : Window {
         menu.Items.Add(new Forms.ToolStripSeparator());
         Item("Feed Pip",()=>React(Event.Snack));
         Item("Trade desk…",ShowTrade);
+        Item("Community…",ShowCommunity);
         Item("Settings…",ShowPreferences);
         menu.Items.Add(new Forms.ToolStripSeparator());
         Item("Spoken voice",()=>{
