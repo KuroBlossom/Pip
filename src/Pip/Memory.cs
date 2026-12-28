@@ -30,7 +30,7 @@ sealed partial class Mind {
     public double[] Touchdowns {get;set;}=new double[4];
     [JsonIgnore] public bool Shy=>Trust<.27;
     [JsonIgnore] public bool Close=>Trust>=.68;
-    [JsonIgnore] public string Bond=>Shy?"Shy":Trust<.48?"Warming up":Close?"Inseparable":"At ease";
+    [JsonIgnore] public string Bond=>Label(Stage);
     public void Sanitize(){
         if(Habits?.Length!=8||!Array.TrueForAll(Habits,n=>n>=0&&n<=1e9))Habits=new double[8];
         if(Touchdowns?.Length!=4||!Array.TrueForAll(Touchdowns,n=>n>=0&&n<=100))Touchdowns=new double[4];
@@ -38,6 +38,7 @@ sealed partial class Mind {
         BestStreak=Clamp(Max(SmoothStreak,BestStreak),0,99999);
         Together=Clamp(Together,0,1e10);Steps=Clamp(Steps,0,9999999);
         Meals=Clamp(Meals,0,9999999);Pets=Clamp(Pets,0,9999999);
+        RestoreAccessories();
     }
     public void BondBy(double amount)=>Trust=Min(1,Trust+(1-Trust)*amount*(.92+.16*Spunk));
     public void SpendTime(Activity activity,double elapsed){

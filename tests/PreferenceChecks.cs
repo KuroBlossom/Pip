@@ -108,6 +108,7 @@ sealed partial class Pet {
 }
 internal partial class Preferences {
     internal void RunReview(){
+        CheckPicker();
         if(pages.Length!=5||Tabs.Children.Count!=5||Sayings.IsExpanded||Commands.IsExpanded)throw new Exception("Settings navigation");
         Select(Voices,1);
         for(int i=0;i<pages.Length;i++){

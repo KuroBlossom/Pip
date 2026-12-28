@@ -19,6 +19,7 @@ static class Proof {
         return mem.ToArray();
     }
     public static void Review(string folder){
+        AccessoryChecks.Run(folder);
         PersonalityChecks.Preview(folder);
         HudChecks.Preview(folder);
         var view=new Portrait(new Brain(new Profile()));

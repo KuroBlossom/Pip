@@ -12,8 +12,17 @@ Timing, flight and damage callouts depend on the signals the game supplies. A mi
 
 This unsigned private preview includes the .NET 10 Windows desktop runtime. It shares your usual Pip profile and pairing. Automatic updates are disabled in this build.
 
-Community preview
------------------
+Accessories
+-----------
+
+Quit any running Pip from the tray, extract this folder and open Pip.exe. Right-click Pip, open Settings and go to Appearance → Try on. Select any piece to preview it, including locked items. Choose one you own, then Save settings. Remove accessory brings back the original face. Cancel leaves Pip as he was.
+
+Your past flight time, trust, pats and snacks count. Pip now also counts awake time when he’s visible on the desktop. Time away from the app does not count. The first cap takes ten minutes together. Each locked item shows what it still needs. Petting and feeding help Pip open up. Repeated pats within a minute or snacks within three minutes count once.
+
+Unlocks stay in your local Pip save, even when he is in a bad mood. Reset Pip will clear them. Older versions can discard new save fields when they write the profile. No account, server, microphone, game connection or separate install is needed for accessories.
+
+Optional Community preview
+--------------------------
 
 Quit any running Pip from the tray. Extract the whole folder. On a PC with Node.js 24, run Start Community.cmd to open a local board. Right-click Pip and choose Community to reopen the panel. Turn on Community, type a place, select a suggestion and choose Check in. No game connection is required.
 

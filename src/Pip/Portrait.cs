@@ -6,10 +6,11 @@ using static System.Math;
 
 namespace Pocket;
 
-sealed class Portrait : FrameworkElement {
+sealed partial class Portrait : FrameworkElement {
     public Brain B;
     public bool Moving;
     public double LookX,LookY,Bank,Heave;
+    internal static double CanvasHeight(Accessory item)=>item==Accessory.None?176:224;
     public Portrait(Brain b){B=b;IsHitTestVisible=true;}
     static readonly Dictionary<string,Geometry> shapes=new();
     static readonly Dictionary<string,Brush> inks=new();
@@ -127,7 +128,7 @@ sealed class Portrait : FrameworkElement {
             Face.Rich=>("FFCB41","FFFABB"),Face.Sip=>("57E5FF","B8FFF7"),Face.Kiss=>("FF75A1","FFD6DF"),Face.Wonder when theme==0=>("62D1FF","EDFFFF"),Face.Wonder=>("A68AFF","F2DBFF"),Face.Worried=>("FFCE58","FFF7AB"),
             _=>(iris[theme],light[theme])
         };
-        main=style==2?Ink(tone):Led(tone,hi);
+        solid=style==2;main=Trim(tone,hi);
         aura=Ink("24"+tone);
         double breath=Sin(t*(f==Face.Sleep?1.8:2.5)),pop=Exp(-age*6)*Sin(age*19);
         double jump=f is Face.Wink or Face.Kiss or Face.Grin?Sin(age*8)*Exp(-age*.6)*4:0;
@@ -149,8 +150,12 @@ sealed class Portrait : FrameworkElement {
             previousRoll+=(roll-previousRoll)*weight;previousY+=(dy-previousY)*weight;lastTick=t;
             roll=previousRoll;dy=previousY;
         }
+        var gear=PreviewAccessory??B.M.Worn;
+        bool dressed=gear!=Accessory.None;
+        if(dressed)Move(0,48);
         if(!bare){
-            var g=Shape("M128 12 C193 12 238 22 238 85 C238 150 194 164 128 164 C62 164 18 150 18 85 C18 22 63 12 128 12 Z");
+            var g=Shape(dressed?"M128 -45 C232 -45 252 -32 252 57 C252 149 221 166 128 166 C35 166 4 149 4 57 C4 -32 24 -45 128 -45 Z":
+                "M128 12 C193 12 238 22 238 85 C238 150 194 164 128 164 C62 164 18 150 18 85 C18 22 63 12 128 12 Z");
             d.DrawGeometry(Gradient("E5192932 F2061219 FF030C12 FA050E15 F00B161E"),null,g);
         }
         double x=LookX*12+(f==Face.Flinch?Sin(age*38)*11*Exp(-age*4):0)+(f==Face.Alarm?Sin(age*43)*4*Exp(-age):0);
@@ -158,11 +163,17 @@ sealed class Portrait : FrameworkElement {
         if(f==Face.Sulk)x-=10*Clamp(age*3,0,1);
         if(f==Face.Fuming)x+=6*Sin(age*36)*Exp(-age*1.7);
         x+=f==Face.Worried?6*Sin(age*6):f==Face.Judge?-8*Clamp((age-.25)*8,0,1):2*Sin(1.12*t);
-        Move(128+x,86+LookY*7+dy+breath*2.2-jump-pop*5);
-        Rotate(roll);
+        double offset=LookY*7+dy+breath*2.2-jump-pop*5;
+        if(dressed){
+            // Keep the eyes at their usual height above the bottom of the window.
+            double edge=gear==Accessory.Puppy?5:11;
+            Move(128+Clamp(x*.8,-edge,edge),86+Clamp(offset*.76,-7,8));
+        }else Move(128+x,86+offset);
+        Rotate(dressed?Clamp(roll*.8,-11,11):roll);
         Scale(1+pop*.052,1-pop*.064);
-        if(f==Face.Squash)Scale(1.09,.62+.06*Sin(age*19));
+        if(f==Face.Squash)Scale(gear==Accessory.Puppy?.97:1.09,.62+.06*Sin(age*19));
         if(bare)Dot(0,2,116,83,Halo("01141B"));
+        if(dressed)DrawAccessory(gear);
         Eye(-1);Eye(1);
         Move(0,27);
         Dot(0,0,41,28,Halo(tone));
@@ -210,28 +221,29 @@ sealed class Portrait : FrameworkElement {
             }
         }
         if(f==Face.Worried){
-            Move(85,-29+7*Sin(age*2.3));
+            Move(85,(gear==Accessory.Puppy?10:-29)+7*Sin(age*2.3));
             string drop="M0 -14 C-3 -7 -11 2 -7 8 C-3 15 7 12 8 5 Q8 0 0 -14";
             Line(drop,depth,4);Fill(drop,Ink("7EE7FF"));Dot(-3,3,1.75,2.4,Ink("D4FFFF"));Pop();
         }
         if(f==Face.Alarm){
-            Move(-81,-36);Trace("M-3 -1 l-11 -8 M7 -10 l-5 -11",4.8);Pop();
+            Move(gear==Accessory.Puppy?-91:-81,gear==Accessory.Puppy?19:-31);Trace("M-3 -1 l-11 -8 M7 -10 l-5 -11",4.8);Pop();
         }
         if(f is Face.Kiss or Face.Wonder or Face.Grin){
             for(int i=-1;i<=1;i+=2){
                 double q=(age*.84+(i+1)*.23)%1;
                 double size=(f==Face.Kiss?.41:.5)*Sin(PI*q)*amp;
-                Move(i*(83+6*q),-16-q*36); Rotate(i*(q*38-23));Scale(size,size);
+                Move(i*(83+6*q),gear==Accessory.Puppy?28-q*28:-16-q*36); Rotate(i*(q*38-23));Scale(size,size);
                 Lit(f==Face.Kiss?Heart:Star);Pop(3);
             }
         }
         if(f==Face.Sleep){
             double q=age*.36%1;
-            d.PushOpacity(Sin(PI*q));Move(72+13*q,-26-q*23);Scale(.7+q*.38,.7+q*.38);
+            d.PushOpacity(Sin(PI*q));Move(72+13*q,gear==Accessory.Puppy?18-q*19:-26-q*23);Scale(.7+q*.38,.7+q*.38);
             Trace("M-6 -6 H6 L-6 6 H6",4);Pop(3);
         }
         if(f==Face.Squash)Pop();
         Pop(3);
+        if(dressed)Pop();
     }
     void Eye(int i){
         Move(50*i,-13);
@@ -320,10 +332,13 @@ sealed class Portrait : FrameworkElement {
     }
     protected override void OnRender(DrawingContext dc){
         base.OnRender(dc);
-        dc.PushTransform(new ScaleTransform(ActualWidth/256,ActualHeight/176));
-        dc.DrawRoundedRectangle(Ink("01000000"),null,new Rect(30,32,196,110),48,48);
+        double height=CanvasHeight(PreviewAccessory??B.M.Worn);
+        double scale=Min(ActualWidth/256,ActualHeight/height);
+        dc.PushTransform(new TranslateTransform((ActualWidth-256*scale)/2,(ActualHeight-height*scale)/2));
+        dc.PushTransform(new ScaleTransform(scale,scale));
+        dc.DrawRoundedRectangle(Ink("01000000"),null,new Rect(30,height-144,196,110),48,48);
         live=true;
         Paint(dc,B.Now,B.Expression,B.Now-B.Since,B.P.Theme,B.P.Style);
-        dc.Pop();
+        dc.Pop();dc.Pop();
     }
 }

@@ -61,7 +61,7 @@ sealed partial class Repertoire {
             case Event.Hello:
                 if(m.Annoyed)return Pick("MadIdle");
                 if(b.DaysAway>=1)return Pick("WelcomeBack");
-                if(m.Shy)return Pick(m.Together<1&&m.Pets+m.Meals+m.Jumps==0?"ShyHello":"HelloAgain");
+                if(m.Shy)return Pick(m.CompanySeconds<1&&m.Pets+m.Meals+m.Jumps==0?"ShyHello":"HelloAgain");
                 if(m.Close&&m.Usual()==Activity.Cargo&&Random.Shared.Next(3)==0)return Pick("RegularHaul");
                 if(m.Close)return Pick("CloseHello");
                 return Random.Shared.Next(3)==0?Pick("OldFriend"):null;

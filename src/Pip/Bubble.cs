@@ -95,12 +95,13 @@ sealed partial class Pet {
     }
     double shownAt;
     double nextAside;
-    public static (int x,int y,double tip,bool below) Anchor(System.Drawing.Rectangle area,System.Drawing.Rectangle face,int width,int height){
+    public static (int x,int y,double tip,bool below) Anchor(System.Drawing.Rectangle area,System.Drawing.Rectangle face,int width,int height,bool dressed=false){
         int center=face.Left+face.Width/2;
         int x=Clamp(center-width/2,area.Left+4,Max(area.Left+4,area.Right-width-4));
-        int top=face.Top+face.Height/6-height;
+        int overlap=dressed?0:face.Height/6;
+        int top=face.Top+overlap-height;
         bool below=top<area.Top+4;
-        int y=Clamp(below?face.Bottom-face.Height/6:top,area.Top+4,Max(area.Top+4,area.Bottom-height-4));
+        int y=Clamp(below?face.Bottom-overlap:top,area.Top+4,Max(area.Top+4,area.Bottom-height-4));
         return (x,y,(center-x)/(double)width,below);
     }
     void Dismiss(bool clear=false){
@@ -172,7 +173,7 @@ sealed partial class Pet {
         GetWindowRect(hwnd,out var f);
         var face=System.Drawing.Rectangle.FromLTRB(f.L,f.T,f.R,f.B);
         int width=(int)Ceiling(drawing.Width*scale.DpiScaleX),height=(int)Ceiling(drawing.Height*scale.DpiScaleY);
-        var pos=Anchor(area,face,width,height);
+        var pos=Anchor(area,face,width,height,b.M.Worn!=Accessory.None);
         drawing.Tail=pos.tip*drawing.Width;drawing.Below=pos.below;drawing.InvalidateVisual();
         SetWindowPos(w,Topmost?(IntPtr)(-1):(IntPtr)0,pos.x,pos.y,width,height,0x0010);
         if(!visible||changed)shownAt=b.Now;

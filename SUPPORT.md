@@ -36,6 +36,12 @@ Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen
 
 **Price watch.** Try “let me know when RMC hits 8000”. A new watch replaces the previous one. It checks immediately and roughly every 30 minutes while Pip runs, including with the desk closed. It alerts once for a matching price with enough forecast demand and a report less than 24 hours old. Say “stop watching” or choose **Cancel watch** to stop. Zero or missing demand is unconfirmed. The oldest record determines age for a mix. Check the terminal before committing.
 
+## Accessories
+
+Use **Settings → Appearance → Try on**. Select an item to see a preview and any remaining requirements. Choose an earned accessory and save. Remove it from the same page. Time together includes existing game time plus new visible, awake desktop time. The two clocks never double count. You can earn everything without connecting to the game. The existing bond stages and care cooldowns apply.
+
+Pip stores your earned items, selection and extra desktop time with your profile. They stay local, independent of Community. Resetting Pip clears them along with the rest of his memories. Earlier builds may discard these new fields when saving.
+
 ## Earlier weather studies
 
 Pip 0.5.3 retires the Weather tab and stops recording. Upgrading leaves existing files in `%LOCALAPPDATA%\PipFace\Nyx-I`. To erase just those readings, quit Pip and remove `readings.csv` and `observations.csv` from that folder.

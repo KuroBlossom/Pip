@@ -28,7 +28,7 @@ try {
 
     $exe = Get-Item -LiteralPath (Join-Path $publish 'Pip.exe')
     $info = $exe.VersionInfo
-    if ($info.ProductName -cne 'Pip' -or $info.ProductVersion -cne "$expectedVersion-community-local" -or
+    if ($info.ProductName -cne 'Pip' -or $info.ProductVersion -cne "$expectedVersion-local" -or
         $info.FileVersion -cne "$expectedVersion.0" -or $exe.Length -gt 192MB) {
         throw 'Unexpected executable metadata or size.'
     }

@@ -75,7 +75,7 @@ sealed partial class Pet : Window {
         WindowStyle=WindowStyle.None;AllowsTransparency=true;
         Background=System.Windows.Media.Brushes.Transparent;
         ResizeMode=ResizeMode.NoResize;Topmost=p.Top;
-        Width=p.Size;Height=p.Size*176.0/256;
+        Width=p.Size;Height=p.Size*Portrait.CanvasHeight(p.Current.Worn)/256;
         WindowStartupLocation=WindowStartupLocation.Manual;
         Left=SystemParameters.WorkArea.Right-Width-8;Top=SystemParameters.WorkArea.Bottom-Height-7;
         Content=art;
@@ -153,7 +153,7 @@ sealed partial class Pet : Window {
             if(recall?.WaitOne(0)==true)Recall();
             if(dirty&&now>saveDue)Save();
         }
-        b.Step(now);TickSpeech();TickTrade(now);TickCommunity(now);
+        b.Step(now,IsVisible&&!test);TickSpeech();TickTrade(now);TickCommunity(now);
         if(!IsVisible)return;
         if(!art.Moving && !pass && b.Expression==Face.Sleep && now-lastHover<.24)b.Act(Event.Wake);
         double x=0,y=0;
@@ -192,7 +192,7 @@ sealed partial class Pet : Window {
     }
     void Resize(int size){
         GetWindowRect(hwnd,out var was);p.Size=Clamp(size,112,400);
-        Width=p.Size;Height=p.Size*176.0/256;
+        Width=p.Size;Height=p.Size*Portrait.CanvasHeight(p.Current.Worn)/256;
         Dispatcher.BeginInvoke(DispatcherPriority.Loaded,new Action(()=>{
             GetWindowRect(hwnd,out var r);
             Place((was.L+was.R-r.R+r.L)/2,was.B-r.B+r.T);

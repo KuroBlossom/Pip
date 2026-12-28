@@ -80,8 +80,9 @@ internal partial class Preferences : Window {
         RefreshAudio();
         UpdatesButton.Content=UpdateText?.Invoke()??"Check for updates…";
         PilotName.Text=pilot.Bond;
+        RefreshCollection();
         if(!MemoryPage.IsVisible){Notice(Briefing,null);return;}
-        int min=(int)(pilot.Together/60);
+        int min=(int)(pilot.CompanySeconds/60);
         Together.Text=$"{min/60}h {min%60:00}m";
         Jumps.Text=pilot.Jumps.ToString("N0");
         Steps.Text=pilot.Steps.ToString("N0");
@@ -125,6 +126,7 @@ internal partial class Preferences : Window {
         Header.MouseLeftButtonDown+=(_,e)=>{if(e.LeftButton==MouseButtonState.Pressed&&!CloseTop.IsMouseOver)DragMove();};
         Populate(Tabs,new[]{"Companion","Voice & Mic","Flight HUD","Appearance","Memory"},i=>{
             foreach(var page in pages)page.Visibility=page==pages[i]?Visibility.Visible:Visibility.Collapsed;
+            if(i!=3)ViewCollection(false);
             Viewport.ScrollToTop();RecallMemory();
         });
         Populate(SpeechRow,TalkLabels,i=>Refresh());
@@ -152,9 +154,9 @@ internal partial class Preferences : Window {
         Populate(MissionRow,new[]{"Automatic","Pinned","Off"},i=>Refresh());
         Populate(TravelRow,TravelLabels,i=>Refresh());
         Populate(StyleRow,new[]{"Floating face","Tinted backdrop","Solid light"},i=>{
-            portraitModel.Style=i;face.InvalidateVisual();
+            portraitModel.Style=i;face.InvalidateVisual();RedrawGear();
         });
-        Populate(ColorsRow,tones,i=>{portraitModel.Theme=i;ColorLabel.Text=tones[i];face.InvalidateVisual();});
+        Populate(ColorsRow,tones,i=>{portraitModel.Theme=i;ColorLabel.Text=tones[i];face.InvalidateVisual();RedrawGear();});
         var colors=new[]{"#53B7FF","#47E4FF","#C494FF","#FF789E","#FFB955","#48FF89"};
         for(int i=0;i<colors.Length;i++){
             var cell=(RadioButton)ColorsRow.Children[i];cell.ToolTip=tones[i];
@@ -172,6 +174,7 @@ internal partial class Preferences : Window {
         Reset.ToolTip="Erase memories, settings and pairing and start over.";
         Reset.Click+=(_,_)=>ResetRequested?.Invoke();
         Apply.Click+=(_,_)=>Commit();
+        BuildCollection();
         Select(Tabs,0);LoadChoices(profile);
     }
     void Refresh(){
@@ -238,6 +241,7 @@ internal partial class Preferences : Window {
         pilot.Alerts.Weapons=Weapons.IsChecked==true;pilot.Alerts.Shields=Shields.IsChecked==true;
         pilot.ShowReadings=Numbers.IsChecked==true;pilot.ArrivalChime=Arrival.IsChecked==true;
         live.Theme=Index(ColorsRow);live.Style=Index(StyleRow);live.Size=sizes[Index(Sizes)];
+        if(pilot.Owns(draft))pilot.Worn=draft;
         live.Top=Always.IsChecked==true;live.ClickThrough=Through.IsChecked==true;live.Chimes=Sounds.IsChecked==true;
         live.FollowCursor=CursorLook.IsChecked==true;live.ShipMotion=Motion.IsChecked==true;
         Saved?.Invoke();Close();
@@ -261,7 +265,7 @@ sealed partial class Pet{
             bool busy=speech.Priority>=3&&b.Now<speech.Until;
             if(!busy||b.M.Speech==Talk.Off)Dismiss(true);
             ScheduleAside();Topmost=p.Top;SetPass(p.ClickThrough);
-            if((int)Width!=p.Size)Resize(p.Size);
+            if((int)Width!=p.Size||Math.Abs(Height-p.Size*Portrait.CanvasHeight(p.Current.Worn)/256)>.1)Resize(p.Size);
             ConfigureAudio();art.InvalidateVisual();Save();
             if(!busy&&b.M.PilotName.Length>0&&b.M.PilotName!=previousName&&b.M.Greet&&b.M.Speech==Talk.Verbose)
                 React(Event.Hello);

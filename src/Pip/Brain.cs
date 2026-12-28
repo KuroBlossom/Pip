@@ -24,6 +24,7 @@ sealed class Brain {
     double savedAt;
     public Brain(Profile p){
         P=p;
+        M.RestoreAccessories();
         if(M.LastSeen>0)M.Cool((double)DateTimeOffset.UtcNow.ToUnixTimeSeconds()-M.LastSeen);
         if(M.Annoyed)Expression=Face.Sulk;
         else if(M.Shy)Expression=Face.Shy;
@@ -171,7 +172,7 @@ sealed class Brain {
         Voice.Guardian=>Face.Worried,Voice.Daredevil=>Face.Wink,Voice.Dreamer=>Face.Wonder,
         Voice.Cheerleader=>Face.Grin,_=>Face.Judge
     };
-    public void Step(double time){
+    public void Step(double time,bool visibleDesktop=false){
         Now=time;
         bool upset=M.Annoyed;
         M.Cool(time-previousTime);
@@ -179,10 +180,19 @@ sealed class Brain {
         double dt=Clamp(time-previousTime,0,.5); previousTime=time;
         M.Energy=Unit(M.Energy+dt*(Expression==Face.Sleep?.0035:-.000085));
         Memory.Prune(time);
-        if(InFlight&&time<=Memory.ConnectedUntil){
-            M.SpendTime(Memory.Activity,dt);
+        bool playing=InFlight&&time<=Memory.ConnectedUntil;
+        bool desktop=!InFlight&&visibleDesktop&&Expression!=Face.Sleep;
+        if(playing||desktop){
+            if(playing)M.SpendTime(Memory.Activity,dt);
+            else{
+                // Keep desktop companionship separate from flight and activity statistics.
+                M.DesktopSeconds=Min(1e10,M.DesktopSeconds+dt);
+                M.BondBy(dt/44000);
+            }
             if(time-savedAt>=60){savedAt=time;OnChange?.Invoke();}
         }
+        int earned=M.EarnRewards();
+        if(earned!=0)OnChange?.Invoke();
         if(time<Until)return;
         if(after is Face next){after=null;Express(next,next==Face.Focus?5.8:1.9);return;}
         if(follow){

@@ -1,4 +1,4 @@
-> **Private Community preview** · [Setup, voice commands and privacy](src/Community/README.md). This local build adds opt-in check-ins, a recent board and historical counts. It skips GitHub updates. The public release details below describe the stable version. Build on Windows with the pinned .NET SDK and Node.js 24. Run `./scripts/test.ps1 -Desktop` then `./scripts/build-release.ps1 -Version 0.6.3`.
+> **Private accessories preview**. Open Pip.exe and go to **Settings → Appearance → Try on**. Eight animated accessories unlock through time, trust and care. Unlocks and selections stay on this PC. The separate [Community preview](src/Community/README.md) is optional. This build skips updates. The public release details below describe the stable version. To build locally, use the pinned .NET SDK and Node.js 24, then run `./scripts/test.ps1 -Desktop` and `./scripts/build-release.ps1 -Version 0.6.4`.
 
 <p align="center">
   <a href="assets/pip.png"><img src="assets/banner.png" width="100%" alt="Pip. A little company for long flights."></a>
