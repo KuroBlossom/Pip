@@ -24,7 +24,7 @@ Share usage counts is on by default. Switch it off immediately in Settings → M
 Accessories
 -----------
 
-Quit any running Pip from the tray, extract this folder and open Pip.exe. Right-click Pip, open Settings and go to Appearance → Try on. Select any piece to preview it, including locked items. Choose one you own, then Save settings. Remove accessory brings back the original face. Cancel leaves Pip as he was.
+Quit any running Pip from the tray, extract this folder and open Pip.exe. Right-click Pip, open Settings and go to Appearance → Try on. Select any piece to preview it, including locked items. Choose one you own, then Save settings. To go back to just the face, click Remove accessory in Appearance or select None in Try on, then Save settings. You keep your unlocks. Cancel leaves Pip as he was.
 
 Your past flight time, trust, pats and snacks count. Pip now also counts awake time when he’s visible on the desktop. Time away from the app does not count. The first cap takes ten minutes together. Each locked item shows what it still needs. Petting and feeding help Pip open up. Pats have a 60-second cooldown. Check Memory for the countdown. Snacks count every three minutes.
 
@@ -56,6 +56,7 @@ Getting started
 Say “Pip, activate compass” to put the vehicle heading at the top of Pip’s screen. Say “Pip, hide compass” to turn it off. You can also right-click Pip and choose Star Citizen → Compass. Enable the microphone for voice commands. The compass waits for a live pilot reading and hides on foot. It starts off each time you open Pip.
 
 • Right-click the face or tray icon and choose Settings. Drag the face to move it, scroll to resize or click to pet Pip. Choose Feed Pip from the same menu to give him a snack. Click the tray icon to unlock a click-through face.
+• Lost Pip? Right-click his tray icon and choose Bring to main monitor. He’ll reappear at the bottom right of the main display with click-through off.
 • Choose Verbose for full reactions and idle remarks. Non-verbose keeps short callouts and skips casual chatter. Alerts only keeps warnings and the final countdown. Face only hides all automatic text. Sound is independent.
 • In Companion, add a pilot name or callsign if you like. Pip uses it when addressing you in speech and on screen, including warnings. It stays on this PC. Try the examples under Voice & Mic to hear it before saving. Clear the name and save to go back to “pilot”.
 • Choose a speaking style and remark frequency. Your choices leave his bond and expressiveness intact. Under Companion → Custom sayings, enter up to 500 short lines of your own. Use {name} to include your pilot name. It becomes “pilot” when the field is blank. Direct greetings such as “Hey, pilot!” also use the name. Pip shuffles these lines into the active personality’s rotation. Keep private details out of the lines you add. They may be visible to anyone looking at your screen.

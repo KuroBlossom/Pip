@@ -191,13 +191,33 @@ sealed partial class Pet : Window {
         p.ClickThrough=pass=on;SetWindowLong(hwnd,-20,on?originalFlags|0x20:originalFlags);
         tray.Text=pass?"Click to unlock Pip":status;
     }
-    void Recall(){
+    void Recall(bool mainMonitor=false){
         SetPass(false);
+        if(WindowState==WindowState.Minimized)WindowState=WindowState.Normal;
         if(!IsVisible)Show();
         Topmost=p.Top;
         b.Act(Event.Wake);
-        GetWindowRect(hwnd,out var r);Place(r.L,r.T);
+        if(mainMonitor){
+            var area=(Forms.Screen.PrimaryScreen??Forms.Screen.FromHandle(hwnd)).WorkingArea;
+            // A monitor change can resize the face on a desktop with mixed DPI.
+            GetWindowRect(hwnd,out var before);
+            PlaceOnMain(area,before);
+            GetWindowRect(hwnd,out var after);
+            if(after.R-after.L!=before.R-before.L||after.B-after.T!=before.B-before.T)
+                PlaceOnMain(area,after);
+            compassLayoutAt=0;
+            TickCompass();
+            RefreshHud(true);
+            Save();
+        }else{
+            GetWindowRect(hwnd,out var r);Place(r.L,r.T);
+        }
         SetWindowPos(hwnd,Topmost?(IntPtr)(-1):IntPtr.Zero,0,0,0,0,0x13);
+    }
+    void PlaceOnMain(Rectangle area,Edges face){
+        int x=Max(area.Left,area.Right-(face.R-face.L)-40);
+        int y=Max(area.Top,area.Bottom-(face.B-face.T)-40);
+        Place(x,y);
     }
     void Resize(int size){
         GetWindowRect(hwnd,out var was);p.Size=Clamp(size,112,400);
@@ -255,6 +275,7 @@ sealed partial class Pet : Window {
         Item("Click-through",()=>SetPass(!pass),pass);
         menu.Items.Add(new Forms.ToolStripSeparator());
         LinkMenu();
+        Item("Bring to main monitor",()=>Recall(mainMonitor:true));
         var place=Item("Move to corner");
         Sub(place,new[]{"Upper left","Upper right","Lower left","Lower right"},Corner);
         menu.Items.Add(new Forms.ToolStripSeparator());
@@ -292,8 +313,8 @@ sealed partial class Pet : Window {
                         settings.Close();Populate();SetPass(false);Resize(152);break;
                     case 3: Corner(0);b.Act(Event.Pat);break;
                     case 4: if((GetWindowLong(hwnd,-20)&0x20)!=0||b.Expression!=Face.Shy||Width!=152)throw new InvalidOperationException("Unlock or pat failed");p.Style=1;break;
-                    case 5: p.Style=2;b.Act(Event.Shields);Hide();break;
-                    case 6: Recall();Corner(3);Dismiss(true);React(Event.Bump);break;
+                    case 5: p.Style=2;b.Act(Event.Shields);StartMonitorCheck();break;
+                    case 6: FinishMonitorCheck();Corner(3);Dismiss(true);React(Event.Bump);break;
                     case 7:
                         GetWindowRect(hwnd,out var rect);
                         var area=Forms.Screen.FromHandle(hwnd).WorkingArea;

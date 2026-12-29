@@ -68,6 +68,25 @@ static class PreferenceChecks {
     }
 }
 sealed partial class Pet {
+    void StartMonitorCheck(){
+        var other=System.Windows.Forms.Screen.AllScreens.FirstOrDefault(x=>!x.Primary);
+        var start=(other??System.Windows.Forms.Screen.PrimaryScreen!).WorkingArea;
+        Place(start.Left+16,start.Top+16);
+        if(other!=null&&System.Windows.Forms.Screen.FromHandle(hwnd).Primary)throw new Exception("Secondary monitor setup");
+        SetPass(true);Hide();Populate();
+        tray.ContextMenuStrip!.Items.OfType<System.Windows.Forms.ToolStripMenuItem>()
+            .Single(x=>x.Text=="Bring to main monitor").PerformClick();
+    }
+    void FinishMonitorCheck(){
+        GetWindowRect(hwnd,out var box);
+        var area=System.Windows.Forms.Screen.PrimaryScreen!.WorkingArea;
+        var face=System.Drawing.Rectangle.FromLTRB(box.L,box.T,box.R,box.B);
+        if(!IsVisible||pass||p.ClickThrough||(GetWindowLong(hwnd,-20)&0x20)!=0||
+           !System.Windows.Forms.Screen.FromHandle(hwnd).Primary||!area.Contains(face)||
+           p.X!=box.L||p.Y!=box.T||Math.Abs(area.Right-box.R-40)>1||Math.Abs(area.Bottom-box.B-40)>1)
+            throw new Exception("Tray recovery failed "+face+" on "+area);
+        File.WriteAllText("../hud-review/monitor-check.txt",System.Windows.Forms.Screen.AllScreens.Length+" screens, face "+face+" on "+area);
+    }
     void CheckPreferences(){
         CheckCompass();
         var oldStage=phase;var oldFlight=b.InFlight;var oldTalk=b.M.Speech;
@@ -88,7 +107,7 @@ sealed partial class Pet {
         if(menu.Items.Cast<System.Windows.Forms.ToolStripItem>().Any(i=>i.Text is "Play" or "Pilot" or "Take a nap" or "How are you?"))throw new Exception("Simulation visible");
         Populate();
         var labels=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Select(x=>x.Text).Skip(1);
-        if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Community…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
+        if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Community…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Bring to main monitor","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
         var link=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Single(m=>m.Text=="Star Citizen");
         if(!link.DropDownItems.OfType<System.Windows.Forms.ToolStripMenuItem>().Any(x=>x.Text=="Compass"))throw new Exception("Compass toggle");
         if(link.DropDownItems.Count==0||ui.UpdatesButton.Visibility!=(Updates.LocalBuild?Visibility.Collapsed:Visibility.Visible)||ui.VersionText.Text!="Pip "+Updates.Current)throw new Exception("Settings shortcuts");

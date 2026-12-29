@@ -110,20 +110,40 @@ internal partial class Preferences {
         }
         void Click(Button button)=>button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var ui=Picker();
+        void Capture(string name){
+            var visual=(FrameworkElement)ui.Content;ui.UpdateLayout();
+            var image=new RenderTargetBitmap((int)visual.ActualWidth,(int)visual.ActualHeight,96,96,PixelFormats.Pbgra32);
+            image.Render(visual);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
+            using(var stream=File.Create("../hud-review/"+name+".png"))png.Save(stream);
+        }
+        void CheckBare(){
+            AccessoryChecks.Require(ui.NoAccessory.IsChecked==true&&ui.Wear.Visibility==Visibility.Collapsed&&
+                !ui.Rack.Children.OfType<RadioButton>().Any(x=>x.IsChecked==true)&&ui.draft==Accessory.None&&
+                ui.face.PreviewAccessory==Accessory.None&&ui.sample.PreviewAccessory==Accessory.None,"bare preview");
+        }
+        CheckBare();
         AccessoryChecks.Require(ui.Rack.Children.Count==8&&ui.Viewport.ScrollableHeight<=1,"gallery fits "+ui.Viewport.ScrollableHeight);
         Select(ui.Rack,1);Click(ui.Wear);
         AccessoryChecks.Require(ui.draft==Accessory.Cat&&m.Worn==Accessory.None,"staging");
         Select(ui.Rack,3);
         AccessoryChecks.Require(!ui.Wear.IsEnabled&&ui.Goal.Text.Contains("pats")&&ui.sample.PreviewAccessory==Accessory.Puppy,"locked preview");
-        var visual=(FrameworkElement)ui.Content;ui.UpdateLayout();
-        var image=new RenderTargetBitmap((int)visual.ActualWidth,(int)visual.ActualHeight,96,96,PixelFormats.Pbgra32);
-        image.Render(visual);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));
-        using(var stream=File.Create("../hud-review/wardrobe.png"))png.Save(stream);
+        Capture("wardrobe");
+        ui.NoAccessory.IsChecked=true;CheckBare();
         ui.Close();AccessoryChecks.Require(m.Worn==Accessory.None,"cancel");
         ui=Picker();Select(ui.Rack,1);Click(ui.Wear);ui.ViewCollection(false);Select(ui.StyleRow,2);
         Select(ui.ColorsRow,3);ui.Commit();
         AccessoryChecks.Require(m.Worn==Accessory.Cat&&profile.Style==2&&profile.Theme==3,"choose and save");
-        ui=Picker();Click(ui.ClearItem);ui.Commit();
+        ui=Picker();ui.ViewCollection(false);ui.UpdateLayout();
+        AccessoryChecks.Require(ui.ClearItem.IsVisible&&ui.Viewport.ScrollableHeight<=1,"remove from Appearance");
+        Capture("appearance-equipped");
+        Click(ui.ClearItem);ui.ViewCollection(true);ui.UpdateLayout();CheckBare();
+        Capture("wardrobe-none");
+        ui.Close();AccessoryChecks.Require(m.Worn==Accessory.Cat,"cancel removal");
+        ui=Picker();ui.NoAccessory.IsChecked=true;CheckBare();ui.Commit();
+        AccessoryChecks.Require(m.Worn==Accessory.None&&m.Owns(Accessory.Cat),"save None");
+        ui=Picker();Select(ui.Rack,1);Click(ui.Wear);ui.Commit();
+        AccessoryChecks.Require(m.Worn==Accessory.Cat,"wear again");
+        ui=Picker();ui.ViewCollection(false);Click(ui.ClearItem);ui.Commit();
         AccessoryChecks.Require(m.Worn==Accessory.None&&m.Owns(Accessory.Cat),"remove without losing unlock");
     }
 }

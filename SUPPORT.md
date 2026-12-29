@@ -2,7 +2,7 @@
 
 ## I can’t find him
 
-Click Pip’s tray icon to bring him back and unlock mouse input. Right-click the icon and choose **Move to corner**. If the game hides the overlay, try borderless or windowed mode and turn on **Stay on top**.
+Right-click Pip’s system tray icon and choose **Bring to main monitor**. Pip reappears at the bottom right of your main display, saves that spot and turns off click-through. **Move to corner** keeps him on his current display. If the game hides the overlay, try borderless or windowed mode and turn on **Stay on top**.
 
 ## Pip is waiting for the game
 
@@ -38,7 +38,7 @@ Set or clear **Pilot name** in **Companion**. Pip uses it out loud and on screen
 
 ## Accessories
 
-Use **Settings → Appearance → Try on**. Select an item to see a preview and any remaining requirements. Choose an earned accessory and save. Remove it from the same page. Time together includes existing game time plus new visible, awake desktop time. The two clocks never double count. You can earn everything without connecting to the game. Pats have a 60-second cooldown across clicks and voice commands. Look under Memory for the countdown. Snacks earn credit every three minutes.
+Use **Settings → Appearance → Try on**. Select an item to see a preview and any remaining requirements. Choose an earned accessory and save. To take it off, click **Remove accessory** in Appearance or select **None** in Try on. Click **Save settings**. Your unlocks stay with you. Time together includes existing game time plus new visible, awake desktop time. The two clocks never double count. You can earn everything without connecting to the game. Pats have a 60-second cooldown across clicks and voice commands. Look under Memory for the countdown. Snacks earn credit every three minutes.
 
 Pip stores your earned items, selection and extra desktop time with your profile. They stay local, independent of Community. Resetting Pip clears them along with the rest of his memories. Earlier builds may discard these new fields when saving.
 

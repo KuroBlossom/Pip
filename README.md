@@ -21,7 +21,7 @@ Pip keeps you company in the corner of your screen. Ask where to sell your cargo
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
-> **[New in 0.6.7](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.7)** Say **“Pip, activate compass”** to see your ship’s heading at the top of the screen. Say **“Pip, hide compass”** to turn it off.
+> **[New in 0.6.8](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.8)** Lost Pip on another screen? Right-click his tray icon and choose **Bring to main monitor**. You can also remove an accessory directly in **Appearance**.
 
 ## Meet Pip
 
@@ -33,7 +33,7 @@ Click his face to pet him, offer him a snack or take him along on your next run.
   <img src="assets/expressions.webp" width="100%" alt="Pip glances around, beams with heart-shaped eyes, looks startled and settles into a smile.">
 </p>
 
-Time together, trust and care unlock eight accessories. Try them on in **Settings → Appearance**. Pats count once a minute. Check **Memory** for the countdown.
+Time together, trust and care unlock eight accessories. Try them on in **Settings → Appearance**. To go back to just the face, click **Remove accessory** or choose **Try on → None**, then **Save settings**. You keep everything you’ve earned. Pats count once a minute. Check **Memory** for the countdown.
 
 Pip has **2,410 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
 
@@ -45,7 +45,7 @@ Give him a name to call you in **Settings → Companion**. He can use your calls
 
 <p align="center"><img src="assets/compass.png" width="560" alt="Pip’s curved compass showing a heading of 247 degrees west-southwest."></p>
 
-Right-click Pip and choose **Star Citizen → Compass** or use the voice commands above. The compass sits at the top center of Pip’s monitor and lets clicks pass through. It follows vehicle heading, waits quietly when you’re on foot and returns when a pilot reading is available. It starts off each time you launch Pip.
+Right-click Pip and choose **Star Citizen → Compass** or say **“Pip, activate compass”**. Say **“Pip, hide compass”** to turn it off. The compass sits at the top center of Pip’s monitor and lets clicks pass through. It follows vehicle heading, waits quietly when you’re on foot and returns when a pilot reading is available. It starts off each time you launch Pip.
 
 You’re halfway through a freight run. The contract clock is ticking, you’re still in quantum, and you want to know how much time you’ll have at the other end. Pip can put both clocks next to your next objective.
 
@@ -102,7 +102,7 @@ Recognition uses your default microphone and an installed English Windows speech
 ## First flight
 
 1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
-2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. If you enable click-through, click his tray icon to unlock him.
+2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. Click his tray icon to unlock him. Right-click it and choose **Bring to main monitor** to move him to the bottom right of your main display.
 3. **Connect when you’re ready.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
 4. **Right-click Pip → Star Citizen → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
 

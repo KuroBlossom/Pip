@@ -339,7 +339,10 @@
        <TextBlock x:Name="Wearing" Foreground="#86D2FF" VerticalAlignment="Center" Margin="14,0,0,0"/>
       </StackPanel>
       <TextBlock x:Name="Owned" Grid.Column="1" Foreground="#A7BED4" VerticalAlignment="Center" Margin="0,0,15,0"/>
-      <Button Grid.Column="2" x:Name="Browse" Content="Try on" Padding="20,8" Background="#154267" Foreground="#C6F2FF"/>
+      <StackPanel Grid.Column="2" Orientation="Horizontal">
+       <Button x:Name="ClearItem" Content="Remove accessory" Padding="14,8" Margin="0,0,8,0" Foreground="#B5E5FF"/>
+       <Button x:Name="Browse" Content="Try on" Padding="20,8" Background="#154267" Foreground="#C6F2FF"/>
+      </StackPanel>
      </Grid>
      <DockPanel><TextBlock x:Name="ColorLabel" DockPanel.Dock="Right" Foreground="#86D2FF" FontSize="13" Margin="0,4,0,0"/>
       <TextBlock Style="{StaticResource Heading}" Text="Face color"/>
@@ -375,7 +378,7 @@
       </Border>
       <UniformGrid x:Name="Rack" Rows="2" Columns="4" Margin="0,0,-8,0"/>
       <DockPanel Margin="0,2,0,0">
-       <Button DockPanel.Dock="Right" x:Name="ClearItem" Padding="10,5" Foreground="#86D2FF" Background="Transparent" Content="Remove accessory"/>
+       <RadioButton DockPanel.Dock="Right" x:Name="NoAccessory" GroupName="Rack" Content="None" AutomationProperties.Name="No accessory" Style="{StaticResource Choice}" Width="112" MinHeight="32" Margin="0" ToolTip="Remove the accessory and preview Pip’s face"/>
        <TextBlock x:Name="Draft" VerticalAlignment="Center" FontSize="13" Foreground="#A7BED4"/>
       </DockPanel>
      </StackPanel>

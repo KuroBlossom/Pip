@@ -15,7 +15,7 @@ internal partial class Preferences {
     readonly Portrait[] miniatures=new Portrait[Reward.All.Length];
     readonly TextBlock[] badges=new TextBlock[Reward.All.Length];
     Portrait sample=null!;
-    Reward Picked=>Reward.All[Index(Rack)];
+    Reward? Picked=>NoAccessory.IsChecked==true?null:Reward.All[Index(Rack)];
     static readonly Brush Blue=new SolidColorBrush(Color.FromRgb(133,220,255));
     static readonly Brush Muted=new SolidColorBrush(Color.FromRgb(165,188,211));
     static readonly Brush QuietButton=new SolidColorBrush(Color.FromRgb(33,63,84));
@@ -32,9 +32,14 @@ internal partial class Preferences {
         Browse.Click+=(_,_)=>ViewCollection(true);
         BackToFace.Click+=(_,_)=>ViewCollection(false);
         Wear.Click+=(_,_)=>{
-            if(pilot.Owns(Picked.Id))ChooseItem(Picked.Id);
+            if(Picked is Reward item)ChooseItem(item.Id);
         };
-        ClearItem.Click+=(_,_)=>ChooseItem(Accessory.None);
+        ClearItem.Click+=(_,_)=>NoAccessory.IsChecked=true;
+        NoAccessory.Checked+=(_,_)=>{
+            sample.PreviewAccessory=Accessory.None;
+            sampleTime.Restart();AnimateSample();
+            ChooseItem(Accessory.None);
+        };
         Populate(Rack,Reward.All.Select(r=>r.Name).ToArray(),i=>{
             sample.PreviewAccessory=Reward.All[i].Id;
             sampleTime.Restart();AnimateSample();RefreshCollection();
@@ -56,8 +61,12 @@ internal partial class Preferences {
                 HorizontalAlignment=HorizontalAlignment.Right,VerticalAlignment=VerticalAlignment.Top,Margin=new Thickness(0,5,1,0)};
             panel.Children.Add(badges[i]);card.Content=panel;
         }
+        ShowSelection();
+    }
+    void ShowSelection(){
         int index=Array.FindIndex(Reward.All,r=>r.Id==draft);
-        Select(Rack,Math.Max(index,0));
+        if(index<0)NoAccessory.IsChecked=true;
+        else Select(Rack,index);
     }
     void AnimateSample(){
         var time=sampleTime.Elapsed.TotalSeconds;
@@ -80,8 +89,7 @@ internal partial class Preferences {
         Viewport.ScrollToTop();
         if(show){
             sampleTime.Restart();
-            int current=Array.FindIndex(Reward.All,r=>r.Id==draft);
-            if(current>=0)Select(Rack,current);
+            ShowSelection();
             AnimateSample();RedrawGear();RefreshCollection();motion.Start();
         }else motion.Stop();
     }
@@ -94,6 +102,7 @@ internal partial class Preferences {
         int earned=Reward.All.Count(r=>pilot.Owns(r.Id));
         Owned.Text=earned+" of "+Reward.All.Length+" earned";
         Wearing.Text=Reward.Title(draft);
+        ClearItem.Visibility=draft==Accessory.None?Visibility.Collapsed:Visibility.Visible;
         if(Closet.Visibility!=Visibility.Visible)return;
         int minutes=(int)(pilot.CompanySeconds/60);
         Collection.Text=$"{minutes/60}h {minutes%60:00}m together     {pilot.Bond}";
@@ -108,7 +117,16 @@ internal partial class Preferences {
             card.ToolTip=state;
             AutomationProperties.SetHelpText(card,state);
         }
+        Draft.Text="Selected     "+Reward.Title(draft);
         var preview=Picked;
+        if(preview==null){
+            ItemName.Text="No accessory";
+            Goal.Text=pilot.Worn==Accessory.None?"":"Save settings to remove it.";
+            Wear.Visibility=Visibility.Collapsed;
+            Wear.IsEnabled=false;
+            return;
+        }
+        Wear.Visibility=Visibility.Visible;
         bool ready=pilot.Owns(preview.Id),chosen=preview.Id==draft;
         ItemName.Text=preview.Name;
         Goal.Text=chosen?(draft==pilot.Worn?"Pip is wearing this.":"Save settings to put it on."):
@@ -117,7 +135,5 @@ internal partial class Preferences {
         Wear.IsEnabled=ready&&!chosen;
         Wear.Background=Wear.IsEnabled?Blue:QuietButton;
         Wear.Foreground=Wear.IsEnabled?ButtonText:Brushes.White;
-        Draft.Text=draft==Accessory.None?"No accessory selected":"Selected     "+Reward.Title(draft);
-        ClearItem.Visibility=draft==Accessory.None?Visibility.Hidden:Visibility.Visible;
     }
 }
