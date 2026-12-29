@@ -10,6 +10,7 @@ static class Program {
         if(args.Length==3&&args[0]=="--community-check"){
             var runner=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
             var pilot=new Pet(null,true);runner.MainWindow=pilot;
+            UsageChecks.BeforeRun(args[1]);
             pilot.Loaded+=async (_,_)=>{
                 var result=Path.Combine(args[1],"result.txt");
                 try{await pilot.CheckCommunity(args[1],int.Parse(args[2]));File.WriteAllText(result,"Passed");}
@@ -120,6 +121,7 @@ static class Program {
         try{
             var app=new Application{ShutdownMode=ShutdownMode.OnMainWindowClose};
             var pet=new Pet(signal,test);app.MainWindow=pet;
+            if(!test)pet.ReviewPrivacy();
             if(!test&&args.Length==1&&args[0]=="--community"){
                 void OpenCommunity(object? sender,EventArgs e){pet.ContentRendered-=OpenCommunity;pet.ShowCommunity();}
                 pet.ContentRendered+=OpenCommunity;

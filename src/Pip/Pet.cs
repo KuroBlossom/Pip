@@ -98,10 +98,6 @@ sealed partial class Pet : Window {
         };
         Loaded+=(_,_)=>{
             if(!test)tray.Visible=true;
-            if(usage?.NeedsNotice==true&&installation!=null){
-                tray.ShowBalloonTip(8000,"Pip usage counts","Pip shares a random ID and version once per active day. Turn this off in Settings under Memory.",Forms.ToolTipIcon.Info);
-                usage.SetEnabled(true);
-            }
             if(p.X!=int.MinValue && p.Y!=int.MinValue) Place(p.X,p.Y); else Corner(3);
             b.Step(watch.Elapsed.TotalSeconds);
             StartLink();

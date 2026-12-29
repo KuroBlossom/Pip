@@ -54,7 +54,7 @@ Your GitHub username and answers become public only when you submit the issue. K
 
 ## How do I update?
 
-Use the [latest Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip). In 0.6.0 and later, right-click Pip and choose **Settings → Check for updates** in the footer. In 0.5.1 through 0.5.3, choose **Check for updates** directly from the right-click menu. A manual check shows a skipped release again. Clear **Check GitHub when Pip opens** to disable automatic checks.
+Use the [latest Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip). In 0.6.0 and later, right-click Pip and choose **Settings → Check for updates** in the footer. In 0.5.1 through 0.5.3, choose **Check for updates** directly from the right-click menu. A manual check shows a skipped release again. Clear **Check GitHub when Pip opens** during setup or in the update window to disable automatic checks.
 
 Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP address and the current app version. The update request contains no game data or passphrases. Before installing, Pip verifies the release signature, file size and SHA-256 hash. This is separate from Windows publisher verification. The EXE has no Windows publisher certificate.
 
@@ -66,9 +66,13 @@ Pip reads GitHub’s public release information over HTTPS. GitHub sees your IP 
 
 **Settings → Memory** displays the ID. **Copy for support** puts only the ID and app version on your clipboard. Share it privately. Anyone who sees the same ID in two reports can associate them. Leave it out of public GitHub issues.
 
-**Share usage counts** is on by default in Settings → Memory. A tray notice appears on first use. The switch takes effect immediately, including if you close settings with Cancel. Its value and the last successful day live in `%LOCALAPPDATA%\PipFace\usage.json`. Reset Pip preserves that choice. Pip works offline and queues no history of missed days.
+**Usage sharing starts off in Pip 0.6.9.** Pip runs from a ZIP. When you first open it, you see a privacy notice before any usage reports or automatic update checks. **No thanks**, Escape or closing the window leaves counting off. **Share counts** opts in. **Check GitHub when Pip opens** is independent and starts on for new installations. You can read the full policy in that window or under **Settings → Privacy**.
 
-About 30 seconds after opening, Pip automatically sends only the random ID and current version to `https://15bfqxei6q.apps.bot-hosting.cloud` over HTTPS. While running, it reports once per UTC day and retries failures with increasing delays. Bot-Hosting can see connection details including your IP. The [counter](src/Usage/README.md) keeps one record per ID with its first version, first registration day and most recent active day until the operator removes it. It receives no pilot name, hardware identifiers, voice, check-ins or game data. Pip never adds the ID to GitHub, UEX or game requests.
+**Upgrading from 0.6.8 or earlier.** An earlier opt-out stays off. Pip asks for a fresh choice if an older build had sharing on, since it could turn on automatically. Sharing stays off until you agree. If the reporting destination changes, the previous opt-in no longer applies.
+
+**Settings → Memory → Share usage counts** takes effect immediately, even if you close Settings with Cancel. Pip records your choice, the destination and the last successful report day and local ID fingerprint in `%LOCALAPPDATA%\PipFace\usage.json`. Updates and Reset Pip preserve your choice. Pip works offline and queues no history of missed days.
+
+**If you opt in**, Pip waits at least 30 seconds after launch and sends only the random ID and current version to `https://15bfqxei6q.apps.bot-hosting.cloud` over HTTPS. While running, it reports once per UTC day and retries failures with increasing delays. Bot-Hosting can see connection details including your IP. The [counter](src/Usage/README.md) keeps one record per ID with its first version, first registration day and most recent active day until the operator removes it. It receives no pilot name, hardware identifiers, voice, check-ins or game data. Pip never adds the ID to GitHub, UEX or game requests.
 
 Turning sharing off prevents future reports. Removing the local ID or uninstalling leaves the server record in place. For removal, ask @KuroBlossom for a private contact channel and share the ID there. Never post it in a public issue.
 

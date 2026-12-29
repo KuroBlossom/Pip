@@ -206,14 +206,47 @@ sealed partial class Pet {
         if(test){dialog.Opacity=0;dialog.ShowInTaskbar=false;dialog.ShowActivated=false;}
         dialog.Show();if(!test&&entry?.IsEnabled==true)entry.Focus();
     }
-    static void Notices(Window dialog){
+    internal static void Notices(Window dialog){
+        var w=new Window{Icon=Brand.Face,Title="Privacy and SDK notices",Owner=dialog,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=610,Height=560,
+            MaxHeight=SystemParameters.WorkArea.Height,MaxWidth=SystemParameters.WorkArea.Width};
+        w.Content=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(20),FontSize=14,
+            Text=PrivacyText()};
+        w.ShowDialog();
+    }
+    internal static string PrivacyText(){
         string Read(string name){
             using var file=Assembly.GetExecutingAssembly().GetManifestResourceStream("RSI."+name)!;
             using var reader=new StreamReader(file);return reader.ReadToEnd();
         }
-        var w=new Window{Icon=Brand.Face,Title="Privacy and SDK notices",Owner=dialog,WindowStartupLocation=WindowStartupLocation.CenterOwner,Width=610,Height=560};
-        w.Content=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Padding=new Thickness(20),FontSize=14,
-            Text="Pip is a free, independent, local companion. It is neither endorsed nor supported by RSI or Cloud Imperium Games. Pip uses the published v1 telemetry field numbers with its own reader. It includes no game artwork or viewer code. The upstream terms and notice follow unmodified.\n\nPip reacts to ship and weapon status, flight, quantum travel, vitals, environment, contract progress, location, CrimeStat and balance changes. Pip remembers your optional pilot name, local preferences, sayings, bond, time together, care and visit times, counts, activity patterns and flight habits. Mission text and recent events stay in memory during the connection. Hauling cues use English keywords. Pip does not read player handles. The name you enter in Companion stays on this PC and can appear in speech bubbles. Pip never sends game actions or uploads telemetry. Trading requests load public UEX tables over HTTPS. UEX receives your IP and Pip version. Your origin, cargo, questions and price watch stay in memory here. Clear them with New trip or quit Pip. A watch requests public data every 30 minutes while Pip runs. Orbital estimates and community prices can be out of date. Pip creates a random ID per Windows account on this PC. Updates and Reset Pip keep it. Copy for support copies the ID and version. Share usage counts is on by default. Turn it off in Settings → Memory. After about 30 seconds Pip sends just the ID and version to Pip’s server on Bot-Hosting over HTTPS once per active UTC day, retrying failures. The host sees your IP. The counter keeps the ID, first version, first day and last active day until removed by the operator. Reset Pip keeps this setting. Check-ins never include the ID. Community is off by default. When enabled it regularly requests all visit counts. Confirming a visit sends a catalog ID and random retry code. A private server also gets a shared access code and sees the connection IP. No location reading is sent. Recent visits expire after 30 minutes. Hourly counts persist. Turn it off from Community. Reset does not erase server totals or CommunityServer.txt. Speech runs on this PC. Voice command recognition is off by default. When enabled, local Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts. Local builds skip automatic update checks. Published builds check GitHub at startup unless disabled in Updates. GitHub sees the network request, your IP address and Pip version. No game data is included. Updates are verified and installed only after you choose Install. Windows DPAPI protects your saved phrase on this Windows account. Use Forget passphrase to remove it or Pause auto-connect to stop automatic connections. A one-time connection does not store your phrase. Quit to end the connection. Settings → Memory → Reset Pip removes your local memories, preferences, pairing and previous Pip saves. For help or privacy questions, contact @KuroBlossom through https://github.com/KuroBlossom/Pip/issues. Issues are public. Keep personal information, telemetry, settings and passphrases out of your report.\n\n"+Read("NOTICE")+"\n\n"+Read("LICENSE")};
-        w.ShowDialog();
+        return """
+            Pip privacy policy
+
+            Usage counts
+            Sharing starts off. Choose Share counts at first launch or enable Share usage counts in Settings → Memory. No thanks, Escape or closing the prompt leaves sharing off. Pip asks again if an older build enabled sharing without a recorded opt-in or if the destination changes.
+
+            Pip creates a random ID for this Windows account on this PC. If you opt in, Pip sends just that ID and app version over HTTPS to https://15bfqxei6q.apps.bot-hosting.cloud/v1/activations to count installations and active days. Pip waits at least 30 seconds after launch and reports once per active UTC day, retrying failures. Bot-Hosting sees your IP address. The counter keeps the ID, first version, first registration date and latest active date until removed. It receives no game data, name, audio or check-ins.
+
+            Switch sharing off in Memory to stop future reports. The change takes effect immediately, even if you cancel Settings. Updates and Reset Pip keep your ID and choice. Turning sharing off or uninstalling won't remove past reports. For removal, ask @KuroBlossom for a private contact channel and send the ID there. Copy for support copies your ID and version. Never post your ID publicly.
+
+            Updates
+            Check GitHub when Pip opens is a separate choice during setup and in Settings → Check for updates. GitHub sees your IP address and Pip version. No game data or Pip ID is included. Local builds skip startup checks. Pip verifies updates and installs them only when you choose Install. GitHub's privacy statement is at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.
+
+            On this PC
+            Pip reads local Star Citizen telemetry for reactions, including ship status, vitals, location and mission progress. Pip never uploads telemetry or sends game actions. Mission text and recent events stay in memory during the connection. Optional glances use your mouse position. Your pilot name, settings, sayings, bond, care and visit times and learned habits stay under %LOCALAPPDATA%\PipFace. Your name can appear in speech bubbles. Speech runs on this PC. Voice commands start off. When enabled, Windows speech recognition uses your default microphone. Pip saves custom phrases but no audio or transcripts.
+
+            Windows protects a saved telemetry passphrase for your account. Use Forget passphrase to remove it or Pause auto-connect to stop automatic connections. A one-time connection does not store the phrase. Quit to end the connection. Settings → Memory → Reset Pip clears local memories, preferences, pairing and previous Pip saves.
+
+            Trading
+            Requests for public UEX tables use HTTPS. UEX receives your IP address and Pip version. Your origin, cargo, questions and price watch stay in memory here. Clear them with New trip or quit Pip. A watch requests public data every 30 minutes while Pip runs.
+
+            Community
+            Community starts off. When enabled it regularly requests all visit counts. Confirming a visit sends a catalog ID and random retry code. A private server also gets a shared access code and sees the connection IP. No location reading or Pip ID is sent. Recent visits expire after 30 minutes. Hourly counts persist. Turn it off from Community. Reset does not erase server totals or CommunityServer.txt.
+
+            Contact
+            Ask @KuroBlossom for help at https://github.com/KuroBlossom/Pip/issues. Issues and optional survey submissions are public. Leave out personal details, telemetry, IDs, settings and passphrases.
+
+            SDK notices
+            Pip is a free, independent companion. It is neither endorsed nor supported by RSI or Cloud Imperium Games. Pip uses the published v1 telemetry field numbers with its own reader. It includes no game artwork or viewer code. The upstream terms and notice follow unmodified.
+            """+"\n\n"+Read("NOTICE")+"\n\n"+Read("LICENSE");
     }
 }

@@ -40,9 +40,9 @@ The server removes visits from recent answers at 30 minutes. It clears expired p
 
 ## Pip ID
 
-Pip sends usage reports to the [separate usage service](../Usage/README.md). Changing CommunityServer.txt does not redirect them. A visit never carries a Pip ID. Turn usage reporting off in Settings → Memory.
+If you opt in, Pip sends usage reports to the [separate usage service](../Usage/README.md). Changing CommunityServer.txt does not redirect them. A visit never carries a Pip ID. Change usage sharing in Settings → Memory.
 
-For older private previews, this server still accepts explicit registrations. The `--activations` and `--lookup` commands read only this server’s legacy records. The current Pip client never sends its automatic counts here.
+For older private previews, this server still accepts explicit registrations. The `--activations` and `--lookup` commands read only this server’s legacy records. The current Pip client never sends usage counts here.
 
 ## Keep the data
 

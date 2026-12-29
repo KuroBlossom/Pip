@@ -21,7 +21,7 @@ Pip keeps you company in the corner of your screen. Ask where to sell your cargo
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
-> **[New in 0.6.8](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.8)** Lost Pip on another screen? Right-click his tray icon and choose **Bring to main monitor**. You can also remove an accessory directly in **Appearance**.
+> **[New in 0.6.9](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.9)** Usage sharing starts off. Choose **No thanks** or **Share counts** the first time you open Pip. You can keep update checks on either way.
 
 ## Meet Pip
 
@@ -101,7 +101,7 @@ Recognition uses your default microphone and an installed English Windows speech
 
 ## First flight
 
-1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. The desktop runtime is included. Pip also works without the game.
+1. **[Download the Windows ZIP](https://github.com/KuroBlossom/Pip/releases/latest/download/Pip-win-x64.zip)**, extract it, read **Read me first.txt** and open **Pip.exe**. Review the privacy notice and choose whether to share usage counts. The desktop runtime is included. Pip works without the game.
 2. **Pick his spot.** Drag Pip to a corner. Scroll over him to resize. Right-click for **Feed Pip** or **Settings**. Click his tray icon to unlock him. Right-click it and choose **Bring to main monitor** to move him to the bottom right of your main display.
 3. **Connect when you’re ready.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Set **Local Services Access** to **Local Only** and enable **Game Telemetry**. Leave **Game Telemetry Actions** off.
 4. **Right-click Pip → Star Citizen → Connect to Star Citizen.** Enter the **Game Telemetry Passphrase** from the game. Never use your account password. Choose **Save & connect** to reconnect automatically while Pip is running.
@@ -119,11 +119,11 @@ Choose a personality, add up to **500 of your own lines** under **Companion → 
 
 **Already flying with 0.5?** Quit Pip, download the latest ZIP above and extract it into a new folder. Open the new **Pip.exe**. Your companion, settings and pairing stay with your Windows account.
 
-From 0.5.1 onward, Pip checks GitHub when he opens. **Install** downloads and verifies the update. Keep flying and reopen Pip when you’re ready. **Remind me later** waits until next launch. **Skip this version** waits for a newer release. On 0.5.1 through 0.5.3, right-click Pip and choose **Check for updates**. Starting in 0.6.0, use **Settings → Check for updates** in the footer to check manually or turn off startup checks.
+Pip can check GitHub when he opens. You can turn this off during setup. **Install** downloads and verifies the update. Keep flying and reopen Pip when you’re ready. **Remind me later** waits until next launch. **Skip this version** waits for a newer release. On 0.5.1 through 0.5.3, right-click Pip and choose **Check for updates**. Starting in 0.6.0, use **Settings → Check for updates** in the footer to check manually or turn off startup checks.
 
 ## What stays on your PC
 
-**Share usage counts** is on by default. About 30 seconds after launch, Pip sends a random installation ID and app version over HTTPS to count first launches and active installs. He repeats this once per active UTC day, retrying failed requests. Turn it off immediately in **Settings → Memory**. Your choice and ID survive updates and Reset Pip. [How counting works](SUPPORT.md#how-can-i-control-my-data).
+**Usage counts are optional.** Starting in 0.6.9, Pip sends a random installation ID and version to Bot-Hosting only if you choose **Share counts** or turn on **Settings → Memory → Share usage counts**. He reports once per active UTC day. Previous opt-outs stay off. Older enabled settings require a fresh choice. [Read the privacy policy](SUPPORT.md#how-can-i-control-my-data).
 
 The optional [Community board](src/Community/README.md) lets you check in at a place you choose and ask where other pilots have checked in recently. It needs a separate server and starts off. No ID goes with a visit.
 

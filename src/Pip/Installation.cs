@@ -69,7 +69,7 @@ internal partial class Preferences {
             if(usage==null)return;
             bool saved=usage.SetEnabled(CountUsage.IsChecked==true);
             RefreshID();
-            if(!saved)IdentityState.Text="Couldn’t save. This change lasts until exit.";
+            if(!saved)IdentityState.Text="Couldn’t save. Sharing is off for this session. Check again next time.";
         };
         void Copy(string? text){
             if(text==null)return;

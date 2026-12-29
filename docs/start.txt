@@ -10,7 +10,7 @@ Pip draws an animated face and optional text over your desktop. He reacts to loc
 
 Timing, flight and damage callouts depend on the signals the game supplies. A missing, suppressed or delayed alert is possible. Check the game’s HUD to confirm. The reader targets the Star Citizen Alpha 5.0.0 v1 telemetry interface.
 
-The Windows ZIP includes the .NET 10 desktop runtime. Open Settings → Check for updates for a manual check or to disable startup checks. Updates keep your existing Pip profile and pairing.
+The Windows ZIP includes the .NET 10 desktop runtime. On first launch, review Pip privacy before startup checks. You can clear Check GitHub when Pip opens here or in Settings → Check for updates. GitHub sees your IP address and Pip version during a check. Updates keep your existing Pip profile and pairing.
 
 Pip ID
 ------
@@ -19,7 +19,9 @@ Open Pip.exe. The first launch creates one random ID for this Windows account on
 
 Settings → Memory shows your ID. Copy for support copies only your ID and current version. Share it privately if needed. Anyone with the same ID can link reports, so leave it out of public issues.
 
-Share usage counts is on by default. Switch it off immediately in Settings → Memory. About 30 seconds after launch, Pip sends the random ID and version to Pip’s usage service on Bot-Hosting over HTTPS. He reports once per active UTC day and retries failed requests. The host sees your network address. The database keeps the ID, first version, first day and latest active day. It gets no game data, name, audio or check-ins. Reset Pip preserves your choice. For removal, contact the maintainer privately. See https://github.com/KuroBlossom/Pip/blob/main/SUPPORT.md
+Usage counts start off. Choose Share counts to opt in. No thanks, Escape or closing the prompt keeps counting off. Previous opt-outs stay off. If an older version had sharing on, Pip asks again. Change your choice anytime in Settings → Memory.
+
+Only if you opt in, at least 30 seconds after launch, Pip sends the random ID and version to Pip’s usage service on Bot-Hosting over HTTPS. He reports once per active UTC day and retries failed requests. The host sees your network address. The database keeps the ID, first version, first day and latest active day. It gets no game data, name, audio or check-ins. Reset Pip preserves your choice. For removal, contact the maintainer privately. See https://github.com/KuroBlossom/Pip/blob/main/SUPPORT.md
 
 Accessories
 -----------
