@@ -32,6 +32,7 @@ sealed partial class Pet {
         Item(caption,ShowLink,parent:link);
         if(session!=null)Item(saved?"Pause auto-connect":"Disconnect",Disconnect,parent:link);
         else if(saved)Item("Resume auto-connect",StartSession,parent:link);
+        Item("Compass",()=>SetCompass(!compassEnabled),compassEnabled,link);
     }
     partial void StartLink(){
         saved=!test&&Vault.Exists;

@@ -32,6 +32,20 @@ static partial class FieldChecks {
         var result=engine.Recognize(TimeSpan.FromSeconds(4));
         var report=$"Windows {info.Culture} grammar passed for {map.Count} phrases. Synthesized audio result {result?.Text} ({result?.Confidence}).";
         Require(result!=null&&PhraseBook.Match(map,result.Text,result.Confidence)==VoiceAction.Mission,report);
+        engine.SetInputToNull();
+        engine.LoadGrammar(TradeSpeech.Build(info.Culture,false));
+        engine.LoadGrammar(TradeSpeech.Build(info.Culture,true));
+        engine.LoadGrammar(CommunitySpeech.Build(info.Culture,false));
+        engine.LoadGrammar(CommunitySpeech.Build(info.Culture,true));
+        foreach(var command in new[]{("Pip activate compass",VoiceAction.CompassOn),("Pip hide compass",VoiceAction.CompassOff)}){
+            using var recording=new MemoryStream();
+            synth.SetOutputToWaveStream(recording);synth.Speak(command.Item1);synth.SetOutputToNull();
+            recording.Position=0;engine.SetInputToWaveStream(recording);
+            var compass=engine.Recognize(TimeSpan.FromSeconds(4));
+            report+=$" {compass?.Text} ({compass?.Confidence}).";
+            Require(compass?.Grammar.Name=="Pip local commands"&&PhraseBook.Match(map,compass.Text,compass.Confidence)==command.Item2,report);
+            engine.SetInputToNull();
+        }
         using var second=new MemoryStream();
         synth.SetOutputToWaveStream(second);synth.Speak("Pip jump time");synth.SetOutputToNull();
         second.Position=0;

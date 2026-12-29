@@ -141,7 +141,7 @@ static class LinkPump {
             bool? inGame=null;
             var reactions=new Reactions(alerts);
             double shown=-1;
-            bool hasPanel=false;
+            bool hasPanel=false,hasHeading=false;
             Contract? lastJob=null;
             var timer=Stopwatch.StartNew();
             string reason="Game stream closed.";
@@ -152,8 +152,10 @@ static class LinkPump {
                     double now=timer.Elapsed.TotalSeconds;
                     var e=reactions.Read(s,now);
                     bool nextPanel=reactions.Panel.HasValue;
-                    double interval=nextPanel?.25:s.HasFlight?.125:1;
-                    if(lastJob==reactions.Mission?.Job&&inGame==s.HasPilot&&!e.HasValue&&nextPanel==hasPanel&&(now-shown<interval||(!nextPanel&&!s.HasPilot)))return;
+                    bool nextHeading=reactions.Senses?.Heading!=null;
+                    double interval=nextHeading?.125:nextPanel?.25:s.HasFlight?.125:1;
+                    if(hasHeading==nextHeading&&lastJob==reactions.Mission?.Job&&inGame==s.HasPilot&&!e.HasValue&&nextPanel==hasPanel&&(now-shown<interval||(!nextPanel&&!s.HasPilot)))return;
+                    hasHeading=nextHeading;
                     lastJob=reactions.Mission?.Job;hasPanel=nextPanel;shown=now;
                     inGame=s.HasPilot;
                     last=Stage.Online;

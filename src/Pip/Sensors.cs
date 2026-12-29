@@ -54,6 +54,7 @@ partial struct Sample {
         }
         if(!player.Child(2,out var a))return;
         Movement=(int)a.UInt(1);
+        CrewRole=(int)a.UInt(2);
         Operator=(int)a.UInt(5);
         Tracked=a.Child(7,out var job);
         if(Tracked&&job.Child(2,out var details)){

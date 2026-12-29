@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 namespace Pocket;
 
-enum VoiceAction { Hello, Feed, Pet, Time, Mission, Status, Fuel, Quiet, Resume, Stop }
+enum VoiceAction { Hello, Feed, Pet, Time, Mission, Status, Fuel, Quiet, Resume, Stop, CompassOn, CompassOff }
 static class PhraseBook {
     public static readonly (VoiceAction Command,string[] Lines)[] BuiltIn={
         (VoiceAction.Hello,new[]{"hello","how are you","hey buddy"}),
@@ -19,6 +19,8 @@ static class PhraseBook {
         (VoiceAction.Mission,new[]{"mission report","what is my mission","what is next","next objective"}),
         (VoiceAction.Status,new[]{"status report","pilot status"}),
         (VoiceAction.Fuel,new[]{"fuel check","how much fuel"}),
+        (VoiceAction.CompassOn,new[]{"activate compass","activate the compass","show compass","compass on"}),
+        (VoiceAction.CompassOff,new[]{"hide compass","deactivate compass","deactivate the compass","turn off the compass","compass off"}),
         (VoiceAction.Quiet,new[]{"quiet mode","keep it short"}),
         (VoiceAction.Resume,new[]{"chatty mode","let's talk"}),
         (VoiceAction.Stop,new[]{"stop listening","microphone off"})
@@ -184,6 +186,9 @@ sealed partial class Pet {
     }
     void Respond(VoiceAction command){
         if(command==VoiceAction.Stop){StopListening();return;}
+        if(command is VoiceAction.CompassOn or VoiceAction.CompassOff){
+            SetCompass(command==VoiceAction.CompassOn);return;
+        }
         if(command is VoiceAction.Quiet or VoiceAction.Resume){
             b.M.Speech=command==VoiceAction.Quiet?Talk.NonVerbose:Talk.Verbose;
             if(speech.Priority<3)Dismiss(true);

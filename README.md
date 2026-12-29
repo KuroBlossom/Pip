@@ -21,7 +21,7 @@ Pip keeps you company in the corner of your screen. Ask where to sell your cargo
   <a href="#code-signing-policy">Code signing policy</a>
 </p>
 
-> **[New in 0.6.6](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.6)** Try on eight accessories in **Settings → Appearance**. Time together, trust and care unlock them. Pats count once a minute. See your cooldown and control usage sharing in **Settings → Memory**.
+> **[New in 0.6.7](https://github.com/KuroBlossom/Pip/releases/tag/v0.6.7)** Say **“Pip, activate compass”** to see your ship’s heading at the top of the screen. Say **“Pip, hide compass”** to turn it off.
 
 ## Meet Pip
 
@@ -33,6 +33,8 @@ Click his face to pet him, offer him a snack or take him along on your next run.
   <img src="assets/expressions.webp" width="100%" alt="Pip glances around, beams with heart-shaped eyes, looks startled and settles into a smile.">
 </p>
 
+Time together, trust and care unlock eight accessories. Try them on in **Settings → Appearance**. Pats count once a minute. Check **Memory** for the countdown.
+
 Pip has **2,410 written lines** across five speaking styles, everyday moments and flight alerts. He remembers what just happened and shuffles his replies to keep things fresh.
 
 Give him a name to call you in **Settings → Companion**. He can use your callsign in 566 lines, both out loud and on screen. Leave it blank and he’ll call you “pilot”. Try `Where to, {name}?` in your own sayings.
@@ -40,6 +42,10 @@ Give him a name to call you in **Settings → Companion**. He can use your calls
 **Face only** keeps every expression and hides the text. **Non-verbose** keeps the calls short. **Verbose** gives him room to tell you what’s on his mind.
 
 ## In the cockpit
+
+<p align="center"><img src="assets/compass.png" width="560" alt="Pip’s curved compass showing a heading of 247 degrees west-southwest."></p>
+
+Right-click Pip and choose **Star Citizen → Compass** or use the voice commands above. The compass sits at the top center of Pip’s monitor and lets clicks pass through. It follows vehicle heading, waits quietly when you’re on foot and returns when a pilot reading is available. It starts off each time you launch Pip.
 
 You’re halfway through a freight run. The contract clock is ticking, you’re still in quantum, and you want to know how much time you’ll have at the other end. Pip can put both clocks next to your next objective.
 

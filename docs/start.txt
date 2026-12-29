@@ -53,6 +53,8 @@ English speech is generated entirely on this PC using the bundled KittenTTS 2 Na
 Getting started
 ---------------
 
+Say “Pip, activate compass” to put the vehicle heading at the top of Pip’s screen. Say “Pip, hide compass” to turn it off. You can also right-click Pip and choose Star Citizen → Compass. Enable the microphone for voice commands. The compass waits for a live pilot reading and hides on foot. It starts off each time you open Pip.
+
 • Right-click the face or tray icon and choose Settings. Drag the face to move it, scroll to resize or click to pet Pip. Choose Feed Pip from the same menu to give him a snack. Click the tray icon to unlock a click-through face.
 • Choose Verbose for full reactions and idle remarks. Non-verbose keeps short callouts and skips casual chatter. Alerts only keeps warnings and the final countdown. Face only hides all automatic text. Sound is independent.
 • In Companion, add a pilot name or callsign if you like. Pip uses it when addressing you in speech and on screen, including warnings. It stays on this PC. Try the examples under Voice & Mic to hear it before saving. Clear the name and save to go back to “pilot”.

@@ -12,6 +12,8 @@ namespace Pocket;
 static class PreferenceChecks {
     internal static void Check(){
         TinySpeaker.VerifyGain();
+        var shortcuts=Profile.Parse("{\"Size\":184,\"VoiceCommands\":true,\"VoiceShortcuts\":[\"activate compass = fuel check\",\"jump time = are we there yet\"]}");
+        if(!shortcuts.VoiceCommands||shortcuts.VoiceShortcuts.Length!=1||shortcuts.VoiceShortcuts[0]!="jump time = are we there yet")throw new Exception("Compass shortcut migration");
         var migrated=Profile.Parse("{\"Size\":184,\"Tone\":2,\"Spoken\":false,\"VoiceVolume\":2,\"VoiceShortcuts\":[\"check now = weather report\",\"jump time = are we there yet\"]}");
         if(migrated.Spoken||migrated.VoiceVolumePercent!=100||migrated.VoiceShortcuts.Length!=1||migrated.VoiceShortcuts[0]!="jump time = are we there yet")throw new Exception("Voice migration");
         foreach(int n in new[]{0,1,2,19,43,71,72,99,100}){
@@ -67,6 +69,7 @@ static class PreferenceChecks {
 }
 sealed partial class Pet {
     void CheckPreferences(){
+        CheckCompass();
         var oldStage=phase;var oldFlight=b.InFlight;var oldTalk=b.M.Speech;
         phase=Stage.Online;b.InFlight=true;b.M.Speech=Talk.Verbose;
         ApplyTelemetry(new(Stage.Online,"",Playing:true,Panel:new Route("Destination","3.72 GM left","ETA","01:23",40)));
@@ -87,6 +90,7 @@ sealed partial class Pet {
         var labels=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Select(x=>x.Text).Skip(1);
         if(!labels.SequenceEqual(new[]{"Feed Pip","Trade desk…","Community…","Settings…","Spoken voice","Microphone","Click-through","Star Citizen","Move to corner","Hide Pip","Quit Pip"}))throw new Exception("Unexpected right-click layout: "+string.Join(",",labels));
         var link=menu.Items.OfType<System.Windows.Forms.ToolStripMenuItem>().Single(m=>m.Text=="Star Citizen");
+        if(!link.DropDownItems.OfType<System.Windows.Forms.ToolStripMenuItem>().Any(x=>x.Text=="Compass"))throw new Exception("Compass toggle");
         if(link.DropDownItems.Count==0||ui.UpdatesButton.Visibility!=(Updates.LocalBuild?Visibility.Collapsed:Visibility.Visible)||ui.VersionText.Text!="Pip "+Updates.Current)throw new Exception("Settings shortcuts");
         VoiceSettings();if(!ui.VoicePage.IsVisible)throw new Exception("Audio tab shortcut");
         ui.RunReview();

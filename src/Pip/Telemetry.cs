@@ -71,6 +71,17 @@ ref struct Proto {
         var reader=this;while(reader.Next())if(reader.Field==field&&reader.Wire==5&&float.IsFinite(reader.Float))return reader.Float;
         return null;
     }
+    // Heading is a non-optional proto3 float. Due north can be omitted on the wire.
+    // An empty instrument packet or a corrupt value must never become a north indication.
+    public float? CompassHeading(){
+        var reader=this;
+        bool populated=false;
+        while(reader.Next()){
+            if(reader.Field==10)return reader.Wire==5&&reader.Float is >=0 and <=360?reader.Float%360:null;
+            if(reader.Field is >=1 and <=9&&reader.Wire==5&&float.IsFinite(reader.Float))populated=true;
+        }
+        return populated?0f:null;
+    }
     public ulong UInt(int field){
         var reader=this;while(reader.Next())if(reader.Field==field&&reader.Wire==0)return reader.Number;
         return 0;
@@ -83,7 +94,7 @@ ref struct Proto {
 partial struct Sample {
     public Drive Jump;
     public long GameTime;
-    public int? Decoys,Noise,Movement,Operator;
+    public int? Decoys,Noise,Movement,Operator,CrewRole;
     public bool? Armistice,Breathable,DoorsOpen,BoostCritical,Coupled;
     public bool Tracked;
     public Contract? Job;
@@ -112,14 +123,19 @@ partial struct Sample {
         s.HasHeader=packet.Child(1,out var header);s.Sequence=header.UInt(1);s.GameTime=(long)header.UInt(2);s.ReadEquipment(packet);
         if(packet.Child(3,out var vehicle)&&vehicle.Child(2,out var state)){
             s.ReadShip(state);
-            if(state.Child(8,out var flight)&&flight.Child(1,out var mechanical)){
-                s.HasFlight=true;
-                s.Landed=mechanical.UInt(1)!=0;
-                s.GearDown=mechanical.UInt(2)==3;
-                if(flight.Child(3,out var instruments)){
+            if(state.Child(8,out var flight)){
+                if(flight.Child(1,out var mechanical)){
+                    s.HasFlight=true;
+                    s.Landed=mechanical.UInt(1)!=0;
+                    s.GearDown=mechanical.UInt(2)==3;
+                }
+                // The compass does not need gear or landing state to read the instruments.
+                bool available=flight.Child(3,out var instruments);
+                if(available)s.Heading=instruments.CompassHeading();
+                if(s.HasFlight&&available){
                     s.Vertical=instruments.Scalar(8);s.Speed=instruments.Real(1);
                     s.Hydrogen=instruments.Scalar(2);s.QuantumFuel=instruments.Scalar(3);
-                    s.Altitude=instruments.Real(7);s.Heading=instruments.Scalar(10);
+                    s.Altitude=instruments.Real(7);
                     if(instruments.Child(4,out var meter))s.G=meter.Real(1);
                 }
             }

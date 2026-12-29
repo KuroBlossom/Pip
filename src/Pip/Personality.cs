@@ -141,6 +141,10 @@ sealed class Profile {
         p.VoiceShortcuts=Array.FindAll(p.VoiceShortcuts,line=>{
             if(line==null)return false;
             var parts=line.Split('=');
+            // A newly reserved compass phrase must not invalidate the other saved shortcuts.
+            if(parts.Length==2&&Array.Exists(PhraseBook.BuiltIn,item=>
+                item.Command is VoiceAction.CompassOn or VoiceAction.CompassOff&&
+                Array.IndexOf(item.Lines,PhraseBook.Clean(parts[0]))>=0))return false;
             return parts.Length!=2||Array.Exists(PhraseBook.BuiltIn,item=>Array.IndexOf(item.Lines,PhraseBook.Clean(parts[1]))>=0);
         });
         if(Array.Exists(p.VoiceShortcuts,x=>x==null)||!PhraseBook.Build(p.VoiceShortcuts,out _,out _)){

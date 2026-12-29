@@ -262,7 +262,7 @@
      <UniformGrid Columns="3" Rows="1">
       <StackPanel>
        <TextBlock Foreground="#91CAE8" Text="Flight" FontWeight="SemiBold"/>
-       <TextBlock LineHeight="20" Margin="0,3,0,0" Text="Are we there yet&#10;Mission report&#10;Status report&#10;Fuel check"/>
+       <TextBlock LineHeight="20" Margin="0,3,0,0" Text="Are we there yet&#10;Mission report&#10;Status report&#10;Fuel check&#10;Activate compass&#10;Hide compass"/>
       </StackPanel>
       <StackPanel>
        <TextBlock Foreground="#91CAE8" Text="Care" FontWeight="SemiBold"/>

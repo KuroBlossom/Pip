@@ -5,7 +5,8 @@ namespace Pocket;
 // Only the current, short-lived impression crosses to the UI thread.
 readonly record struct Impression(double Turn,double Rise,bool Weightless,bool Shooting,
     float? Oxygen,float? Health,float? Thirst,float? Hunger,float? Fuel,float? QuantumFuel,
-    bool? Armistice,int? Mode,bool Landed,bool Flying,bool Decoupled,int Objectives,int Total,int? Minutes,bool Walking=false){
+    bool? Armistice,int? Mode,bool Landed,bool Flying,bool Decoupled,int Objectives,int Total,int? Minutes,bool Walking=false,
+    float? Heading=null){
     public static Impression Read(Sample s,Sample? old,Contract? contract){
         var air=s.HasFlight&&!s.Landed&&!s.Quantum;
         double turn=0;
@@ -18,7 +19,8 @@ readonly record struct Impression(double Turn,double Rise,bool Weightless,bool S
             minutes=(int)Ceiling((c.Ends-s.GameTime)/60000d);
         return new(turn,air?Clamp((s.Vertical??0)/90d,-1,1):0,s.Movement==2,s.Gunfire>.08,
             s.Oxygen,s.Health,s.Thirst,s.Hunger,s.Hydrogen,s.QuantumFuel,s.HasLocation?s.Armistice:null,
-            s.Operator,s.Landed,air,s.Coupled==false,contract?.Done??0,contract?.Total??0,minutes,s.Movement==1);
+            s.Operator,s.Landed,air,s.Coupled==false,contract?.Done??0,contract?.Total??0,minutes,s.Movement==1,
+            s.HasPilot&&s.Movement is not (1 or 2)&&s.CrewRole is not >1?s.Heading:null);
     }
     public (string line,string? value)? Thought(Voice voice,int visit){
         if(Oxygen<.75)return ("I’m watching your oxygen.","OXYGEN   "+HudText.Percent(Oxygen));

@@ -114,7 +114,7 @@ sealed partial class Pet : Window {
         b.OnCue=Cue;
         b.OnChange=Schedule;
         Closed+=(_,_)=>{
-            usage?.Dispose();ShutdownCommunity();ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
+            compassWindow?.Close();usage?.Dispose();ShutdownCommunity();ShutdownTrade();listener?.Dispose();listener=null;talkback.Dispose();
             StopUpdates();clock.Stop();bubble?.Close();bubble=null;preferences?.Close();StopLink();if(!replacing)Save();
             tray.Visible=false;tray.Dispose();menu.Dispose();font.Dispose();icon.Dispose();
         };
@@ -162,7 +162,7 @@ sealed partial class Pet : Window {
             if(recall?.WaitOne(0)==true)Recall();
             if(dirty&&now>saveDue)Save();
         }
-        b.Step(now,IsVisible&&!test);TickSpeech();TickTrade(now);TickCommunity(now);
+        b.Step(now,IsVisible&&!test);TickSpeech();TickCompass();TickTrade(now);TickCommunity(now);
         if(!IsVisible)return;
         if(!art.Moving && !pass && b.Expression==Face.Sleep && now-lastHover<.24)b.Act(Event.Wake);
         double x=0,y=0;
